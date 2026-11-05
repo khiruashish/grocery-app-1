@@ -34,6 +34,7 @@ tests, security rules, and Docker image.
 ### Profile, addresses & tests
 - `GET/PUT /users/me`; CRUD for addresses with lat/lng; set a default address.
 - Publish `identity.user.registered` through the outbox.
+- Delivery instructions and a contactless flag per address; consent records (terms, privacy, marketing); active sessions and log-out-everywhere.
 
 <div class="gp-done" markdown>**Done when:** unit, slice, and Testcontainers tests pass, and the role matrix is enforced.</div>
 </div>

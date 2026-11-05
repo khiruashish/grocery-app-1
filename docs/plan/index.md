@@ -19,6 +19,10 @@ that line is true.
 <a href="phase-10-launch/"><b>Days 93–100</b>Launch</a>
 </div>
 
+!!! tip "Plan + Solution + Jira"
+    Each day here has a matching **how-to** in the [Solution](../solution/index.md) tab (same day number) and a
+    matching **story** in the [Jira backlog](../jira/index.md) (`labels = day-0NN`).
+
 ## Milestones
 
 | Day | Milestone | Proves that… |

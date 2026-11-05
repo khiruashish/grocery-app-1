@@ -98,7 +98,24 @@ nav:
       - "Phase 8 · Angular Web (Days 71–80)": plan/phase-08-angular-web.md
       - "Phase 9 · Flutter Mobile (Days 81–92)": plan/phase-09-flutter-mobile.md
       - "Phase 10 · Launch (Days 93–100)": plan/phase-10-launch.md
-      - "After Launch · Growth": plan/phase-11-growth.md
+      - "After Launch · Weeks 21–44": plan/phase-11-growth.md
+  - Solution:
+      - solution/index.md
+      - "Days 1–5 · Discovery": solution/phase-01-discovery.md
+      - "Days 6–10 · System Design": solution/phase-02-system-design.md
+      - "Days 11–15 · Database & API": solution/phase-03-database-api.md
+      - "Days 16–25 · Foundations": solution/phase-04-foundations.md
+      - "Days 26–45 · Core Services": solution/phase-05-core-services.md
+      - "Days 46–60 · Checkout & Orders": solution/phase-06-checkout-orders.md
+      - "Days 61–70 · Delivery & Search": solution/phase-07-delivery-search.md
+      - "Days 71–80 · Angular Web": solution/phase-08-angular-web.md
+      - "Days 81–92 · Flutter Mobile": solution/phase-09-flutter-mobile.md
+      - "Days 93–100 · Launch": solution/phase-10-launch.md
+      - "Weeks 21–44 · Growth": solution/phase-11-growth.md
+  - Jira:
+      - jira/index.md
+      - Structure & Workflow: jira/structure.md
+      - Import the Backlog: jira/import.md
   - Templates:
       - toolkit/index.md
       - Daily Log: toolkit/daily-log.md

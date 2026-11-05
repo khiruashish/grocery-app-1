@@ -59,6 +59,7 @@ OpenAPI-generated clients.
 ### Cart
 - Floating cart bar, a cart screen with the price breakdown, and out-of-stock handling.
 - Optimistic updates, rolled back on error.
+- Poor-network handling: retries with backoff, cached catalog, offline banner.
 
 <div class="gp-done" markdown>**Done when:** the cart stays in sync between the app and the website for the same user.</div>
 </div>
@@ -123,6 +124,7 @@ OpenAPI-generated clients.
 ### Testing
 - Unit tests for providers, widget tests for key screens, golden tests for the product card.
 - `integration_test` for login → cart → checkout on an emulator in CI.
+- Accessibility basics: semantic labels, contrast, large-font layouts.
 
 <div class="gp-done" markdown>**Done when:** `flutter test` and the integration tests are green in CI.</div>
 </div>
@@ -134,6 +136,7 @@ OpenAPI-generated clients.
 - App icons, splash screens, names, privacy policy URL, and data safety / privacy labels.
 - Android: signing key, AAB → Play **internal testing**. iOS: certificates → **TestFlight**.
 - Crash reporting (Firebase Crashlytics).
+- **Forced update:** the app checks a minimum supported version at startup and blocks old versions.
 
 <div class="gp-done" markdown>**Done when:** 📱 **both apps are installable** by testers from Play internal testing and TestFlight.</div>
 </div>

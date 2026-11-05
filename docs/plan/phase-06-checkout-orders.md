@@ -75,6 +75,7 @@ handled**: payment fails, stock runs out, the user double-clicks, a webhook arri
 ### Order APIs
 - Customer: `GET /orders`, `GET /orders/{id}`, `POST /orders/{id}/cancel` (before PACKING only).
 - Ops: an order queue by store and status, plus status updates.
+- "Buy again" list, reorder, and GST tax-invoice PDF with per-financial-year invoice numbering.
 
 <div class="gp-done" markdown>**Done when:** a customer sees only their own orders (security test).</div>
 </div>

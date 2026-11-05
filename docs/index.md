@@ -70,8 +70,8 @@ the day is finished.
 
     ---
 
-    The full functionality catalog, system design diagrams, database design, and API and event
-    conventions.
+    All 225 features (customer, seller, rider, ops, admin, finance, platform), system design diagrams,
+    database design, and API and event conventions.
 
     [:octicons-arrow-right-24: Blueprint](blueprint/index.md)
 
@@ -82,6 +82,24 @@ the day is finished.
     100 working days in 10 phases. Each day lists tasks and a "done when" check.
 
     [:octicons-arrow-right-24: Plan](plan/index.md)
+
+-   :material-code-braces-box:{ .lg .middle } __Solution__
+
+    ---
+
+    How to build each day: steps, commands, starter code (Spring Boot, SQL, Angular, Flutter), and a
+    check that it works.
+
+    [:octicons-arrow-right-24: Solution](solution/index.md)
+
+-   :material-jira:{ .lg .middle } __Jira from Day 1__
+
+    ---
+
+    A ready backlog with 493 issues (epics, stories, sub-tasks) for all 100 days and all 225 features. Import it
+    by CSV or with a script.
+
+    [:octicons-arrow-right-24: Jira](jira/index.md)
 
 -   :material-file-document-edit-outline:{ .lg .middle } __Templates__
 

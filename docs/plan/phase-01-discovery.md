@@ -17,6 +17,7 @@
 - Install BigBasket, Blinkit, Zepto, and Flipkart Minutes. Screenshot every screen of the journey and
   list what you like and dislike.
 - Create the GitHub repo, add this playbook, and set up SSH keys.
+- Create the **Jira project** (see [Jira from Day 1](../jira/index.md)) and import the starter backlog CSV.
 
 <div class="gp-done" markdown>**Done when:** `docs/vision.md` is committed and you can explain the
 business in two sentences.</div>
@@ -68,11 +69,12 @@ numbers, not adjectives.</div>
 
 ### Backlog, wireframes & review 📋
 - Turn every MVP feature into **user stories** using the [feature spec template](../toolkit/feature-spec.md).
-- Put them in **GitHub Projects** with columns Backlog → Ready → In progress → Review → Done.
+- Put them in **Jira** (Scrum board, 2-week sprints) with columns To Do → In Progress → In Review → Done.
+- Each story references a feature ID from the catalog (e.g. `CUS-002`).
 - Draw low-fidelity **wireframes** of the 10 key screens (home, category, product, search, cart,
   checkout, payment, order tracking, rider task, admin product form), in Figma or on paper.
 - **Review:** read everything once more and cut anything you aren't sure about.
 
-<div class="gp-done" markdown>**Done when:** 📋 **scope is frozen**, the backlog has 60–100 stories, and the
+<div class="gp-done" markdown>**Done when:** 📋 **scope is frozen**, the Jira backlog has every MVP story, and the
 wireframes are in the repo.</div>
 </div>

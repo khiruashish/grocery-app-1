@@ -24,6 +24,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Regenerate the Jira backlog CSV from the playbook
+        run: python3 tools/build_jira_csv.py
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"

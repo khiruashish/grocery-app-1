@@ -12,6 +12,7 @@ dark store, invited users. Then grow.
 - Go through the OWASP Top 10 and the OWASP API Top 10; check each service's role matrix and that users can't read other users' data (IDOR tests).
 - Dependency and container scans (OWASP Dependency-Check / Trivy); move secrets to a secrets manager.
 - OTP abuse protection, payment webhook signature checks, and no card data in logs.
+- **Audit log** of admin actions; **delete account / download my data** (DPDP Act); encryption at rest.
 
 <div class="gp-done" markdown>**Done when:** no high or critical findings remain open.</div>
 </div>
@@ -33,6 +34,7 @@ dark store, invited users. Then grow.
 - Dashboards: orders/minute, checkout success %, payment failures, delivery time, Kafka lag.
 - Alerts (with an on-call phone) for checkout success < 95%, error rate > 1%, and DLQ not empty.
 - Runbooks: payment gateway down, Kafka lag, DB failover.
+- Product analytics events (`view_item`, `add_to_cart`, `begin_checkout`, `purchase`) with Firebase Analytics.
 
 <div class="gp-done" markdown>**Done when:** a deliberately broken service triggers an alert within 5 minutes.</div>
 </div>
@@ -64,6 +66,7 @@ dark store, invited users. Then grow.
 ### Real data & operations
 - Load the real catalog (500–2,000 SKUs with photos), store, zones, slots, prices, and stock.
 - Switch to production payment-gateway and SMS credentials (after KYC); GST invoice format; legal pages (terms, privacy, refunds).
+- Grievance officer details on the legal pages (required in India).
 
 <div class="gp-done" markdown>**Done when:** a real ₹1 order works in production (refund it afterwards).</div>
 </div>

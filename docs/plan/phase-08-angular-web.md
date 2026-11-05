@@ -95,6 +95,7 @@
 ### Admin console: orders & ops
 - Live order queue per store (PLACED → PACKING → READY), and pick lists.
 - Order lookup, cancel, and refund; role-based menus (OPS vs ADMIN).
+- Partial fulfilment: an item short at picking is removed and **partially refunded** automatically; customer lookup and block.
 
 <div class="gp-done" markdown>**Done when:** a store worker can run a shift using only the admin console.</div>
 </div>

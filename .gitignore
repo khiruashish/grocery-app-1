@@ -2,3 +2,6 @@ site/
 .cache/
 __pycache__/
 .venv/
+
+# Jira script state (maps CSV ids to your Jira keys)
+tools/.jira-created.json
