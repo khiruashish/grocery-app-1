@@ -1,0 +1,110 @@
+site_name: Grocery App Build Playbook
+site_description: Day-by-day playbook for building a Flipkart/BigBasket-style grocery marketplace — Spring Boot microservices, Angular web, Flutter Android & iOS.
+site_author: Ashish
+repo_url: https://github.com/khiruashish/grocery-app-1
+docs_dir: docs
+
+theme:
+  name: material
+  language: en
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/cart-variant
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+
+extra_css:
+  - assets/css/3d.css
+extra_javascript:
+  - assets/js/tilt.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.mark
+  - pymdownx.keys
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Start Here:
+      - start/index.md
+      - What to Do First: start/what-to-do-first.md
+      - How Many Microservices: start/how-many-microservices.md
+      - Tech Stack & Tools: start/tech-stack.md
+  - Blueprint:
+      - blueprint/index.md
+      - Functionality Catalog: blueprint/functionality.md
+      - System Design: blueprint/system-design.md
+      - Database Design: blueprint/database-design.md
+      - API & Event Design: blueprint/api-and-events.md
+  - Day-by-Day Plan:
+      - plan/index.md
+      - "Phase 1 · Discovery (Days 1–5)": plan/phase-01-discovery.md
+      - "Phase 2 · System Design (Days 6–10)": plan/phase-02-system-design.md
+      - "Phase 3 · Database & API (Days 11–15)": plan/phase-03-database-api.md
+      - "Phase 4 · Foundations (Days 16–25)": plan/phase-04-foundations.md
+      - "Phase 5 · Core Services (Days 26–45)": plan/phase-05-core-services.md
+      - "Phase 6 · Checkout & Orders (Days 46–60)": plan/phase-06-checkout-orders.md
+      - "Phase 7 · Delivery & Search (Days 61–70)": plan/phase-07-delivery-search.md
+      - "Phase 8 · Angular Web (Days 71–80)": plan/phase-08-angular-web.md
+      - "Phase 9 · Flutter Mobile (Days 81–92)": plan/phase-09-flutter-mobile.md
+      - "Phase 10 · Launch (Days 93–100)": plan/phase-10-launch.md
+      - "After Launch · Growth": plan/phase-11-growth.md
+  - Templates:
+      - toolkit/index.md
+      - Daily Log: toolkit/daily-log.md
+      - Feature Spec: toolkit/feature-spec.md
+      - Architecture Decision Record: toolkit/adr.md
+      - New Service Checklist: toolkit/new-service-checklist.md
+  - Reference:
+      - reference/index.md
+      - Git Workflow: reference/git-workflow.md
+      - Glossary: reference/glossary.md
