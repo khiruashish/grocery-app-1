@@ -1,6 +1,7 @@
 site_name: Grocery App Build Playbook
 site_description: Day-by-day playbook for building a Flipkart/BigBasket-style grocery marketplace — Spring Boot microservices, Angular web, Flutter Android & iOS.
 site_author: Ashish
+site_url: https://khiruashish.github.io/grocery-app-1/
 repo_url: https://github.com/khiruashish/grocery-app-1
 docs_dir: docs
 
