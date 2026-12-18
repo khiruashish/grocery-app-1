@@ -1,0 +1,6005 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Day-by-day playbook for building a Flipkart/BigBasket-style grocery marketplace — Spring Boot microservices, Angular web, Flutter Android & iOS.">
+      
+      
+        <meta name="author" content="Ashish">
+      
+      
+        <link rel="canonical" href="https://khiruashish.github.io/grocery-app-1/blueprint/functionality/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../system-design/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Functionality Catalog - Grocery App Build Playbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/3d.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#functionality-catalog" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Grocery App Build Playbook" class="md-header__button md-logo" aria-label="Grocery App Build Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 20c0 1.11-.89 2-2 2a2 2 0 0 1-2-2c0-1.11.89-2 2-2a2 2 0 0 1 2 2M7 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2c1.11 0 2-.89 2-2s-.89-2-2-2m.2-3.37-.03.12c0 .14.11.25.25.25H19v2H7a2 2 0 0 1-2-2c0-.35.09-.68.24-.96l1.36-2.45L3 4H1V2h3.27l.94 2H20c.55 0 1 .45 1 1 0 .17-.05.34-.12.5l-3.58 6.47c-.34.61-1 1.03-1.75 1.03H8.1zM8.5 11H10V9H7.56zM11 9v2h3V9zm3-1V6h-3v2zm3.11 1H15v2h1zm1.67-3H15v2h2.67zM6.14 6l.94 2H10V6z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Grocery App Build Playbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Functionality Catalog
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/khiruashish/grocery-app-1" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../how-it-works/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  How It Works
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../start/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Blueprint
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../plan/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Day-by-Day Plan
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../solution/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Solution
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../services/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  All 26 Services
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../jira/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Jira
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../toolkit/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Templates
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Grocery App Build Playbook" class="md-nav__button md-logo" aria-label="Grocery App Build Playbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 20c0 1.11-.89 2-2 2a2 2 0 0 1-2-2c0-1.11.89-2 2-2a2 2 0 0 1 2 2M7 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2c1.11 0 2-.89 2-2s-.89-2-2-2m.2-3.37-.03.12c0 .14.11.25.25.25H19v2H7a2 2 0 0 1-2-2c0-.35.09-.68.24-.96l1.36-2.45L3 4H1V2h3.27l.94 2H20c.55 0 1 .45 1 1 0 .17-.05.34-.12.5l-3.58 6.47c-.34.61-1 1.03-1.75 1.03H8.1zM8.5 11H10V9H7.56zM11 9v2h3V9zm3-1V6h-3v2zm3.11 1H15v2h1zm1.67-3H15v2h2.67zM6.14 6l.94 2H10V6z"/></svg>
+
+    </a>
+    Grocery App Build Playbook
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/khiruashish/grocery-app-1" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../how-it-works/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How It Works
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How It Works
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/business-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · Business Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/order-journey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · The Life of an Order
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/catalog-and-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Catalog & Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/inventory-and-supply-chain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Inventory & Supply Chain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/pricing-tax-and-payments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · Pricing, Tax & Payments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/delivery-and-returns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · Delivery & Returns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/marketplace-and-sellers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 · Marketplace & Sellers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/scale-and-sale-days/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 · Scale & Big Sale Days
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../start/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/what-to-do-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What to Do First
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/how-many-microservices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How Many Microservices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/tech-stack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tech Stack & Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blueprint
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blueprint
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functionality Catalog
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functionality Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#personas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Personas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Customer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Customer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onboarding-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Onboarding &amp; account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#location-serviceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Location &amp; serviceability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#home-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Home &amp; discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#payments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Payments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orders-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders &amp; tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns &amp; support
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subscriptions-membership-loyalty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subscriptions, membership &amp; loyalty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notifications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#business-customers-b2b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business customers (B2B)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rider
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dark-store-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dark-store operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admin-back-office" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin &amp; back-office
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finance-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finance &amp; compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platform-cross-cutting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platform &amp; cross-cutting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-functional-requirements-day-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-functional requirements (Day 4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../database-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-and-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API & Event Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../plan/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Day-by-Day Plan
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Day-by-Day Plan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-01-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 1 · Discovery (Days 1–5)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-02-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 2 · System Design (Days 6–10)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-03-database-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 3 · Database & API (Days 11–15)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-04-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 4 · Foundations (Days 16–25)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-05-core-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 5 · Core Services (Days 26–45)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-06-checkout-orders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 6 · Checkout & Orders (Days 46–60)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-07-delivery-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 7 · Delivery & Search (Days 61–70)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-08-angular-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 8 · Angular Web (Days 71–80)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-09-flutter-mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 9 · Flutter Mobile (Days 81–92)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-10-launch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase 10 · Launch (Days 93–100)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plan/phase-11-growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    After Launch · Weeks 21–44
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../solution/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Solution
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Solution
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-01-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 1–5 · Discovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-02-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 6–10 · System Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-03-database-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 11–15 · Database & API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-04-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 16–25 · Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-05-core-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 26–45 · Core Services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-06-checkout-orders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 46–60 · Checkout & Orders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-07-delivery-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 61–70 · Delivery & Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-08-angular-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 71–80 · Angular Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-09-flutter-mobile/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 81–92 · Flutter Mobile
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-10-launch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Days 93–100 · Launch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../solution/phase-11-growth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weeks 21–44 · Growth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../services/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All 26 Services
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    All 26 Services
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/mvp-services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MVP Services at a Glance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/theme-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W21 · Platform & login
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/promotion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W22 · promotion-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/wallet-ledger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W23 · wallet-ledger-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/returns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W24 · returns-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/review-rating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W24 · review-rating-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W25 · support-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/theme-engagement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W26 · Engagement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/theme-cms-campaigns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W27 · CMS & campaigns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/seller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W28–29 · seller-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/fulfillment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W30 · fulfillment-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/settlement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W31 · settlement-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/theme-riders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W32 · Riders at scale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W33 · search-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/subscription/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W34 · subscription-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/recommendation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W35 · recommendation-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/loyalty/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W36 · loyalty-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/recipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W37 · recipe-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/analytics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W38 · analytics-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W39–40 · assistant-service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/bff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W41 · BFFs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/theme-b2b-ads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W42 · B2B & ads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/theme-localisation-fraud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W43 · Localisation & fraud
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/theme-multi-city/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    W44 · Multi-city scale-out
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../services/jira/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jira Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../jira/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jira
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jira
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../jira/structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structure & Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../jira/import/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Import the Backlog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../toolkit/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Templates
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Templates
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../toolkit/daily-log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Daily Log
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../toolkit/feature-spec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Spec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../toolkit/adr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Decision Record
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../toolkit/new-service-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    New Service Checklist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/git-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Workflow
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#personas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Personas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Customer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Customer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#onboarding-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Onboarding &amp; account
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#location-serviceability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Location &amp; serviceability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#home-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Home &amp; discovery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#product" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Product
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#payments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Payments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#orders-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders &amp; tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#returns-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Returns &amp; support
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subscriptions-membership-loyalty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subscriptions, membership &amp; loyalty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notifications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#business-customers-b2b" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business customers (B2B)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rider
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dark-store-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dark-store operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admin-back-office" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin &amp; back-office
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finance-compliance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finance &amp; compliance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#platform-cross-cutting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platform &amp; cross-cutting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-functional-requirements-day-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-functional requirements (Day 4)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="functionality-catalog">Functionality Catalog<a class="headerlink" href="#functionality-catalog" title="Permanent link">&para;</a></h1>
+<div class="gp-banner">
+<p><strong>Every feature of a full grocery app (225 features)</strong>, grouped by persona and module. Each feature has an
+<strong>ID</strong>, a tag (<strong>MVP</strong> = needed for launch, <strong>Later</strong> = after launch), the <strong>service</strong> that owns it, and
+<strong>when</strong> it's built: a <strong>Day</strong> in the <a href="../../plan/">100-day plan</a> or a <strong>Week</strong> in the
+<a href="../../plan/phase-11-growth/">growth phase</a>. The same IDs appear in the <a href="../../jira/import/">Jira import</a>,
+so every feature becomes a ticket.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">How to use this catalog</p>
+<ul>
+<li>On <strong>Day 2–4</strong>, go through it with your business partner and change tags to fit your business. Delete
+  what you don't need, add what's missing, and keep the IDs stable.</li>
+<li>Every user story in Jira references a feature ID, e.g. <code>CUS-002</code>, so you can always answer "is
+  this feature done?"</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Persona / area</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CUS</code></td>
+<td>Customer (Flutter app + Angular web)</td>
+<td>127</td>
+</tr>
+<tr>
+<td><code>SEL</code></td>
+<td>Seller (Angular seller portal)</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>RID</code></td>
+<td>Rider (Flutter rider app)</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>OPS</code></td>
+<td>Dark-store operations (admin console)</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>ADM</code></td>
+<td>Admin &amp; back-office (admin console)</td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>FIN</code></td>
+<td>Finance &amp; compliance</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>PLT</code></td>
+<td>Platform &amp; cross-cutting</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<h2 id="personas">Personas<a class="headerlink" href="#personas" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>App</th>
+<th>Main goal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Customer</strong></td>
+<td>Flutter app (Android/iOS), Angular web</td>
+<td>Find groceries fast, pay, and get them delivered on time</td>
+</tr>
+<tr>
+<td><strong>Seller</strong></td>
+<td>Angular seller portal</td>
+<td>List products, manage stock and price, get paid</td>
+</tr>
+<tr>
+<td><strong>Rider</strong></td>
+<td>Flutter rider app</td>
+<td>Pick up orders and deliver them, then see earnings</td>
+</tr>
+<tr>
+<td><strong>Store / ops staff</strong></td>
+<td>Angular admin console</td>
+<td>Receive stock, pick and pack orders, run the dark store</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td>Angular admin console</td>
+<td>Catalog, pricing, offers, users, refunds, content</td>
+</tr>
+<tr>
+<td><strong>Finance</strong></td>
+<td>Angular admin console</td>
+<td>Reconciliation, invoices, payouts, tax reports</td>
+</tr>
+<tr>
+<td><strong>Support agent</strong></td>
+<td>Angular admin console</td>
+<td>Resolve complaints, issue refunds</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="customer">Customer<a class="headerlink" href="#customer" title="Permanent link">&para;</a></h2>
+<h3 id="onboarding-account">Onboarding &amp; account<a class="headerlink" href="#onboarding-account" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-001</td>
+<td>Onboarding screens, location and notification permission prompts</td>
+<td>MVP</td>
+<td>mobile app</td>
+<td>Day 82</td>
+</tr>
+<tr>
+<td>CUS-002</td>
+<td>Sign up / log in with mobile number + OTP</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 27</td>
+</tr>
+<tr>
+<td>CUS-003</td>
+<td>OTP autofill on Android (SMS Retriever API)</td>
+<td>MVP</td>
+<td>mobile app</td>
+<td>Day 82</td>
+</tr>
+<tr>
+<td>CUS-004</td>
+<td>Email login / magic link</td>
+<td>Later</td>
+<td>identity</td>
+<td>Week 21</td>
+</tr>
+<tr>
+<td>CUS-005</td>
+<td>Google and Apple sign-in</td>
+<td>Later</td>
+<td>identity</td>
+<td>Week 21</td>
+</tr>
+<tr>
+<td>CUS-006</td>
+<td>Browse as a guest without logging in</td>
+<td>MVP</td>
+<td>gateway, catalog</td>
+<td>Day 24</td>
+</tr>
+<tr>
+<td>CUS-007</td>
+<td>Profile: name, email, date of birth</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 28</td>
+</tr>
+<tr>
+<td>CUS-008</td>
+<td>Multiple addresses with a map pin and labels (Home / Work / Other)</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 28</td>
+</tr>
+<tr>
+<td>CUS-009</td>
+<td>Detect current location by GPS, with reverse geocoding</td>
+<td>MVP</td>
+<td>mobile app</td>
+<td>Day 82</td>
+</tr>
+<tr>
+<td>CUS-010</td>
+<td>Delivery instructions per address (floor, gate code, leave at door)</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 28</td>
+</tr>
+<tr>
+<td>CUS-011</td>
+<td>Notification preferences (push / SMS / email / WhatsApp)</td>
+<td>MVP</td>
+<td>notification</td>
+<td>Day 67</td>
+</tr>
+<tr>
+<td>CUS-012</td>
+<td>Choose language (English, Hindi, regional)</td>
+<td>Later</td>
+<td>all apps</td>
+<td>Week 43</td>
+</tr>
+<tr>
+<td>CUS-013</td>
+<td>Light / dark theme</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 81</td>
+</tr>
+<tr>
+<td>CUS-014</td>
+<td>Delete account and download my data (DPDP Act)</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 93</td>
+</tr>
+<tr>
+<td>CUS-015</td>
+<td>Active sessions, log out of all devices</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 28</td>
+</tr>
+<tr>
+<td>CUS-016</td>
+<td>Referral code: invite friends, both get a reward</td>
+<td>Later</td>
+<td>promotion</td>
+<td>Week 26</td>
+</tr>
+<tr>
+<td>CUS-017</td>
+<td>Consent capture: terms, privacy, marketing opt-in</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 28</td>
+</tr>
+</tbody>
+</table>
+<h3 id="location-serviceability">Location &amp; serviceability<a class="headerlink" href="#location-serviceability" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-020</td>
+<td>Check whether a pincode / location is serviceable</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 34</td>
+</tr>
+<tr>
+<td>CUS-021</td>
+<td>Show the ETA on home ("delivery in 15 min")</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 34</td>
+</tr>
+<tr>
+<td>CUS-022</td>
+<td>Switch address and reload the store-specific catalog</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 72</td>
+</tr>
+<tr>
+<td>CUS-023</td>
+<td>"We're not in your area yet — notify me" waitlist</td>
+<td>Later</td>
+<td>serviceability</td>
+<td>Week 26</td>
+</tr>
+<tr>
+<td>CUS-024</td>
+<td>Store-closed / outside-hours banner with the next available slot</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 35</td>
+</tr>
+</tbody>
+</table>
+<h3 id="home-discovery">Home &amp; discovery<a class="headerlink" href="#home-discovery" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-030</td>
+<td>Home banners and carousels</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 31</td>
+</tr>
+<tr>
+<td>CUS-031</td>
+<td>Category grid and sub-category navigation</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 31</td>
+</tr>
+<tr>
+<td>CUS-032</td>
+<td>Deals of the day / offers zone</td>
+<td>Later</td>
+<td>promotion</td>
+<td>Week 22</td>
+</tr>
+<tr>
+<td>CUS-033</td>
+<td>"Buy again": previously ordered items</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 52</td>
+</tr>
+<tr>
+<td>CUS-034</td>
+<td>Recently viewed products</td>
+<td>Later</td>
+<td>recommendation</td>
+<td>Week 26</td>
+</tr>
+<tr>
+<td>CUS-035</td>
+<td>Personalised recommendations on home</td>
+<td>Later</td>
+<td>recommendation</td>
+<td>Week 35</td>
+</tr>
+<tr>
+<td>CUS-036</td>
+<td>Trending / bestsellers near you</td>
+<td>Later</td>
+<td>recommendation</td>
+<td>Week 35</td>
+</tr>
+<tr>
+<td>CUS-037</td>
+<td>Recipes and shoppable content</td>
+<td>Later</td>
+<td>recipe</td>
+<td>Week 37</td>
+</tr>
+<tr>
+<td>CUS-038</td>
+<td>Festival and seasonal collections (Diwali, Holi, monsoon)</td>
+<td>Later</td>
+<td>catalog (CMS)</td>
+<td>Week 27</td>
+</tr>
+</tbody>
+</table>
+<h3 id="search">Search<a class="headerlink" href="#search" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-040</td>
+<td>Text search with typo tolerance and Hinglish synonyms (atta/aata, dahi/curd)</td>
+<td>MVP</td>
+<td>search</td>
+<td>Day 68</td>
+</tr>
+<tr>
+<td>CUS-041</td>
+<td>Autocomplete suggestions</td>
+<td>MVP</td>
+<td>search</td>
+<td>Day 69</td>
+</tr>
+<tr>
+<td>CUS-042</td>
+<td>Recent and popular searches</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 84</td>
+</tr>
+<tr>
+<td>CUS-043</td>
+<td>Filters: brand, price, discount, veg/non-veg, organic, pack size</td>
+<td>MVP</td>
+<td>search</td>
+<td>Day 69</td>
+</tr>
+<tr>
+<td>CUS-044</td>
+<td>Sort: relevance, price, discount, popularity</td>
+<td>MVP</td>
+<td>search</td>
+<td>Day 69</td>
+</tr>
+<tr>
+<td>CUS-045</td>
+<td>Voice search</td>
+<td>Later</td>
+<td>apps, search</td>
+<td>Week 33</td>
+</tr>
+<tr>
+<td>CUS-046</td>
+<td>Barcode scan to find a product</td>
+<td>Later</td>
+<td>apps, search</td>
+<td>Week 33</td>
+</tr>
+<tr>
+<td>CUS-047</td>
+<td>Image search ("photo of the pack")</td>
+<td>Later</td>
+<td>search</td>
+<td>Week 33</td>
+</tr>
+<tr>
+<td>CUS-048</td>
+<td>No-results fallback: did-you-mean and similar items</td>
+<td>MVP</td>
+<td>search</td>
+<td>Day 69</td>
+</tr>
+<tr>
+<td>CUS-049</td>
+<td>"Request a product" when it isn't sold</td>
+<td>Later</td>
+<td>catalog</td>
+<td>Week 26</td>
+</tr>
+</tbody>
+</table>
+<h3 id="product">Product<a class="headerlink" href="#product" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-050</td>
+<td>Product detail: image gallery with zoom, description</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 31</td>
+</tr>
+<tr>
+<td>CUS-051</td>
+<td>Pack sizes / variants (500 g, 1 kg, 5 kg)</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 30</td>
+</tr>
+<tr>
+<td>CUS-052</td>
+<td>MRP, selling price, % off, unit price (₹/kg, ₹/L)</td>
+<td>MVP</td>
+<td>pricing</td>
+<td>Day 37</td>
+</tr>
+<tr>
+<td>CUS-053</td>
+<td>Nutrition, ingredients, allergens, veg/non-veg mark, FSSAI licence</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 29</td>
+</tr>
+<tr>
+<td>CUS-054</td>
+<td>Legal Metrology info: manufacturer, origin, net quantity, shelf life</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 29</td>
+</tr>
+<tr>
+<td>CUS-055</td>
+<td>Stock status and max quantity per order</td>
+<td>MVP</td>
+<td>inventory</td>
+<td>Day 41</td>
+</tr>
+<tr>
+<td>CUS-056</td>
+<td>"Notify me when back in stock"</td>
+<td>Later</td>
+<td>notification</td>
+<td>Week 26</td>
+</tr>
+<tr>
+<td>CUS-057</td>
+<td>Similar products / substitutes when out of stock</td>
+<td>Later</td>
+<td>recommendation</td>
+<td>Week 35</td>
+</tr>
+<tr>
+<td>CUS-058</td>
+<td>Frequently bought together</td>
+<td>Later</td>
+<td>recommendation</td>
+<td>Week 35</td>
+</tr>
+<tr>
+<td>CUS-059</td>
+<td>Ratings and reviews with photos</td>
+<td>Later</td>
+<td>review-rating</td>
+<td>Week 24</td>
+</tr>
+<tr>
+<td>CUS-060</td>
+<td>Product questions and answers</td>
+<td>Later</td>
+<td>review-rating</td>
+<td>Week 24</td>
+</tr>
+<tr>
+<td>CUS-061</td>
+<td>Share a product (deep link)</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 88</td>
+</tr>
+<tr>
+<td>CUS-062</td>
+<td>Wishlist / favourites</td>
+<td>Later</td>
+<td>cart</td>
+<td>Week 26</td>
+</tr>
+<tr>
+<td>CUS-063</td>
+<td>Shopping lists (e.g. "monthly ration") with one-tap add-all</td>
+<td>Later</td>
+<td>cart</td>
+<td>Week 26</td>
+</tr>
+<tr>
+<td>CUS-064</td>
+<td>Price-drop alerts</td>
+<td>Later</td>
+<td>notification</td>
+<td>Week 26</td>
+</tr>
+<tr>
+<td>CUS-065</td>
+<td>Combo packs and bundles</td>
+<td>Later</td>
+<td>catalog, promotion</td>
+<td>Week 22</td>
+</tr>
+<tr>
+<td>CUS-066</td>
+<td>Tiered pricing ("buy 3, save more")</td>
+<td>Later</td>
+<td>promotion</td>
+<td>Week 22</td>
+</tr>
+<tr>
+<td>CUS-067</td>
+<td>Loose items sold by weight (approximate weight, final price adjusted)</td>
+<td>Later</td>
+<td>pricing, fulfillment</td>
+<td>Week 30</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cart">Cart<a class="headerlink" href="#cart" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-070</td>
+<td>Add / update / remove with a quantity stepper</td>
+<td>MVP</td>
+<td>cart</td>
+<td>Day 44</td>
+</tr>
+<tr>
+<td>CUS-071</td>
+<td>Cart saved across devices</td>
+<td>MVP</td>
+<td>cart</td>
+<td>Day 43</td>
+</tr>
+<tr>
+<td>CUS-072</td>
+<td>Guest cart merged into the user cart on login</td>
+<td>MVP</td>
+<td>cart</td>
+<td>Day 45</td>
+</tr>
+<tr>
+<td>CUS-073</td>
+<td>Live price and stock re-check in the cart</td>
+<td>MVP</td>
+<td>cart</td>
+<td>Day 44</td>
+</tr>
+<tr>
+<td>CUS-074</td>
+<td>Bill details: item total, savings, GST, delivery, handling and small-cart fees</td>
+<td>MVP</td>
+<td>pricing</td>
+<td>Day 37</td>
+</tr>
+<tr>
+<td>CUS-075</td>
+<td>Minimum order value and free-delivery nudge ("add ₹40 more")</td>
+<td>MVP</td>
+<td>pricing</td>
+<td>Day 38</td>
+</tr>
+<tr>
+<td>CUS-076</td>
+<td>Save for later</td>
+<td>MVP</td>
+<td>cart</td>
+<td>Day 43</td>
+</tr>
+<tr>
+<td>CUS-077</td>
+<td>Cart rules: max lines, max quantity per SKU</td>
+<td>MVP</td>
+<td>cart</td>
+<td>Day 43</td>
+</tr>
+<tr>
+<td>CUS-078</td>
+<td>Apply a coupon; suggest the best coupon</td>
+<td>Later</td>
+<td>promotion</td>
+<td>Week 22</td>
+</tr>
+<tr>
+<td>CUS-079</td>
+<td>Abandoned-cart reminder</td>
+<td>Later</td>
+<td>notification</td>
+<td>Week 27</td>
+</tr>
+</tbody>
+</table>
+<h3 id="checkout">Checkout<a class="headerlink" href="#checkout" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-080</td>
+<td>Choose / add a delivery address at checkout</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 76</td>
+</tr>
+<tr>
+<td>CUS-081</td>
+<td>Delivery mode: instant (10–30 min) or scheduled</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 35</td>
+</tr>
+<tr>
+<td>CUS-082</td>
+<td>Slot picker with live capacity</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 35</td>
+</tr>
+<tr>
+<td>CUS-083</td>
+<td>Contactless delivery option</td>
+<td>MVP</td>
+<td>identity, delivery</td>
+<td>Day 28</td>
+</tr>
+<tr>
+<td>CUS-084</td>
+<td>Tip the rider</td>
+<td>Later</td>
+<td>payment</td>
+<td>Week 23</td>
+</tr>
+<tr>
+<td>CUS-085</td>
+<td>Order summary and place order</td>
+<td>MVP</td>
+<td>checkout</td>
+<td>Day 56</td>
+</tr>
+<tr>
+<td>CUS-086</td>
+<td>Double-tap-safe ordering (idempotent)</td>
+<td>MVP</td>
+<td>checkout</td>
+<td>Day 55</td>
+</tr>
+<tr>
+<td>CUS-087</td>
+<td>Price-changed / out-of-stock warnings at checkout</td>
+<td>MVP</td>
+<td>checkout</td>
+<td>Day 55</td>
+</tr>
+<tr>
+<td>CUS-088</td>
+<td>Send as a gift / deliver to someone else</td>
+<td>Later</td>
+<td>checkout</td>
+<td>Week 26</td>
+</tr>
+<tr>
+<td>CUS-089</td>
+<td>Split shipments for multi-seller orders</td>
+<td>Later</td>
+<td>checkout, order</td>
+<td>Week 28</td>
+</tr>
+</tbody>
+</table>
+<h3 id="payments">Payments<a class="headerlink" href="#payments" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-090</td>
+<td>UPI (intent, collect, QR)</td>
+<td>MVP</td>
+<td>payment</td>
+<td>Day 47</td>
+</tr>
+<tr>
+<td>CUS-091</td>
+<td>Debit and credit cards</td>
+<td>MVP</td>
+<td>payment</td>
+<td>Day 47</td>
+</tr>
+<tr>
+<td>CUS-092</td>
+<td>Net banking</td>
+<td>MVP</td>
+<td>payment</td>
+<td>Day 47</td>
+</tr>
+<tr>
+<td>CUS-093</td>
+<td>Cash on delivery, with an order-value limit</td>
+<td>MVP</td>
+<td>payment</td>
+<td>Day 49</td>
+</tr>
+<tr>
+<td>CUS-094</td>
+<td>Third-party wallets (Paytm, PhonePe, Amazon Pay) via the gateway</td>
+<td>MVP</td>
+<td>payment</td>
+<td>Day 47</td>
+</tr>
+<tr>
+<td>CUS-095</td>
+<td>Saved, tokenised payment methods</td>
+<td>Later</td>
+<td>payment</td>
+<td>Week 23</td>
+</tr>
+<tr>
+<td>CUS-096</td>
+<td>App wallet balance and cashback</td>
+<td>Later</td>
+<td>wallet-ledger</td>
+<td>Week 23</td>
+</tr>
+<tr>
+<td>CUS-097</td>
+<td>Gift cards</td>
+<td>Later</td>
+<td>wallet-ledger</td>
+<td>Week 23</td>
+</tr>
+<tr>
+<td>CUS-098</td>
+<td>Pay later / BNPL (Simpl, LazyPay)</td>
+<td>Later</td>
+<td>payment</td>
+<td>Week 23</td>
+</tr>
+<tr>
+<td>CUS-099</td>
+<td>Split payment (wallet + UPI)</td>
+<td>Later</td>
+<td>payment, wallet-ledger</td>
+<td>Week 23</td>
+</tr>
+<tr>
+<td>CUS-100</td>
+<td>Retry a failed payment without re-entering the order</td>
+<td>MVP</td>
+<td>checkout</td>
+<td>Day 58</td>
+</tr>
+<tr>
+<td>CUS-101</td>
+<td>Automatic refund on cancellation or failure</td>
+<td>MVP</td>
+<td>payment</td>
+<td>Day 49</td>
+</tr>
+<tr>
+<td>CUS-102</td>
+<td>Payment status reconciliation (stuck "pending" payments)</td>
+<td>MVP</td>
+<td>payment</td>
+<td>Day 48</td>
+</tr>
+</tbody>
+</table>
+<h3 id="orders-tracking">Orders &amp; tracking<a class="headerlink" href="#orders-tracking" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-110</td>
+<td>Order confirmation screen + push/SMS</td>
+<td>MVP</td>
+<td>order, notification</td>
+<td>Day 57</td>
+</tr>
+<tr>
+<td>CUS-111</td>
+<td>Live order status timeline</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 53</td>
+</tr>
+<tr>
+<td>CUS-112</td>
+<td>Live rider tracking on a map</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 63</td>
+</tr>
+<tr>
+<td>CUS-113</td>
+<td>Call / chat the rider through a masked number</td>
+<td>Later</td>
+<td>delivery</td>
+<td>Week 25</td>
+</tr>
+<tr>
+<td>CUS-114</td>
+<td>Delivery OTP</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 64</td>
+</tr>
+<tr>
+<td>CUS-115</td>
+<td>Order history and order detail</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 52</td>
+</tr>
+<tr>
+<td>CUS-116</td>
+<td>GST tax-invoice PDF download</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 52</td>
+</tr>
+<tr>
+<td>CUS-117</td>
+<td>Reorder a previous order</td>
+<td>MVP</td>
+<td>order, cart</td>
+<td>Day 52</td>
+</tr>
+<tr>
+<td>CUS-118</td>
+<td>Cancel the order before packing starts</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 52</td>
+</tr>
+<tr>
+<td>CUS-119</td>
+<td>Add items to a placed order (before packing)</td>
+<td>Later</td>
+<td>order</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>CUS-120</td>
+<td>Approve or reject item substitutions during picking</td>
+<td>Later</td>
+<td>fulfillment</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>CUS-121</td>
+<td>Partial fulfilment with automatic partial refund</td>
+<td>MVP</td>
+<td>order, payment</td>
+<td>Day 79</td>
+</tr>
+<tr>
+<td>CUS-122</td>
+<td>Rate the delivery and the rider</td>
+<td>Later</td>
+<td>review-rating</td>
+<td>Week 24</td>
+</tr>
+<tr>
+<td>CUS-123</td>
+<td>Report a missing / damaged / wrong item</td>
+<td>Later</td>
+<td>returns</td>
+<td>Week 24</td>
+</tr>
+</tbody>
+</table>
+<h3 id="returns-support">Returns &amp; support<a class="headerlink" href="#returns-support" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-130</td>
+<td>Return / replacement request with a photo</td>
+<td>Later</td>
+<td>returns</td>
+<td>Week 24</td>
+</tr>
+<tr>
+<td>CUS-131</td>
+<td>Refund to the original method or to the wallet</td>
+<td>Later</td>
+<td>returns, wallet-ledger</td>
+<td>Week 24</td>
+</tr>
+<tr>
+<td>CUS-132</td>
+<td>Help centre / FAQ</td>
+<td>Later</td>
+<td>support</td>
+<td>Week 25</td>
+</tr>
+<tr>
+<td>CUS-133</td>
+<td>In-app support chat</td>
+<td>Later</td>
+<td>support</td>
+<td>Week 25</td>
+</tr>
+<tr>
+<td>CUS-134</td>
+<td>Raise a ticket linked to an order</td>
+<td>Later</td>
+<td>support</td>
+<td>Week 25</td>
+</tr>
+<tr>
+<td>CUS-135</td>
+<td>Request a call-back</td>
+<td>Later</td>
+<td>support</td>
+<td>Week 25</td>
+</tr>
+<tr>
+<td>CUS-136</td>
+<td>WhatsApp order updates and support</td>
+<td>Later</td>
+<td>notification, support</td>
+<td>Week 27</td>
+</tr>
+</tbody>
+</table>
+<h3 id="subscriptions-membership-loyalty">Subscriptions, membership &amp; loyalty<a class="headerlink" href="#subscriptions-membership-loyalty" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-140</td>
+<td>Daily subscriptions (milk, bread, eggs) with a morning slot</td>
+<td>Later</td>
+<td>subscription</td>
+<td>Week 34</td>
+</tr>
+<tr>
+<td>CUS-141</td>
+<td>Vacation mode: pause or skip deliveries</td>
+<td>Later</td>
+<td>subscription</td>
+<td>Week 34</td>
+</tr>
+<tr>
+<td>CUS-142</td>
+<td>Prepaid subscription balance</td>
+<td>Later</td>
+<td>subscription, wallet-ledger</td>
+<td>Week 34</td>
+</tr>
+<tr>
+<td>CUS-143</td>
+<td>Membership plan (free delivery, extra discounts)</td>
+<td>Later</td>
+<td>loyalty</td>
+<td>Week 36</td>
+</tr>
+<tr>
+<td>CUS-144</td>
+<td>Loyalty points: earn and redeem</td>
+<td>Later</td>
+<td>loyalty</td>
+<td>Week 36</td>
+</tr>
+<tr>
+<td>CUS-145</td>
+<td>Tiers and badges</td>
+<td>Later</td>
+<td>loyalty</td>
+<td>Week 36</td>
+</tr>
+<tr>
+<td>CUS-146</td>
+<td>Scratch cards / gamified rewards</td>
+<td>Later</td>
+<td>loyalty</td>
+<td>Week 36</td>
+</tr>
+</tbody>
+</table>
+<h3 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-150</td>
+<td>Order status push and SMS</td>
+<td>MVP</td>
+<td>notification</td>
+<td>Day 66</td>
+</tr>
+<tr>
+<td>CUS-151</td>
+<td>Offer / campaign push</td>
+<td>Later</td>
+<td>notification</td>
+<td>Week 27</td>
+</tr>
+<tr>
+<td>CUS-152</td>
+<td>In-app notification inbox</td>
+<td>Later</td>
+<td>notification</td>
+<td>Week 27</td>
+</tr>
+<tr>
+<td>CUS-153</td>
+<td>Email receipts</td>
+<td>MVP</td>
+<td>notification</td>
+<td>Day 67</td>
+</tr>
+</tbody>
+</table>
+<h3 id="business-customers-b2b">Business customers (B2B)<a class="headerlink" href="#business-customers-b2b" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CUS-160</td>
+<td>Business account with a GSTIN, and GST input-credit invoices</td>
+<td>Later</td>
+<td>identity, order</td>
+<td>Week 42</td>
+</tr>
+<tr>
+<td>CUS-161</td>
+<td>Bulk orders with quantity pricing</td>
+<td>Later</td>
+<td>pricing, promotion</td>
+<td>Week 42</td>
+</tr>
+<tr>
+<td>CUS-162</td>
+<td>Credit terms / pay by invoice</td>
+<td>Later</td>
+<td>payment</td>
+<td>Week 42</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="seller">Seller<a class="headerlink" href="#seller" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEL-001</td>
+<td>Seller registration</td>
+<td>Later</td>
+<td>seller</td>
+<td>Week 28</td>
+</tr>
+<tr>
+<td>SEL-002</td>
+<td>KYC: PAN, GSTIN, bank-account check, FSSAI licence</td>
+<td>Later</td>
+<td>seller</td>
+<td>Week 28</td>
+</tr>
+<tr>
+<td>SEL-003</td>
+<td>Seller agreement and commission plan</td>
+<td>Later</td>
+<td>seller</td>
+<td>Week 28</td>
+</tr>
+<tr>
+<td>SEL-004</td>
+<td>Dashboard: sales, orders, ratings</td>
+<td>Later</td>
+<td>seller, analytics</td>
+<td>Week 29</td>
+</tr>
+<tr>
+<td>SEL-005</td>
+<td>List products by mapping to a catalog SKU, or request a new product</td>
+<td>Later</td>
+<td>catalog, seller</td>
+<td>Week 28</td>
+</tr>
+<tr>
+<td>SEL-006</td>
+<td>Bulk listing by CSV/Excel</td>
+<td>Later</td>
+<td>catalog</td>
+<td>Week 29</td>
+</tr>
+<tr>
+<td>SEL-007</td>
+<td>Price management and bulk price update</td>
+<td>Later</td>
+<td>pricing</td>
+<td>Week 29</td>
+</tr>
+<tr>
+<td>SEL-008</td>
+<td>Stock updates and an inventory sync API</td>
+<td>Later</td>
+<td>inventory</td>
+<td>Week 29</td>
+</tr>
+<tr>
+<td>SEL-009</td>
+<td>Order management: accept, mark ready to ship</td>
+<td>Later</td>
+<td>order, fulfillment</td>
+<td>Week 29</td>
+</tr>
+<tr>
+<td>SEL-010</td>
+<td>Handle returns</td>
+<td>Later</td>
+<td>returns</td>
+<td>Week 29</td>
+</tr>
+<tr>
+<td>SEL-011</td>
+<td>Settlement statements and payouts</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 31</td>
+</tr>
+<tr>
+<td>SEL-012</td>
+<td>Commission and TCS/TDS reports</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 31</td>
+</tr>
+<tr>
+<td>SEL-013</td>
+<td>Invoices and credit notes</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 31</td>
+</tr>
+<tr>
+<td>SEL-014</td>
+<td>Seller performance: fill rate, cancellations, ratings</td>
+<td>Later</td>
+<td>seller</td>
+<td>Week 29</td>
+</tr>
+<tr>
+<td>SEL-015</td>
+<td>Sponsored products / ads</td>
+<td>Later</td>
+<td>promotion</td>
+<td>Week 42</td>
+</tr>
+<tr>
+<td>SEL-016</td>
+<td>Seller support tickets</td>
+<td>Later</td>
+<td>support</td>
+<td>Week 29</td>
+</tr>
+<tr>
+<td>SEL-017</td>
+<td>Multiple users per seller, with roles</td>
+<td>Later</td>
+<td>identity, seller</td>
+<td>Week 29</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rider">Rider<a class="headerlink" href="#rider" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RID-001</td>
+<td>Rider onboarding: documents (DL, RC, Aadhaar), background check</td>
+<td>Later</td>
+<td>delivery</td>
+<td>Week 32</td>
+</tr>
+<tr>
+<td>RID-002</td>
+<td>Log in and go online/offline</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 61</td>
+</tr>
+<tr>
+<td>RID-003</td>
+<td>Book shifts</td>
+<td>Later</td>
+<td>delivery</td>
+<td>Week 32</td>
+</tr>
+<tr>
+<td>RID-004</td>
+<td>New-task alert (loud push + in-app)</td>
+<td>MVP</td>
+<td>delivery, notification</td>
+<td>Day 89</td>
+</tr>
+<tr>
+<td>RID-005</td>
+<td>Accept / reject a task</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 63</td>
+</tr>
+<tr>
+<td>RID-006</td>
+<td>Navigate to the store and the customer</td>
+<td>MVP</td>
+<td>rider app</td>
+<td>Day 90</td>
+</tr>
+<tr>
+<td>RID-007</td>
+<td>Live location sharing</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 63</td>
+</tr>
+<tr>
+<td>RID-008</td>
+<td>Pick-up confirmation (scan the order bag)</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 63</td>
+</tr>
+<tr>
+<td>RID-009</td>
+<td>Delivery OTP and photo proof of delivery</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 64</td>
+</tr>
+<tr>
+<td>RID-010</td>
+<td>Collect cash for COD; deposit cash at the store</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 64</td>
+</tr>
+<tr>
+<td>RID-011</td>
+<td>Customer-unavailable flow: call, wait timer, return to store</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 64</td>
+</tr>
+<tr>
+<td>RID-012</td>
+<td>Earnings dashboard</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 32</td>
+</tr>
+<tr>
+<td>RID-013</td>
+<td>Incentives and surge pay</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 32</td>
+</tr>
+<tr>
+<td>RID-014</td>
+<td>Payout to bank account</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 32</td>
+</tr>
+<tr>
+<td>RID-015</td>
+<td>SOS / emergency button</td>
+<td>Later</td>
+<td>delivery</td>
+<td>Week 32</td>
+</tr>
+<tr>
+<td>RID-016</td>
+<td>Batched delivery (2–3 orders in one trip)</td>
+<td>Later</td>
+<td>delivery</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>RID-017</td>
+<td>Rider ratings</td>
+<td>Later</td>
+<td>review-rating</td>
+<td>Week 24</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dark-store-operations">Dark-store operations<a class="headerlink" href="#dark-store-operations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OPS-001</td>
+<td>Goods receiving (GRN) against a purchase order</td>
+<td>MVP</td>
+<td>inventory</td>
+<td>Day 39</td>
+</tr>
+<tr>
+<td>OPS-002</td>
+<td>Putaway and bin locations</td>
+<td>Later</td>
+<td>fulfillment</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>OPS-003</td>
+<td>Stock adjustments (damaged, expired, lost) with a reason</td>
+<td>MVP</td>
+<td>inventory</td>
+<td>Day 39</td>
+</tr>
+<tr>
+<td>OPS-004</td>
+<td>Batch / lot and expiry tracking (FEFO)</td>
+<td>Later</td>
+<td>inventory</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>OPS-005</td>
+<td>Cycle counts</td>
+<td>Later</td>
+<td>inventory</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>OPS-006</td>
+<td>Low-stock and reorder alerts</td>
+<td>Later</td>
+<td>inventory</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>OPS-007</td>
+<td>Live order queue per store</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 79</td>
+</tr>
+<tr>
+<td>OPS-008</td>
+<td>Pick list</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 79</td>
+</tr>
+<tr>
+<td>OPS-009</td>
+<td>Packing and bag labels (order number, QR)</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 79</td>
+</tr>
+<tr>
+<td>OPS-010</td>
+<td>Quality check before dispatch</td>
+<td>Later</td>
+<td>fulfillment</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>OPS-011</td>
+<td>Hand-over to the rider (scan)</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 63</td>
+</tr>
+<tr>
+<td>OPS-012</td>
+<td>Store open/close hours and holidays</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 35</td>
+</tr>
+<tr>
+<td>OPS-013</td>
+<td>Slot capacity management</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 35</td>
+</tr>
+<tr>
+<td>OPS-014</td>
+<td>Surge / rain mode (longer ETA, higher fee, pause instant delivery)</td>
+<td>Later</td>
+<td>serviceability, pricing</td>
+<td>Week 30</td>
+</tr>
+<tr>
+<td>OPS-015</td>
+<td>Rider roster per store</td>
+<td>MVP</td>
+<td>delivery</td>
+<td>Day 61</td>
+</tr>
+<tr>
+<td>OPS-016</td>
+<td>Store performance dashboard (pick time, fill rate, SLA)</td>
+<td>Later</td>
+<td>analytics</td>
+<td>Week 38</td>
+</tr>
+</tbody>
+</table>
+<h2 id="admin-back-office">Admin &amp; back-office<a class="headerlink" href="#admin-back-office" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADM-001</td>
+<td>Admin login with roles (OPS, ADMIN, SUPPORT, FINANCE)</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 20</td>
+</tr>
+<tr>
+<td>ADM-002</td>
+<td>Category and brand management</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 30</td>
+</tr>
+<tr>
+<td>ADM-003</td>
+<td>Product and SKU management with images</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 30</td>
+</tr>
+<tr>
+<td>ADM-004</td>
+<td>Bulk catalog upload (CSV)</td>
+<td>MVP</td>
+<td>catalog</td>
+<td>Day 78</td>
+</tr>
+<tr>
+<td>ADM-005</td>
+<td>Price management and scheduled price changes</td>
+<td>MVP</td>
+<td>pricing</td>
+<td>Day 38</td>
+</tr>
+<tr>
+<td>ADM-006</td>
+<td>Tax setup: GST rate and HSN code per SKU</td>
+<td>MVP</td>
+<td>pricing</td>
+<td>Day 36</td>
+</tr>
+<tr>
+<td>ADM-007</td>
+<td>Fee rules: delivery, handling, small-cart</td>
+<td>MVP</td>
+<td>pricing</td>
+<td>Day 36</td>
+</tr>
+<tr>
+<td>ADM-008</td>
+<td>Dark stores and delivery zones (polygon editor)</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 33</td>
+</tr>
+<tr>
+<td>ADM-009</td>
+<td>Delivery slot setup</td>
+<td>MVP</td>
+<td>serviceability</td>
+<td>Day 35</td>
+</tr>
+<tr>
+<td>ADM-010</td>
+<td>Order lookup, cancel, refund</td>
+<td>MVP</td>
+<td>order, payment</td>
+<td>Day 79</td>
+</tr>
+<tr>
+<td>ADM-011</td>
+<td>Customer lookup and block</td>
+<td>MVP</td>
+<td>identity</td>
+<td>Day 79</td>
+</tr>
+<tr>
+<td>ADM-012</td>
+<td>CMS: banners, home layout, collections</td>
+<td>Later</td>
+<td>catalog (CMS)</td>
+<td>Week 27</td>
+</tr>
+<tr>
+<td>ADM-013</td>
+<td>Coupon and promotion management</td>
+<td>Later</td>
+<td>promotion</td>
+<td>Week 22</td>
+</tr>
+<tr>
+<td>ADM-014</td>
+<td>Push/SMS campaigns to customer segments</td>
+<td>Later</td>
+<td>notification</td>
+<td>Week 27</td>
+</tr>
+<tr>
+<td>ADM-015</td>
+<td>Seller approval and management</td>
+<td>Later</td>
+<td>seller</td>
+<td>Week 28</td>
+</tr>
+<tr>
+<td>ADM-016</td>
+<td>Review moderation</td>
+<td>Later</td>
+<td>review-rating</td>
+<td>Week 24</td>
+</tr>
+<tr>
+<td>ADM-017</td>
+<td>Audit log of every admin action</td>
+<td>MVP</td>
+<td>all services</td>
+<td>Day 93</td>
+</tr>
+<tr>
+<td>ADM-018</td>
+<td>Reports: sales, GMV, orders, cancellations</td>
+<td>Later</td>
+<td>analytics</td>
+<td>Week 38</td>
+</tr>
+<tr>
+<td>ADM-019</td>
+<td>Feature flags and remote config</td>
+<td>Later</td>
+<td>platform</td>
+<td>Week 21</td>
+</tr>
+<tr>
+<td>ADM-020</td>
+<td>App version management and forced update</td>
+<td>MVP</td>
+<td>platform</td>
+<td>Day 92</td>
+</tr>
+<tr>
+<td>ADM-021</td>
+<td>Maintenance mode</td>
+<td>Later</td>
+<td>gateway</td>
+<td>Week 21</td>
+</tr>
+<tr>
+<td>ADM-022</td>
+<td>Notification template management</td>
+<td>MVP</td>
+<td>notification</td>
+<td>Day 66</td>
+</tr>
+<tr>
+<td>ADM-023</td>
+<td>Fraud and risk rules (COD abuse, coupon abuse, fake accounts)</td>
+<td>Later</td>
+<td>identity, promotion</td>
+<td>Week 43</td>
+</tr>
+</tbody>
+</table>
+<h2 id="finance-compliance">Finance &amp; compliance<a class="headerlink" href="#finance-compliance" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FIN-001</td>
+<td>Reconcile against payment-gateway settlement reports</td>
+<td>Later</td>
+<td>payment, settlement</td>
+<td>Week 31</td>
+</tr>
+<tr>
+<td>FIN-002</td>
+<td>GST invoice numbering (per financial year) and credit notes</td>
+<td>MVP</td>
+<td>order</td>
+<td>Day 52</td>
+</tr>
+<tr>
+<td>FIN-003</td>
+<td>Refund tracking</td>
+<td>MVP</td>
+<td>payment</td>
+<td>Day 49</td>
+</tr>
+<tr>
+<td>FIN-004</td>
+<td>COD cash reconciliation per rider and store</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 31</td>
+</tr>
+<tr>
+<td>FIN-005</td>
+<td>Seller settlements and commission</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 31</td>
+</tr>
+<tr>
+<td>FIN-006</td>
+<td>Rider payouts</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 32</td>
+</tr>
+<tr>
+<td>FIN-007</td>
+<td>Tax reports: GSTR-1 data, TCS (GSTR-8), TDS</td>
+<td>Later</td>
+<td>settlement</td>
+<td>Week 31</td>
+</tr>
+<tr>
+<td>FIN-008</td>
+<td>Double-entry ledger for all money movements</td>
+<td>Later</td>
+<td>wallet-ledger</td>
+<td>Week 23</td>
+</tr>
+</tbody>
+</table>
+<h2 id="platform-cross-cutting">Platform &amp; cross-cutting<a class="headerlink" href="#platform-cross-cutting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Tag</th>
+<th>Service</th>
+<th>Built</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PLT-001</td>
+<td>API gateway with rate limiting</td>
+<td>MVP</td>
+<td>api-gateway</td>
+<td>Day 24</td>
+</tr>
+<tr>
+<td>PLT-002</td>
+<td>OAuth2 / OIDC security on every service</td>
+<td>MVP</td>
+<td>platform</td>
+<td>Day 20</td>
+</tr>
+<tr>
+<td>PLT-003</td>
+<td>Idempotency keys on mutating APIs</td>
+<td>MVP</td>
+<td>platform-core</td>
+<td>Day 18</td>
+</tr>
+<tr>
+<td>PLT-004</td>
+<td>Transactional outbox for events</td>
+<td>MVP</td>
+<td>platform-outbox</td>
+<td>Day 19</td>
+</tr>
+<tr>
+<td>PLT-005</td>
+<td>Observability: traces, metrics, logs, alerts</td>
+<td>MVP</td>
+<td>platform</td>
+<td>Day 23</td>
+</tr>
+<tr>
+<td>PLT-006</td>
+<td>CI/CD pipeline</td>
+<td>MVP</td>
+<td>platform</td>
+<td>Day 22</td>
+</tr>
+<tr>
+<td>PLT-007</td>
+<td>Product analytics events (view, add_to_cart, purchase)</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 95</td>
+</tr>
+<tr>
+<td>PLT-008</td>
+<td>Crash reporting</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 92</td>
+</tr>
+<tr>
+<td>PLT-009</td>
+<td>Deep links / App Links / Universal Links</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 88</td>
+</tr>
+<tr>
+<td>PLT-010</td>
+<td>SEO: SSR, sitemap, structured data</td>
+<td>MVP</td>
+<td>customer web</td>
+<td>Day 74</td>
+</tr>
+<tr>
+<td>PLT-011</td>
+<td>Basic accessibility (labels, contrast, font scaling)</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 91</td>
+</tr>
+<tr>
+<td>PLT-012</td>
+<td>Localisation infrastructure (i18n)</td>
+<td>Later</td>
+<td>apps</td>
+<td>Week 43</td>
+</tr>
+<tr>
+<td>PLT-013</td>
+<td>A/B testing</td>
+<td>Later</td>
+<td>platform</td>
+<td>Week 38</td>
+</tr>
+<tr>
+<td>PLT-014</td>
+<td>Backups and restore drills</td>
+<td>MVP</td>
+<td>platform</td>
+<td>Day 97</td>
+</tr>
+<tr>
+<td>PLT-015</td>
+<td>Privacy: consent records, data retention, encryption at rest</td>
+<td>MVP</td>
+<td>platform</td>
+<td>Day 93</td>
+</tr>
+<tr>
+<td>PLT-016</td>
+<td>Legal pages: terms, privacy, refunds, grievance officer</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 98</td>
+</tr>
+<tr>
+<td>PLT-017</td>
+<td>Handle poor networks in the app (retry, cached catalog, offline banner)</td>
+<td>MVP</td>
+<td>apps</td>
+<td>Day 85</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="non-functional-requirements-day-4">Non-functional requirements (Day 4)<a class="headerlink" href="#non-functional-requirements-day-4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Target for MVP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scale</td>
+<td>10k daily orders, 1k concurrent users, 50k SKUs, 5 cities</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>p95 &lt; 300 ms for browse; &lt; 2 s for checkout end to end</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>99.9% for browse/cart/checkout</td>
+</tr>
+<tr>
+<td>Correctness</td>
+<td>No overselling; no lost payments; money is never a floating-point number</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>OTP rate limits, OWASP Top 10, PCI handled by the payment gateway (no card data stored)</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>GST invoices, DPDP Act (Indian data protection), FSSAI licence shown for food, Legal Metrology declarations</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Blueprint">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Blueprint
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../system-design/" class="md-footer__link md-footer__link--next" aria-label="Next: System Design">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                System Design
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.tabs.link", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/js/tilt.js"></script>
+      
+    
+  </body>
+</html>

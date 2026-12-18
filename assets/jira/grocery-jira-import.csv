@@ -1,0 +1,2052 @@
+Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels
+EP-01,,Epic,Phase 1 · Discovery (Days 1–5),"*Goal:* know *what* you're building before you decide *how*. *Output:* a vision document, a
+functionality catalog, an MVP scope, and a backlog. *No code yet.*
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-01,,,,,,,,,,
+D-001,EP-01,Story,"Day 1 · Vision, business model & competitor study","h3. Tasks
+* Write a *one-page vision*: who it's for, which city, and what makes it different (speed? price? organic?).
+* Pick the *business model*: *inventory* (you own the stock, like BigBasket) or *marketplace* (sellers own it, like Flipkart). *Recommendation:* start inventory-led and add the marketplace later.
+* Pick the *delivery model*: scheduled slots, instant (10–30 min from dark stores), or both.
+* Install BigBasket, Blinkit, Zepto, and Flipkart Minutes. Screenshot every screen of the journey and list what you like and dislike.
+* Create the GitHub repo, add this playbook, and set up SSH keys.
+* Create the *Jira project* (see Jira from Day 1) and import the starter backlog CSV.
+
+h3. Definition of done
+{{docs/vision.md}} is committed and you can explain the business in two sentences.
+
+How-to: Solution tab → Day 1.",Medium,mvp,phase-01,sprint-01,day-001,,,,,,,,
+D-001-1,D-001,Sub-task,"Write a one-page vision: who it's for, which city, and what makes it different (speed? price? organic?).","Write a *one-page vision*: who it's for, which city, and what makes it different (speed? price? organic?).",Medium,day-001,sprint-01,,,,,,,,,,
+D-001-2,D-001,Sub-task,"Pick the business model: *inventory* (you own the stock, like BigBasket) or *marketplace* (sellers own it, like Flipkart). Recommendation: start inventory-led and add the marketplace later.","Pick the *business model*: *inventory* (you own the stock, like BigBasket) or *marketplace* (sellers own it, like Flipkart). *Recommendation:* start inventory-led and add the marketplace later.",Medium,day-001,sprint-01,,,,,,,,,,
+D-001-3,D-001,Sub-task,"Pick the delivery model: scheduled slots, instant (10–30 min from dark stores), or both.","Pick the *delivery model*: scheduled slots, instant (10–30 min from dark stores), or both.",Medium,day-001,sprint-01,,,,,,,,,,
+D-001-4,D-001,Sub-task,"Install BigBasket, Blinkit, Zepto, and Flipkart Minutes. Screenshot every screen of the journey and list what you like and dislike.","Install BigBasket, Blinkit, Zepto, and Flipkart Minutes. Screenshot every screen of the journey and list what you like and dislike.",Medium,day-001,sprint-01,,,,,,,,,,
+D-001-5,D-001,Sub-task,"Create the GitHub repo, add this playbook, and set up SSH keys.","Create the GitHub repo, add this playbook, and set up SSH keys.",Medium,day-001,sprint-01,,,,,,,,,,
+D-001-6,D-001,Sub-task,Create the Jira project (see Jira from Day 1) and import the starter backlog CSV.,Create the *Jira project* (see Jira from Day 1) and import the starter backlog CSV.,Medium,day-001,sprint-01,,,,,,,,,,
+D-002,EP-01,Story,Day 2 · Personas & the customer journey,"h3. Tasks
+* Write the 6 personas: customer, seller, rider, ops, admin, support.
+* Map the *customer journey*: install → locate → browse → search → cart → checkout → pay → track → receive → rate → reorder.
+* List every customer feature under each journey step.
+
+h3. Definition of done
+the customer section of the functionality catalog is complete.
+
+How-to: Solution tab → Day 2.",Medium,mvp,phase-01,sprint-01,day-002,,,,,,,,
+D-002-1,D-002,Sub-task,"Write the 6 personas: customer, seller, rider, ops, admin, support.","Write the 6 personas: customer, seller, rider, ops, admin, support.",Medium,day-002,sprint-01,,,,,,,,,,
+D-002-2,D-002,Sub-task,Map the customer journey: install → locate → browse → search → cart → checkout → pay → track → receive → rate → reorder.,Map the *customer journey*: install → locate → browse → search → cart → checkout → pay → track → receive → rate → reorder.,Medium,day-002,sprint-01,,,,,,,,,,
+D-002-3,D-002,Sub-task,List every customer feature under each journey step.,List every customer feature under each journey step.,Medium,day-002,sprint-01,,,,,,,,,,
+D-003,EP-01,Story,"Day 3 · Seller, rider, ops & admin features","h3. Tasks
+* Map the rider journey: online → assigned → pick up → navigate → OTP → delivered → earnings.
+* Map the ops journey: receive stock → order queue → pick → pack → hand over.
+* Map the admin features: catalog, pricing, zones and slots, refunds, reports.
+* Write down *business rules* as you find them: max quantity per order, minimum order value, delivery fee threshold, cancellation window.
+
+h3. Definition of done
+every persona has a feature list and {{docs/business-rules.md}} exists.
+
+How-to: Solution tab → Day 3.",Medium,mvp,phase-01,sprint-01,day-003,,,,,,,,
+D-003-1,D-003,Sub-task,Map the rider journey: online → assigned → pick up → navigate → OTP → delivered → earnings.,Map the rider journey: online → assigned → pick up → navigate → OTP → delivered → earnings.,Medium,day-003,sprint-01,,,,,,,,,,
+D-003-2,D-003,Sub-task,Map the ops journey: receive stock → order queue → pick → pack → hand over.,Map the ops journey: receive stock → order queue → pick → pack → hand over.,Medium,day-003,sprint-01,,,,,,,,,,
+D-003-3,D-003,Sub-task,"Map the admin features: catalog, pricing, zones and slots, refunds, reports.","Map the admin features: catalog, pricing, zones and slots, refunds, reports.",Medium,day-003,sprint-01,,,,,,,,,,
+D-003-4,D-003,Sub-task,"Write down business rules as you find them: max quantity per order, minimum order value, delivery fee threshold, cancellation window.","Write down *business rules* as you find them: max quantity per order, minimum order value, delivery fee threshold, cancellation window.",Medium,day-003,sprint-01,,,,,,,,,,
+D-004,EP-01,Story,Day 4 · MVP scope & non-functional requirements,"h3. Tasks
+* Tag every feature *MVP / Later* (MoSCoW). Be ruthless: if launch day works without it, it's Later.
+* Write the non-functional requirements: scale, latency, availability, security, compliance.
+* Estimate data volumes: SKUs, orders/day, peak orders/minute (6–9 pm), images.
+
+h3. Definition of done
+the MVP list fits on one page and the NFR table has numbers, not adjectives.
+
+How-to: Solution tab → Day 4.",Medium,mvp,phase-01,sprint-01,day-004,,,,,,,,
+D-004-1,D-004,Sub-task,"Tag every feature MVP / Later (MoSCoW). Be ruthless: if launch day works without it, it's Later.","Tag every feature *MVP / Later* (MoSCoW). Be ruthless: if launch day works without it, it's Later.",Medium,day-004,sprint-01,,,,,,,,,,
+D-004-2,D-004,Sub-task,"Write the non-functional requirements: scale, latency, availability, security, compliance.","Write the non-functional requirements: scale, latency, availability, security, compliance.",Medium,day-004,sprint-01,,,,,,,,,,
+D-004-3,D-004,Sub-task,"Estimate data volumes: SKUs, orders/day, peak orders/minute (6–9 pm), images.","Estimate data volumes: SKUs, orders/day, peak orders/minute (6–9 pm), images.",Medium,day-004,sprint-01,,,,,,,,,,
+D-005,EP-01,Story,"Day 5 · Backlog, wireframes & review 📋","h3. Tasks
+* Turn every MVP feature into *user stories* using the feature spec template.
+* Put them in *Jira* (Scrum board, 2-week sprints) with columns To Do → In Progress → In Review → Done.
+* Each story references a feature ID from the catalog (e.g. {{CUS-002}}).
+* Draw low-fidelity *wireframes* of the 10 key screens (home, category, product, search, cart, checkout, payment, order tracking, rider task, admin product form), in Figma or on paper.
+* *Review:* read everything once more and cut anything you aren't sure about.
+
+h3. Definition of done
+📋 *scope is frozen*, the Jira backlog has every MVP story, and the wireframes are in the repo.
+
+How-to: Solution tab → Day 5.",Medium,mvp,phase-01,sprint-01,day-005,,,,,,,,
+D-005-1,D-005,Sub-task,Turn every MVP feature into user stories using the feature spec template.,Turn every MVP feature into *user stories* using the feature spec template.,Medium,day-005,sprint-01,,,,,,,,,,
+D-005-2,D-005,Sub-task,"Put them in Jira (Scrum board, 2-week sprints) with columns To Do → In Progress → In Review → Done.","Put them in *Jira* (Scrum board, 2-week sprints) with columns To Do → In Progress → In Review → Done.",Medium,day-005,sprint-01,,,,,,,,,,
+D-005-3,D-005,Sub-task,Each story references a feature ID from the catalog (e.g. CUS-002).,Each story references a feature ID from the catalog (e.g. {{CUS-002}}).,Medium,day-005,sprint-01,,,,,,,,,,
+D-005-4,D-005,Sub-task,"Draw low-fidelity wireframes of the 10 key screens (home, category, product, search, cart, checkout, payment, order tracking, rider task, admin product form), in Figma or on paper.","Draw low-fidelity *wireframes* of the 10 key screens (home, category, product, search, cart, checkout, payment, order tracking, rider task, admin product form), in Figma or on paper.",Medium,day-005,sprint-01,,,,,,,,,,
+D-005-5,D-005,Sub-task,Review: read everything once more and cut anything you aren't sure about.,*Review:* read everything once more and cut anything you aren't sure about.,Medium,day-005,sprint-01,,,,,,,,,,
+EP-02,,Epic,Phase 2 · System Design (Days 6–10),"*Goal:* decide the services and how they talk. *Output:* the
+system design diagrams, the service list, the key sequence diagrams,
+and ADRs.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-02,,,,,,,,,,
+D-006,EP-02,Story,Day 6 · Domain model: event storming,"h3. Tasks
+* On a whiteboard or Miro, write every *domain event* in past tense in orange: *ProductPublished, ItemAddedToCart, StockReserved, PaymentSucceeded, OrderPlaced, RiderAssigned, OrderDelivered…*
+* Put them in time order, then add the *commands* (blue) and *actors* (yellow) that cause them.
+* Circle groups of events that belong together. These are your *bounded contexts*.
+
+h3. Definition of done
+a photo or export of the board is in {{docs/design/}} and you have 10–14 candidate contexts.
+
+How-to: Solution tab → Day 6.",Medium,mvp,phase-02,sprint-01,day-006,,,,,,,,
+D-006-1,D-006,Sub-task,"On a whiteboard or Miro, write every domain event in past tense in orange: *ProductPublished, ItemAddedToCart, StockReserved, PaymentSucceeded, OrderPlaced, RiderAssigned, OrderDelivered…*","On a whiteboard or Miro, write every *domain event* in past tense in orange: *ProductPublished, ItemAddedToCart, StockReserved, PaymentSucceeded, OrderPlaced, RiderAssigned, OrderDelivered…*",Medium,day-006,sprint-01,,,,,,,,,,
+D-006-2,D-006,Sub-task,"Put them in time order, then add the commands (blue) and actors (yellow) that cause them.","Put them in time order, then add the *commands* (blue) and *actors* (yellow) that cause them.",Medium,day-006,sprint-01,,,,,,,,,,
+D-006-3,D-006,Sub-task,Circle groups of events that belong together. These are your bounded contexts.,Circle groups of events that belong together. These are your *bounded contexts*.,Medium,day-006,sprint-01,,,,,,,,,,
+D-007,EP-02,Story,Day 7 · Service boundaries & C4 diagrams,"h3. Tasks
+* Turn the contexts into services using the 3-question test.
+* Confirm the *12 MVP services* and write one paragraph per service: what it owns and what it must never do.
+* Draw the C4 *context* and *container* diagrams in Mermaid.
+
+h3. Definition of done
+{{docs/design/services.md}} lists every service with its owner, data, and responsibilities.
+
+How-to: Solution tab → Day 7.",Medium,mvp,phase-02,sprint-01,day-007,,,,,,,,
+D-007-1,D-007,Sub-task,Turn the contexts into services using the 3-question test.,Turn the contexts into services using the 3-question test.,Medium,day-007,sprint-01,,,,,,,,,,
+D-007-2,D-007,Sub-task,Confirm the 12 MVP services and write one paragraph per service: what it owns and what it must never do.,Confirm the *12 MVP services* and write one paragraph per service: what it owns and what it must never do.,Medium,day-007,sprint-01,,,,,,,,,,
+D-007-3,D-007,Sub-task,Draw the C4 context and container diagrams in Mermaid.,Draw the C4 *context* and *container* diagrams in Mermaid.,Medium,day-007,sprint-01,,,,,,,,,,
+D-008,EP-02,Story,Day 8 · Sequence diagrams for the key flows,"h3. Tasks
+* Draw sequence diagrams for: *OTP login*, *browse with store-specific stock*, *checkout saga*, *payment webhook*, *cancel and refund*, *rider assignment and delivery*.
+* For each step, mark it *sync* (REST) or *async* (Kafka).
+
+h3. Definition of done
+the six flows are drawn and reviewed. For each one you can answer ""what happens if this step fails?""
+
+How-to: Solution tab → Day 8.",Medium,mvp,phase-02,sprint-01,day-008,,,,,,,,
+D-008-1,D-008,Sub-task,"Draw sequence diagrams for: OTP login, browse with store-specific stock, checkout saga, payment webhook, cancel and refund, rider assignment and delivery.","Draw sequence diagrams for: *OTP login*, *browse with store-specific stock*, *checkout saga*, *payment webhook*, *cancel and refund*, *rider assignment and delivery*.",Medium,day-008,sprint-01,,,,,,,,,,
+D-008-2,D-008,Sub-task,"For each step, mark it sync (REST) or async (Kafka).","For each step, mark it *sync* (REST) or *async* (Kafka).",Medium,day-008,sprint-01,,,,,,,,,,
+D-009,EP-02,Story,"Day 9 · Consistency, failures & state machines","h3. Tasks
+* Choose a *saga* for checkout (orchestration) and write down each compensation step.
+* Draw the *order*, *payment*, and *delivery task* state machines.
+* Decide on idempotency ({{Idempotency-Key}}), the *outbox* for events, retries with backoff, and dead-letter topics.
+
+h3. Definition of done
+every state machine is drawn and every failure in the Day 8 flows has a defined recovery.
+
+How-to: Solution tab → Day 9.",Medium,mvp,phase-02,sprint-01,day-009,,,,,,,,
+D-009-1,D-009,Sub-task,Choose a saga for checkout (orchestration) and write down each compensation step.,Choose a *saga* for checkout (orchestration) and write down each compensation step.,Medium,day-009,sprint-01,,,,,,,,,,
+D-009-2,D-009,Sub-task,"Draw the order, payment, and delivery task state machines.","Draw the *order*, *payment*, and *delivery task* state machines.",Medium,day-009,sprint-01,,,,,,,,,,
+D-009-3,D-009,Sub-task,"Decide on idempotency (Idempotency-Key), the outbox for events, retries with backoff, and dead-letter topics.","Decide on idempotency ({{Idempotency-Key}}), the *outbox* for events, retries with backoff, and dead-letter topics.",Medium,day-009,sprint-01,,,,,,,,,,
+D-010,EP-02,Story,"Day 10 · Security, scaling, deployment & ADRs","h3. Tasks
+* *Security:* OAuth2 / OIDC with Keycloak; roles CUSTOMER, RIDER, OPS, ADMIN; the gateway validates JWTs and each service checks {{@PreAuthorize}}.
+* *Scaling:* Redis caching for catalog/price, the search index, HPA on Kubernetes, read replicas later.
+* Draw the *deployment diagram*.
+* Write *ADRs* for the big decisions: microservices in a monorepo, PostgreSQL, Kafka, saga, Flutter, Angular.
+
+h3. Definition of done
+the review is passed and {{docs/adr/0001…0008}} are committed.
+
+How-to: Solution tab → Day 10.",Medium,mvp,phase-02,sprint-01,day-010,,,,,,,,
+D-010-1,D-010,Sub-task,"Security: OAuth2 / OIDC with Keycloak; roles CUSTOMER, RIDER, OPS, ADMIN; the gateway validates JWTs and each service checks @PreAuthorize.","*Security:* OAuth2 / OIDC with Keycloak; roles CUSTOMER, RIDER, OPS, ADMIN; the gateway validates JWTs and each service checks {{@PreAuthorize}}.",Medium,day-010,sprint-01,,,,,,,,,,
+D-010-2,D-010,Sub-task,"Scaling: Redis caching for catalog/price, the search index, HPA on Kubernetes, read replicas later.","*Scaling:* Redis caching for catalog/price, the search index, HPA on Kubernetes, read replicas later.",Medium,day-010,sprint-01,,,,,,,,,,
+D-010-3,D-010,Sub-task,Draw the deployment diagram.,Draw the *deployment diagram*.,Medium,day-010,sprint-01,,,,,,,,,,
+D-010-4,D-010,Sub-task,"Write ADRs for the big decisions: microservices in a monorepo, PostgreSQL, Kafka, saga, Flutter, Angular.","Write *ADRs* for the big decisions: microservices in a monorepo, PostgreSQL, Kafka, saga, Flutter, Angular.",Medium,day-010,sprint-01,,,,,,,,,,
+EP-03,,Epic,Phase 3 · Database & API Design (Days 11–15),"*Goal:* design the data and contracts for each service. *Output:*
+ERDs and conventions, OpenAPI specs, and
+event schemas. After this you can start coding with confidence.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-03,,,,,,,,,,
+D-011,EP-03,Story,Day 11 · Data ownership & conventions,"h3. Tasks
+* Fill in the *data ownership matrix*: every table belongs to exactly one service.
+* Agree the conventions: UUID keys, money in paise, {{TIMESTAMPTZ}}, {{version}} column, the outbox table, snapshots in orders.
+* Decide what goes in *Redis* (cart, sessions, OTP rate limits, live rider location) and what goes in *OpenSearch* (product search).
+
+h3. Definition of done
+{{docs/design/data-conventions.md}} is committed.
+
+How-to: Solution tab → Day 11.",Medium,mvp,phase-03,sprint-02,day-011,,,,,,,,
+D-011-1,D-011,Sub-task,Fill in the data ownership matrix: every table belongs to exactly one service.,Fill in the *data ownership matrix*: every table belongs to exactly one service.,Medium,day-011,sprint-02,,,,,,,,,,
+D-011-2,D-011,Sub-task,"Agree the conventions: UUID keys, money in paise, TIMESTAMPTZ, version column, the outbox table, snapshots in orders.","Agree the conventions: UUID keys, money in paise, {{TIMESTAMPTZ}}, {{version}} column, the outbox table, snapshots in orders.",Medium,day-011,sprint-02,,,,,,,,,,
+D-011-3,D-011,Sub-task,"Decide what goes in Redis (cart, sessions, OTP rate limits, live rider location) and what goes in OpenSearch (product search).","Decide what goes in *Redis* (cart, sessions, OTP rate limits, live rider location) and what goes in *OpenSearch* (product search).",Medium,day-011,sprint-02,,,,,,,,,,
+D-012,EP-03,Story,"Day 12 · ERDs: identity, catalog, serviceability, pricing","h3. Tasks
+* Draw a Mermaid {{erDiagram}} for each of the four services.
+* Write down the indexes you'll need, such as {{product(slug)}}, {{sku(sku_code)}}, and a GIST index on {{service_zone.area}}.
+* Model GST: tax category per SKU, CGST/SGST vs IGST.
+
+h3. Definition of done
+the four ERDs are drawn, with a sample row for each table.
+
+How-to: Solution tab → Day 12.",Medium,mvp,phase-03,sprint-02,day-012,,,,,,,,
+D-012-1,D-012,Sub-task,Draw a Mermaid erDiagram for each of the four services.,Draw a Mermaid {{erDiagram}} for each of the four services.,Medium,day-012,sprint-02,,,,,,,,,,
+D-012-2,D-012,Sub-task,"Write down the indexes you'll need, such as product(slug), sku(sku_code), and a GIST index on service_zone.area.","Write down the indexes you'll need, such as {{product(slug)}}, {{sku(sku_code)}}, and a GIST index on {{service_zone.area}}.",Medium,day-012,sprint-02,,,,,,,,,,
+D-012-3,D-012,Sub-task,"Model GST: tax category per SKU, CGST/SGST vs IGST.","Model GST: tax category per SKU, CGST/SGST vs IGST.",Medium,day-012,sprint-02,,,,,,,,,,
+D-013,EP-03,Story,"Day 13 · ERDs: inventory, cart, payment, order, checkout, delivery, notification","h3. Tasks
+* Inventory: {{on_hand}}, {{reserved}}, the reservation TTL, the not-oversold {{CHECK}}.
+* Payment: intent → attempts → refunds; store gateway webhook events raw for audit.
+* Order: header + lines + status history; snapshot prices and address.
+* Checkout: saga session + step log.
+
+h3. Definition of done
+all 11 MVP schemas are drawn and reviewed against the Day 8 flows.
+
+How-to: Solution tab → Day 13.",Medium,mvp,phase-03,sprint-02,day-013,,,,,,,,
+D-013-1,D-013,Sub-task,"Inventory: on_hand, reserved, the reservation TTL, the not-oversold CHECK.","Inventory: {{on_hand}}, {{reserved}}, the reservation TTL, the not-oversold {{CHECK}}.",Medium,day-013,sprint-02,,,,,,,,,,
+D-013-2,D-013,Sub-task,Payment: intent → attempts → refunds; store gateway webhook events raw for audit.,Payment: intent → attempts → refunds; store gateway webhook events raw for audit.,Medium,day-013,sprint-02,,,,,,,,,,
+D-013-3,D-013,Sub-task,Order: header + lines + status history; snapshot prices and address.,Order: header + lines + status history; snapshot prices and address.,Medium,day-013,sprint-02,,,,,,,,,,
+D-013-4,D-013,Sub-task,Checkout: saga session + step log.,Checkout: saga session + step log.,Medium,day-013,sprint-02,,,,,,,,,,
+D-014,EP-03,Story,Day 14 · OpenAPI contracts,"h3. Tasks
+* Write {{openapi.yaml}} for each MVP service using the REST conventions.
+* Define the error responses (Problem Details) and the {{Idempotency-Key}} header.
+* Start a *mock server* (Prism or WireMock) so frontend work can begin early.
+
+h3. Definition of done
+the specs lint cleanly (e.g. with Spectral) and the mock server answers {{GET /products}}.
+
+How-to: Solution tab → Day 14.",Medium,mvp,phase-03,sprint-02,day-014,,,,,,,,
+D-014-1,D-014,Sub-task,Write openapi.yaml for each MVP service using the REST conventions.,Write {{openapi.yaml}} for each MVP service using the REST conventions.,Medium,day-014,sprint-02,,,,,,,,,,
+D-014-2,D-014,Sub-task,Define the error responses (Problem Details) and the Idempotency-Key header.,Define the error responses (Problem Details) and the {{Idempotency-Key}} header.,Medium,day-014,sprint-02,,,,,,,,,,
+D-014-3,D-014,Sub-task,Start a mock server (Prism or WireMock) so frontend work can begin early.,Start a *mock server* (Prism or WireMock) so frontend work can begin early.,Medium,day-014,sprint-02,,,,,,,,,,
+D-015,EP-03,Story,Day 15 · Event schemas & design review 📐,"h3. Tasks
+* Write a JSON Schema (or Avro) for every event in the MVP event list.
+* Build an *event catalog* page: producer, consumers, and payload for each event.
+* *Design review:* walk through every MVP user story and check that it's covered by an API, a table, or an event.
+
+h3. Definition of done
+📐 *the design is frozen* (v1). From now on, changes go through an ADR.
+
+How-to: Solution tab → Day 15.",Medium,mvp,phase-03,sprint-02,day-015,,,,,,,,
+D-015-1,D-015,Sub-task,Write a JSON Schema (or Avro) for every event in the MVP event list.,Write a JSON Schema (or Avro) for every event in the MVP event list.,Medium,day-015,sprint-02,,,,,,,,,,
+D-015-2,D-015,Sub-task,"Build an event catalog page: producer, consumers, and payload for each event.","Build an *event catalog* page: producer, consumers, and payload for each event.",Medium,day-015,sprint-02,,,,,,,,,,
+D-015-3,D-015,Sub-task,"Design review: walk through every MVP user story and check that it's covered by an API, a table, or an event.","*Design review:* walk through every MVP user story and check that it's covered by an API, a table, or an event.",Medium,day-015,sprint-02,,,,,,,,,,
+EP-04,,Epic,Phase 4 · Foundations (Days 16–25),"*Goal:* build the plumbing *once* so every service gets it for free. *Output:* a monorepo, a local
+docker stack, shared libraries, a template service, CI, observability, and the gateway.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-04,,,,,,,,,,
+D-016,EP-04,Story,Day 16 · Monorepo & Gradle build,"h3. Tasks
+* Lay out the repo: {{platform/}}, {{services/}}, {{apps/web/}}, {{apps/mobile/}}, {{infra/}}, {{docs/}}.
+* Set up Gradle (Kotlin DSL) with a *version catalog* ({{gradle/libs.versions.toml}}) and convention plugins in {{build-logic/}}.
+* Add Spotless formatting, {{.editorconfig}}, a PR template, and branch protection on {{main}}.
+
+h3. Definition of done
+{{./gradlew build}} passes on an empty multi-module project.
+
+How-to: Solution tab → Day 16.",High,mvp,phase-04,sprint-02,day-016,,,,,,,,
+D-016-1,D-016,Sub-task,"Lay out the repo: platform/, services/, apps/web/, apps/mobile/, infra/, docs/.","Lay out the repo: {{platform/}}, {{services/}}, {{apps/web/}}, {{apps/mobile/}}, {{infra/}}, {{docs/}}.",Medium,day-016,sprint-02,,,,,,,,,,
+D-016-2,D-016,Sub-task,Set up Gradle (Kotlin DSL) with a version catalog (gradle/libs.versions.toml) and convention plugins in build-logic/.,Set up Gradle (Kotlin DSL) with a *version catalog* ({{gradle/libs.versions.toml}}) and convention plugins in {{build-logic/}}.,Medium,day-016,sprint-02,,,,,,,,,,
+D-016-3,D-016,Sub-task,"Add Spotless formatting, .editorconfig, a PR template, and branch protection on main.","Add Spotless formatting, {{.editorconfig}}, a PR template, and branch protection on {{main}}.",Medium,day-016,sprint-02,,,,,,,,,,
+D-017,EP-04,Story,Day 17 · Local stack with docker-compose,"h3. Tasks
+* Run PostgreSQL (+PostGIS), Redis, Kafka (KRaft), Keycloak, OpenSearch, MinIO, and Mailpit.
+* Add an init script that creates one database per service.
+* Add a {{Makefile}} with {{make up}}, {{make down}}, and {{make logs}}.
+
+h3. Definition of done
+{{make up}} starts everything healthy in under 2 minutes.
+
+How-to: Solution tab → Day 17.",High,mvp,phase-04,sprint-02,day-017,,,,,,,,
+D-017-1,D-017,Sub-task,"Run PostgreSQL (+PostGIS), Redis, Kafka (KRaft), Keycloak, OpenSearch, MinIO, and Mailpit.","Run PostgreSQL (+PostGIS), Redis, Kafka (KRaft), Keycloak, OpenSearch, MinIO, and Mailpit.",Medium,day-017,sprint-02,,,,,,,,,,
+D-017-2,D-017,Sub-task,Add an init script that creates one database per service.,Add an init script that creates one database per service.,Medium,day-017,sprint-02,,,,,,,,,,
+D-017-3,D-017,Sub-task,"Add a Makefile with make up, make down, and make logs.","Add a {{Makefile}} with {{make up}}, {{make down}}, and {{make logs}}.",Medium,day-017,sprint-02,,,,,,,,,,
+D-018,EP-04,Story,Day 18 · Shared library: platform-core,"h3. Tasks
+* A {{Money}} value object (long paise + currency), with unit tests for rounding and GST splits.
+* A global exception handler that returns {{ProblemDetail}}.
+* An idempotency-key filter with a store, plus correlation-id propagation.
+
+h3. Definition of done
+{{platform-core}} is published to the build with at least 90% unit test coverage.
+
+h3. Features delivered
+* PLT-003 — Idempotency keys on mutating APIs (platform-core)
+
+How-to: Solution tab → Day 18.",High,mvp,phase-04,sprint-02,day-018,plt-003,,,,,,,
+D-018-1,D-018,Sub-task,"A Money value object (long paise + currency), with unit tests for rounding and GST splits.","A {{Money}} value object (long paise + currency), with unit tests for rounding and GST splits.",Medium,day-018,sprint-02,,,,,,,,,,
+D-018-2,D-018,Sub-task,A global exception handler that returns ProblemDetail.,A global exception handler that returns {{ProblemDetail}}.,Medium,day-018,sprint-02,,,,,,,,,,
+D-018-3,D-018,Sub-task,"An idempotency-key filter with a store, plus correlation-id propagation.","An idempotency-key filter with a store, plus correlation-id propagation.",Medium,day-018,sprint-02,,,,,,,,,,
+D-019,EP-04,Story,Day 19 · Shared library: transactional outbox,"h3. Tasks
+* {{outbox_event}} table + {{OutboxPublisher}} that writes the event in the same transaction as the business change.
+* A relay that polls unpublished rows and sends them to Kafka (or use Debezium CDC later).
+* Topic naming helper and event envelope.
+
+h3. Definition of done
+a Testcontainers test proves an event is published if and only if the transaction commits.
+
+h3. Features delivered
+* PLT-004 — Transactional outbox for events (platform-outbox)
+
+How-to: Solution tab → Day 19.",High,mvp,phase-04,sprint-02,day-019,plt-004,,,,,,,
+D-019-1,D-019,Sub-task,outbox_event table + OutboxPublisher that writes the event in the same transaction as the business change.,{{outbox_event}} table + {{OutboxPublisher}} that writes the event in the same transaction as the business change.,Medium,day-019,sprint-02,,,,,,,,,,
+D-019-2,D-019,Sub-task,A relay that polls unpublished rows and sends them to Kafka (or use Debezium CDC later).,A relay that polls unpublished rows and sends them to Kafka (or use Debezium CDC later).,Medium,day-019,sprint-02,,,,,,,,,,
+D-019-3,D-019,Sub-task,Topic naming helper and event envelope.,Topic naming helper and event envelope.,Medium,day-019,sprint-02,,,,,,,,,,
+D-020,EP-04,Story,Day 20 · Security baseline,"h3. Tasks
+* A Keycloak realm with clients for web, mobile, and admin, and roles CUSTOMER, RIDER, OPS, and ADMIN.
+* Shared Spring Security config: an OAuth2 resource server with JWT validation.
+* A test helper that mints JWTs for tests.
+* *Review day:* check Days 16–20.
+
+h3. Definition of done
+a sample endpoint returns 401 without a token, 403 with the wrong role, and 200 with the right one.
+
+h3. Features delivered
+* ADM-001 — Admin login with roles (OPS, ADMIN, SUPPORT, FINANCE) (identity)
+* PLT-002 — OAuth2 / OIDC security on every service (platform)
+
+How-to: Solution tab → Day 20.",High,mvp,phase-04,sprint-02,day-020,adm-001,plt-002,,,,,,
+D-020-1,D-020,Sub-task,"A Keycloak realm with clients for web, mobile, and admin, and roles CUSTOMER, RIDER, OPS, and ADMIN.","A Keycloak realm with clients for web, mobile, and admin, and roles CUSTOMER, RIDER, OPS, and ADMIN.",Medium,day-020,sprint-02,,,,,,,,,,
+D-020-2,D-020,Sub-task,Shared Spring Security config: an OAuth2 resource server with JWT validation.,Shared Spring Security config: an OAuth2 resource server with JWT validation.,Medium,day-020,sprint-02,,,,,,,,,,
+D-020-3,D-020,Sub-task,A test helper that mints JWTs for tests.,A test helper that mints JWTs for tests.,Medium,day-020,sprint-02,,,,,,,,,,
+D-020-4,D-020,Sub-task,Review day: check Days 16–20.,*Review day:* check Days 16–20.,Medium,day-020,sprint-02,,,,,,,,,,
+D-021,EP-04,Story,Day 21 · The service template,"h3. Tasks
+* {{services/service-template}} with the hexagonal packages {{domain/}}, {{application/}}, {{infrastructure/}}, {{api/}}, and {{config/}}.
+* *ArchUnit* tests that enforce the layering.
+* A Flyway migration, a health endpoint, a Testcontainers base test with {{@ServiceConnection}}, and a Dockerfile.
+
+h3. Definition of done
+copying the template and renaming the package gives you a working service in 10 minutes.
+
+How-to: Solution tab → Day 21.",High,mvp,phase-04,sprint-03,day-021,,,,,,,,
+D-021-1,D-021,Sub-task,"services/service-template with the hexagonal packages domain/, application/, infrastructure/, api/, and config/.","{{services/service-template}} with the hexagonal packages {{domain/}}, {{application/}}, {{infrastructure/}}, {{api/}}, and {{config/}}.",Medium,day-021,sprint-03,,,,,,,,,,
+D-021-2,D-021,Sub-task,ArchUnit tests that enforce the layering.,*ArchUnit* tests that enforce the layering.,Medium,day-021,sprint-03,,,,,,,,,,
+D-021-3,D-021,Sub-task,"A Flyway migration, a health endpoint, a Testcontainers base test with @ServiceConnection, and a Dockerfile.","A Flyway migration, a health endpoint, a Testcontainers base test with {{@ServiceConnection}}, and a Dockerfile.",Medium,day-021,sprint-03,,,,,,,,,,
+D-022,EP-04,Story,Day 22 · CI with GitHub Actions,"h3. Tasks
+* Workflow: build → unit tests → integration tests (Testcontainers) → dependency scan → Docker image build.
+* Only build services that changed (path filters).
+* Run checks on every PR, and push images on merge to {{main}}.
+
+h3. Definition of done
+a PR shows green checks and a red check blocks the merge.
+
+h3. Features delivered
+* PLT-006 — CI/CD pipeline (platform)
+
+How-to: Solution tab → Day 22.",High,mvp,phase-04,sprint-03,day-022,plt-006,,,,,,,
+D-022-1,D-022,Sub-task,Workflow: build → unit tests → integration tests (Testcontainers) → dependency scan → Docker image build.,Workflow: build → unit tests → integration tests (Testcontainers) → dependency scan → Docker image build.,Medium,day-022,sprint-03,,,,,,,,,,
+D-022-2,D-022,Sub-task,Only build services that changed (path filters).,Only build services that changed (path filters).,Medium,day-022,sprint-03,,,,,,,,,,
+D-022-3,D-022,Sub-task,"Run checks on every PR, and push images on merge to main.","Run checks on every PR, and push images on merge to {{main}}.",Medium,day-022,sprint-03,,,,,,,,,,
+D-023,EP-04,Story,Day 23 · Observability,"h3. Tasks
+* OpenTelemetry for traces and metrics, structured JSON logs carrying the trace id.
+* Prometheus + Grafana + Tempo (or Jaeger) in docker-compose.
+* A starter dashboard: request rate, errors, p95 latency, and Kafka lag.
+
+h3. Definition of done
+one request is visible as a trace across two services.
+
+h3. Features delivered
+* PLT-005 — Observability: traces, metrics, logs, alerts (platform)
+
+How-to: Solution tab → Day 23.",High,mvp,phase-04,sprint-03,day-023,plt-005,,,,,,,
+D-023-1,D-023,Sub-task,"OpenTelemetry for traces and metrics, structured JSON logs carrying the trace id.","OpenTelemetry for traces and metrics, structured JSON logs carrying the trace id.",Medium,day-023,sprint-03,,,,,,,,,,
+D-023-2,D-023,Sub-task,Prometheus + Grafana + Tempo (or Jaeger) in docker-compose.,Prometheus + Grafana + Tempo (or Jaeger) in docker-compose.,Medium,day-023,sprint-03,,,,,,,,,,
+D-023-3,D-023,Sub-task,"A starter dashboard: request rate, errors, p95 latency, and Kafka lag.","A starter dashboard: request rate, errors, p95 latency, and Kafka lag.",Medium,day-023,sprint-03,,,,,,,,,,
+D-024,EP-04,Story,Day 24 · API gateway,"h3. Tasks
+* Spring Cloud Gateway: routes per service, JWT check, CORS, and Redis-backed rate limiting (with a strict limit on OTP).
+* Pass a correlation id downstream.
+
+h3. Definition of done
+every service is reachable through {{localhost:8080/api/v1/...}}.
+
+h3. Features delivered
+* CUS-006 — Browse as a guest without logging in (gateway, catalog)
+* PLT-001 — API gateway with rate limiting (api-gateway)
+
+How-to: Solution tab → Day 24.",High,mvp,phase-04,sprint-03,day-024,cus-006,plt-001,,,,,,
+D-024-1,D-024,Sub-task,"Spring Cloud Gateway: routes per service, JWT check, CORS, and Redis-backed rate limiting (with a strict limit on OTP).","Spring Cloud Gateway: routes per service, JWT check, CORS, and Redis-backed rate limiting (with a strict limit on OTP).",Medium,day-024,sprint-03,,,,,,,,,,
+D-024-2,D-024,Sub-task,Pass a correlation id downstream.,Pass a correlation id downstream.,Medium,day-024,sprint-03,,,,,,,,,,
+D-025,EP-04,Story,Day 25 · Frontend skeletons & foundations review 🧱,"h3. Tasks
+* {{ng new}} the customer web app and the admin console. Flutter: {{flutter create}} the customer app and the rider app.
+* Each app calls one mock endpoint and shows the result.
+* *Review:* demo the whole foundation and update the plan.
+
+h3. Definition of done
+🧱 *the foundations are ready.* All four apps run, and the template service passes CI.
+
+How-to: Solution tab → Day 25.",High,mvp,phase-04,sprint-03,day-025,,,,,,,,
+D-025-1,D-025,Sub-task,ng new the customer web app and the admin console. Flutter: flutter create the customer app and the rider app.,{{ng new}} the customer web app and the admin console. Flutter: {{flutter create}} the customer app and the rider app.,Medium,day-025,sprint-03,,,,,,,,,,
+D-025-2,D-025,Sub-task,Each app calls one mock endpoint and shows the result.,Each app calls one mock endpoint and shows the result.,Medium,day-025,sprint-03,,,,,,,,,,
+D-025-3,D-025,Sub-task,Review: demo the whole foundation and update the plan.,*Review:* demo the whole foundation and update the plan.,Medium,day-025,sprint-03,,,,,,,,,,
+EP-05,,Epic,Phase 5 · Core Services (Days 26–45),"*Goal:* a logged-in customer can see products available at *their* store, with correct prices, and fill
+a cart. *Every service starts as a copy of {{service-template}}.* Each service's last day covers its
+tests, security rules, and Docker image.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-05,,,,,,,,,,
+D-026,EP-05,Story,Day 26 · Identity schema & user registration,"h3. Tasks
+* Copy the template to {{identity-service}} and add a Flyway migration for {{app_user}}, {{role}}, {{user_role}}, {{address}}, and {{otp_challenge}}.
+* Registration use case: create a Keycloak user, then the local user (and roll back the Keycloak user if the second step fails).
+
+h3. Definition of done
+a user row and a Keycloak user are created in one request, idempotently.
+
+How-to: Solution tab → Day 26.",High,mvp,phase-05,sprint-03,day-026,,,,,,,,
+D-026-1,D-026,Sub-task,"Copy the template to identity-service and add a Flyway migration for app_user, role, user_role, address, and otp_challenge.","Copy the template to {{identity-service}} and add a Flyway migration for {{app_user}}, {{role}}, {{user_role}}, {{address}}, and {{otp_challenge}}.",Medium,day-026,sprint-03,,,,,,,,,,
+D-026-2,D-026,Sub-task,"Registration use case: create a Keycloak user, then the local user (and roll back the Keycloak user if the second step fails).","Registration use case: create a Keycloak user, then the local user (and roll back the Keycloak user if the second step fails).",Medium,day-026,sprint-03,,,,,,,,,,
+D-027,EP-05,Story,Day 27 · Mobile OTP login,"h3. Tasks
+* {{POST /auth/otp}} sends an OTP (log it locally, use a real SMS provider later). Rate-limit in Redis: at most 3 per 10 minutes.
+* {{POST /auth/otp/verify}} exchanges the OTP for tokens (via Keycloak token exchange or a custom authenticator).
+
+h3. Definition of done
+OTP login returns a JWT; the 6th wrong attempt is blocked.
+
+h3. Features delivered
+* CUS-002 — Sign up / log in with mobile number + OTP (identity)
+
+How-to: Solution tab → Day 27.",High,mvp,phase-05,sprint-03,day-027,cus-002,,,,,,,
+D-027-1,D-027,Sub-task,"POST /auth/otp sends an OTP (log it locally, use a real SMS provider later). Rate-limit in Redis: at most 3 per 10 minutes.","{{POST /auth/otp}} sends an OTP (log it locally, use a real SMS provider later). Rate-limit in Redis: at most 3 per 10 minutes.",Medium,day-027,sprint-03,,,,,,,,,,
+D-027-2,D-027,Sub-task,POST /auth/otp/verify exchanges the OTP for tokens (via Keycloak token exchange or a custom authenticator).,{{POST /auth/otp/verify}} exchanges the OTP for tokens (via Keycloak token exchange or a custom authenticator).,Medium,day-027,sprint-03,,,,,,,,,,
+D-028,EP-05,Story,"Day 28 · Profile, addresses & tests","h3. Tasks
+* {{GET/PUT /users/me}}; CRUD for addresses with lat/lng; set a default address.
+* Publish {{identity.user.registered}} through the outbox.
+* Delivery instructions and a contactless flag per address; consent records (terms, privacy, marketing); active sessions and log-out-everywhere.
+
+h3. Definition of done
+unit, slice, and Testcontainers tests pass, and the role matrix is enforced.
+
+h3. Features delivered
+* CUS-007 — Profile: name, email, date of birth (identity)
+* CUS-008 — Multiple addresses with a map pin and labels (Home / Work / Other) (identity)
+* CUS-010 — Delivery instructions per address (floor, gate code, leave at door) (identity)
+* CUS-015 — Active sessions, log out of all devices (identity)
+* CUS-017 — Consent capture: terms, privacy, marketing opt-in (identity)
+* CUS-083 — Contactless delivery option (identity, delivery)
+
+How-to: Solution tab → Day 28.",High,mvp,phase-05,sprint-03,day-028,cus-007,cus-008,cus-010,cus-015,cus-017,cus-083,,
+D-028-1,D-028,Sub-task,GET/PUT /users/me; CRUD for addresses with lat/lng; set a default address.,{{GET/PUT /users/me}}; CRUD for addresses with lat/lng; set a default address.,Medium,day-028,sprint-03,,,,,,,,,,
+D-028-2,D-028,Sub-task,Publish identity.user.registered through the outbox.,Publish {{identity.user.registered}} through the outbox.,Medium,day-028,sprint-03,,,,,,,,,,
+D-028-3,D-028,Sub-task,"Delivery instructions and a contactless flag per address; consent records (terms, privacy, marketing); active sessions and log-out-everywhere.","Delivery instructions and a contactless flag per address; consent records (terms, privacy, marketing); active sessions and log-out-everywhere.",Medium,day-028,sprint-03,,,,,,,,,,
+D-029,EP-05,Story,Day 29 · Catalog schema,"h3. Tasks
+* Migrations for {{category}} (tree), {{brand}}, {{product}} (JSONB attributes), {{sku}}, and {{product_image}}.
+* Seed script with real grocery categories: fruits & vegetables, dairy, staples, snacks, household.
+
+h3. Definition of done
+the migration runs and the seed loads 100 products in 5 categories.
+
+h3. Features delivered
+* CUS-053 — Nutrition, ingredients, allergens, veg/non-veg mark, FSSAI licence (catalog)
+* CUS-054 — Legal Metrology info: manufacturer, origin, net quantity, shelf life (catalog)
+
+How-to: Solution tab → Day 29.",High,mvp,phase-05,sprint-03,day-029,cus-053,cus-054,,,,,,
+D-029-1,D-029,Sub-task,"Migrations for category (tree), brand, product (JSONB attributes), sku, and product_image.","Migrations for {{category}} (tree), {{brand}}, {{product}} (JSONB attributes), {{sku}}, and {{product_image}}.",Medium,day-029,sprint-03,,,,,,,,,,
+D-029-2,D-029,Sub-task,"Seed script with real grocery categories: fruits & vegetables, dairy, staples, snacks, household.","Seed script with real grocery categories: fruits & vegetables, dairy, staples, snacks, household.",Medium,day-029,sprint-03,,,,,,,,,,
+D-030,EP-05,Story,Day 30 · Admin catalog APIs,"h3. Tasks
+* Create/update/publish products and SKUs (ADMIN only), with validation and slug generation.
+* Domain rules: a product can't be published without a SKU and an image.
+
+h3. Definition of done
+an admin can create a product with 2 pack sizes through the API.
+
+h3. Features delivered
+* CUS-051 — Pack sizes / variants (500 g, 1 kg, 5 kg) (catalog)
+* ADM-002 — Category and brand management (catalog)
+* ADM-003 — Product and SKU management with images (catalog)
+
+How-to: Solution tab → Day 30.",High,mvp,phase-05,sprint-03,day-030,cus-051,adm-002,adm-003,,,,,
+D-030-1,D-030,Sub-task,"Create/update/publish products and SKUs (ADMIN only), with validation and slug generation.","Create/update/publish products and SKUs (ADMIN only), with validation and slug generation.",Medium,day-030,sprint-03,,,,,,,,,,
+D-030-2,D-030,Sub-task,Domain rules: a product can't be published without a SKU and an image.,Domain rules: a product can't be published without a SKU and an image.,Medium,day-030,sprint-03,,,,,,,,,,
+D-031,EP-05,Story,Day 31 · Images & customer browse APIs,"h3. Tasks
+* Image upload to S3/MinIO with presigned URLs and generated thumbnails.
+* {{GET /categories}}, {{GET /products?categoryId=}}, {{GET /products/{slug}}}, cached in Redis.
+
+h3. Definition of done
+the browse APIs respond in under 100 ms (p95) locally.
+
+h3. Features delivered
+* CUS-030 — Home banners and carousels (catalog)
+* CUS-031 — Category grid and sub-category navigation (catalog)
+* CUS-050 — Product detail: image gallery with zoom, description (catalog)
+
+How-to: Solution tab → Day 31.",High,mvp,phase-05,sprint-04,day-031,cus-030,cus-031,cus-050,,,,,
+D-031-1,D-031,Sub-task,Image upload to S3/MinIO with presigned URLs and generated thumbnails.,Image upload to S3/MinIO with presigned URLs and generated thumbnails.,Medium,day-031,sprint-04,,,,,,,,,,
+D-031-2,D-031,Sub-task,"GET /categories, GET /products?categoryId=, GET /products/{slug}, cached in Redis.","{{GET /categories}}, {{GET /products?categoryId=}}, {{GET /products/{slug}}}, cached in Redis.",Medium,day-031,sprint-04,,,,,,,,,,
+D-032,EP-05,Story,Day 32 · Catalog events & tests,"h3. Tasks
+* Publish {{catalog.product.published}} and {{catalog.product.updated}}.
+* Contract tests for the browse API; ArchUnit stays green.
+
+h3. Definition of done
+publishing a product emits an event that is visible in Kafka.
+
+How-to: Solution tab → Day 32.",High,mvp,phase-05,sprint-04,day-032,,,,,,,,
+D-032-1,D-032,Sub-task,Publish catalog.product.published and catalog.product.updated.,Publish {{catalog.product.published}} and {{catalog.product.updated}}.,Medium,day-032,sprint-04,,,,,,,,,,
+D-032-2,D-032,Sub-task,Contract tests for the browse API; ArchUnit stays green.,Contract tests for the browse API; ArchUnit stays green.,Medium,day-032,sprint-04,,,,,,,,,,
+D-033,EP-05,Story,Day 33 · Dark stores & zones with PostGIS,"h3. Tasks
+* {{dark_store}}, and {{service_zone}} with a {{geometry(Polygon, 4326)}} column.
+* Admin API to upload a zone polygon as GeoJSON.
+
+h3. Definition of done
+the migration runs with a GIST index and 2 sample zones.
+
+h3. Features delivered
+* ADM-008 — Dark stores and delivery zones (polygon editor) (serviceability)
+
+How-to: Solution tab → Day 33.",High,mvp,phase-05,sprint-04,day-033,adm-008,,,,,,,
+D-033-1,D-033,Sub-task,"dark_store, and service_zone with a geometry(Polygon, 4326) column.","{{dark_store}}, and {{service_zone}} with a {{geometry(Polygon, 4326)}} column.",Medium,day-033,sprint-04,,,,,,,,,,
+D-033-2,D-033,Sub-task,Admin API to upload a zone polygon as GeoJSON.,Admin API to upload a zone polygon as GeoJSON.,Medium,day-033,sprint-04,,,,,,,,,,
+D-034,EP-05,Story,Day 34 · Location → store resolution,"h3. Tasks
+* {{GET /serviceability?lat=&lng=}} uses {{ST_Covers}} to find the store and the delivery modes it offers (instant / slotted).
+* Cache results by geohash in Redis.
+
+h3. Definition of done
+a point inside zone A resolves to store A; a point outside returns 'not serviceable'.
+
+h3. Features delivered
+* CUS-020 — Check whether a pincode / location is serviceable (serviceability)
+* CUS-021 — Show the ETA on home (""delivery in 15 min"") (serviceability)
+
+How-to: Solution tab → Day 34.",High,mvp,phase-05,sprint-04,day-034,cus-020,cus-021,,,,,,
+D-034-1,D-034,Sub-task,GET /serviceability?lat=&lng= uses ST_Covers to find the store and the delivery modes it offers (instant / slotted).,{{GET /serviceability?lat=&lng=}} uses {{ST_Covers}} to find the store and the delivery modes it offers (instant / slotted).,Medium,day-034,sprint-04,,,,,,,,,,
+D-034-2,D-034,Sub-task,Cache results by geohash in Redis.,Cache results by geohash in Redis.,Medium,day-034,sprint-04,,,,,,,,,,
+D-035,EP-05,Story,Day 35 · Delivery slots & capacity,"h3. Tasks
+* {{delivery_slot}} and {{slot_capacity}} per store; {{GET /slots?storeId=&date=}}.
+* Reserve and release slot capacity (this step is called by checkout later).
+
+h3. Definition of done
+booking a full slot fails with 409, including under concurrent requests.
+
+h3. Features delivered
+* CUS-024 — Store-closed / outside-hours banner with the next available slot (serviceability)
+* CUS-081 — Delivery mode: instant (10–30 min) or scheduled (serviceability)
+* CUS-082 — Slot picker with live capacity (serviceability)
+* OPS-012 — Store open/close hours and holidays (serviceability)
+* OPS-013 — Slot capacity management (serviceability)
+* ADM-009 — Delivery slot setup (serviceability)
+
+How-to: Solution tab → Day 35.",High,mvp,phase-05,sprint-04,day-035,cus-024,cus-081,cus-082,ops-012,ops-013,adm-009,,
+D-035-1,D-035,Sub-task,delivery_slot and slot_capacity per store; GET /slots?storeId=&date=.,{{delivery_slot}} and {{slot_capacity}} per store; {{GET /slots?storeId=&date=}}.,Medium,day-035,sprint-04,,,,,,,,,,
+D-035-2,D-035,Sub-task,Reserve and release slot capacity (this step is called by checkout later).,Reserve and release slot capacity (this step is called by checkout later).,Medium,day-035,sprint-04,,,,,,,,,,
+D-036,EP-05,Story,Day 36 · Pricing schema,"h3. Tasks
+* {{price}} (per SKU, per store or zone, MRP and selling price), {{tax_category}}, {{sku_tax}}, and {{fee_rule}} (delivery fee, small-cart fee).
+
+h3. Definition of done
+seeded prices exist for every seeded SKU.
+
+h3. Features delivered
+* ADM-006 — Tax setup: GST rate and HSN code per SKU (pricing)
+* ADM-007 — Fee rules: delivery, handling, small-cart (pricing)
+
+How-to: Solution tab → Day 36.",High,mvp,phase-05,sprint-04,day-036,adm-006,adm-007,,,,,,
+D-036-1,D-036,Sub-task,"price (per SKU, per store or zone, MRP and selling price), tax_category, sku_tax, and fee_rule (delivery fee, small-cart fee).","{{price}} (per SKU, per store or zone, MRP and selling price), {{tax_category}}, {{sku_tax}}, and {{fee_rule}} (delivery fee, small-cart fee).",Medium,day-036,sprint-04,,,,,,,,,,
+D-037,EP-05,Story,Day 37 · Price & GST engine (pure domain),"h3. Tasks
+* Pure domain code with no Spring: line total → discount → taxable value → CGST/SGST → fees → grand total, all as {{long}} paise.
+* Free delivery above a threshold (e.g. ₹199).
+
+h3. Definition of done
+50+ unit tests cover rounding, GST splits, and fee thresholds.
+
+h3. Features delivered
+* CUS-052 — MRP, selling price, % off, unit price (₹/kg, ₹/L) (pricing)
+* CUS-074 — Bill details: item total, savings, GST, delivery, handling and small-cart fees (pricing)
+
+How-to: Solution tab → Day 37.",High,mvp,phase-05,sprint-04,day-037,cus-052,cus-074,,,,,,
+D-037-1,D-037,Sub-task,"Pure domain code with no Spring: line total → discount → taxable value → CGST/SGST → fees → grand total, all as long paise.","Pure domain code with no Spring: line total → discount → taxable value → CGST/SGST → fees → grand total, all as {{long}} paise.",Medium,day-037,sprint-04,,,,,,,,,,
+D-037-2,D-037,Sub-task,Free delivery above a threshold (e.g. ₹199).,Free delivery above a threshold (e.g. ₹199).,Medium,day-037,sprint-04,,,,,,,,,,
+D-038,EP-05,Story,Day 38 · Quote API & tests,"h3. Tasks
+* {{POST /prices/quote}} takes a cart and an address and returns a line-by-line breakdown.
+* Admin price update publishes {{pricing.price.changed}}.
+
+h3. Definition of done
+the same input always gives the same quote (idempotent {{finalize}}).
+
+h3. Features delivered
+* CUS-075 — Minimum order value and free-delivery nudge (""add ₹40 more"") (pricing)
+* ADM-005 — Price management and scheduled price changes (pricing)
+
+How-to: Solution tab → Day 38.",High,mvp,phase-05,sprint-04,day-038,cus-075,adm-005,,,,,,
+D-038-1,D-038,Sub-task,POST /prices/quote takes a cart and an address and returns a line-by-line breakdown.,{{POST /prices/quote}} takes a cart and an address and returns a line-by-line breakdown.,Medium,day-038,sprint-04,,,,,,,,,,
+D-038-2,D-038,Sub-task,Admin price update publishes pricing.price.changed.,Admin price update publishes {{pricing.price.changed}}.,Medium,day-038,sprint-04,,,,,,,,,,
+D-039,EP-05,Story,Day 39 · Inventory schema,"h3. Tasks
+* {{stock_item}} (store × SKU), {{reservation}}, {{reservation_line}}, {{stock_movement}} (an audit ledger).
+* Admin: receive stock and adjust stock.
+
+h3. Definition of done
+the migration includes the {{reserved <= on_hand}} CHECK.
+
+h3. Features delivered
+* OPS-001 — Goods receiving (GRN) against a purchase order (inventory)
+* OPS-003 — Stock adjustments (damaged, expired, lost) with a reason (inventory)
+
+How-to: Solution tab → Day 39.",High,mvp,phase-05,sprint-04,day-039,ops-001,ops-003,,,,,,
+D-039-1,D-039,Sub-task,"stock_item (store × SKU), reservation, reservation_line, stock_movement (an audit ledger).","{{stock_item}} (store × SKU), {{reservation}}, {{reservation_line}}, {{stock_movement}} (an audit ledger).",Medium,day-039,sprint-04,,,,,,,,,,
+D-039-2,D-039,Sub-task,Admin: receive stock and adjust stock.,Admin: receive stock and adjust stock.,Medium,day-039,sprint-04,,,,,,,,,,
+D-040,EP-05,Story,Day 40 · Reserve / confirm / release,"h3. Tasks
+* {{POST /reservations}} locks rows ({{SELECT … FOR UPDATE}}, ordered by sku_id to avoid deadlocks) and increments {{reserved}}.
+* Confirm (called by checkout's CONFIRM step: {{reserved}} and {{on_hand}} both drop, and a SALE movement is written) and release (on checkout failure or timeout).
+
+h3. Definition of done
+a reservation holds stock and releasing it restores availability.
+
+How-to: Solution tab → Day 40.",High,mvp,phase-05,sprint-04,day-040,,,,,,,,
+D-040-1,D-040,Sub-task,"POST /reservations locks rows (SELECT … FOR UPDATE, ordered by sku_id to avoid deadlocks) and increments reserved.","{{POST /reservations}} locks rows ({{SELECT … FOR UPDATE}}, ordered by sku_id to avoid deadlocks) and increments {{reserved}}.",Medium,day-040,sprint-04,,,,,,,,,,
+D-040-2,D-040,Sub-task,"Confirm (called by checkout's CONFIRM step: reserved and on_hand both drop, and a SALE movement is written) and release (on checkout failure or timeout).","Confirm (called by checkout's CONFIRM step: {{reserved}} and {{on_hand}} both drop, and a SALE movement is written) and release (on checkout failure or timeout).",Medium,day-040,sprint-04,,,,,,,,,,
+D-041,EP-05,Story,Day 41 · Concurrency & expiry,"h3. Tasks
+* A scheduled sweeper releases expired reservations (15-minute TTL). It is a backstop: checkout times out after 10 minutes and releases stock itself (BR-06).
+* {{GET /availability?storeId=&skuIds=}} for the product pages.
+
+h3. Definition of done
+a test with 100 threads buying the last 10 units never oversells.
+
+h3. Features delivered
+* CUS-055 — Stock status and max quantity per order (inventory)
+
+How-to: Solution tab → Day 41.",High,mvp,phase-05,sprint-05,day-041,cus-055,,,,,,,
+D-041-1,D-041,Sub-task,A scheduled sweeper releases expired reservations (15-minute TTL). It is a backstop: checkout times out after 10 minutes and releases stock itself (BR-06).,A scheduled sweeper releases expired reservations (15-minute TTL). It is a backstop: checkout times out after 10 minutes and releases stock itself (BR-06).,Medium,day-041,sprint-05,,,,,,,,,,
+D-041-2,D-041,Sub-task,GET /availability?storeId=&skuIds= for the product pages.,{{GET /availability?storeId=&skuIds=}} for the product pages.,Medium,day-041,sprint-05,,,,,,,,,,
+D-042,EP-05,Story,Day 42 · Inventory events & tests,"h3. Tasks
+* Publish {{inventory.availability.changed}} (in-stock ↔ out-of-stock transitions only).
+* Consume {{order.cancelled}} idempotently and put the stock back (a RETURN movement). Inventory does not consume {{order.placed}}: checkout already confirmed the stock.
+
+h3. Definition of done
+consuming {{order.cancelled}} returns stock exactly once.
+
+How-to: Solution tab → Day 42.",High,mvp,phase-05,sprint-05,day-042,,,,,,,,
+D-042-1,D-042,Sub-task,Publish inventory.availability.changed (in-stock ↔ out-of-stock transitions only).,Publish {{inventory.availability.changed}} (in-stock ↔ out-of-stock transitions only).,Medium,day-042,sprint-05,,,,,,,,,,
+D-042-2,D-042,Sub-task,Consume order.cancelled idempotently and put the stock back (a RETURN movement). Inventory does not consume order.placed: checkout already confirmed the stock.,Consume {{order.cancelled}} idempotently and put the stock back (a RETURN movement). Inventory does not consume {{order.placed}}: checkout already confirmed the stock.,Medium,day-042,sprint-05,,,,,,,,,,
+D-043,EP-05,Story,Day 43 · Cart model in Redis,"h3. Tasks
+* Store the cart as a Redis hash {{cart:{userId}}} with a 30-day TTL, plus {{saved_item}} in PostgreSQL.
+* Rules: max quantity per SKU, max lines per cart.
+
+h3. Definition of done
+cart items survive a service restart (Redis persistence configured).
+
+h3. Features delivered
+* CUS-071 — Cart saved across devices (cart)
+* CUS-076 — Save for later (cart)
+* CUS-077 — Cart rules: max lines, max quantity per SKU (cart)
+
+How-to: Solution tab → Day 43.",High,mvp,phase-05,sprint-05,day-043,cus-071,cus-076,cus-077,,,,,
+D-043-1,D-043,Sub-task,"Store the cart as a Redis hash cart:{userId} with a 30-day TTL, plus saved_item in PostgreSQL.","Store the cart as a Redis hash {{cart:{userId}}} with a 30-day TTL, plus {{saved_item}} in PostgreSQL.",Medium,day-043,sprint-05,,,,,,,,,,
+D-043-2,D-043,Sub-task,"Rules: max quantity per SKU, max lines per cart.","Rules: max quantity per SKU, max lines per cart.",Medium,day-043,sprint-05,,,,,,,,,,
+D-044,EP-05,Story,Day 44 · Cart API with live price & stock,"h3. Tasks
+* {{GET /cart}} enriches items with the price (pricing quote) and stock (inventory availability), calling both in parallel on virtual threads.
+* {{PUT /cart/items/{skuId}}} and {{DELETE /cart/items/{skuId}}}.
+
+h3. Definition of done
+the cart shows ₹ totals from pricing and marks out-of-stock items.
+
+h3. Features delivered
+* CUS-070 — Add / update / remove with a quantity stepper (cart)
+* CUS-073 — Live price and stock re-check in the cart (cart)
+
+How-to: Solution tab → Day 44.",High,mvp,phase-05,sprint-05,day-044,cus-070,cus-073,,,,,,
+D-044-1,D-044,Sub-task,"GET /cart enriches items with the price (pricing quote) and stock (inventory availability), calling both in parallel on virtual threads.","{{GET /cart}} enriches items with the price (pricing quote) and stock (inventory availability), calling both in parallel on virtual threads.",Medium,day-044,sprint-05,,,,,,,,,,
+D-044-2,D-044,Sub-task,PUT /cart/items/{skuId} and DELETE /cart/items/{skuId}.,{{PUT /cart/items/{skuId}}} and {{DELETE /cart/items/{skuId}}}.,Medium,day-044,sprint-05,,,,,,,,,,
+D-045,EP-05,Story,Day 45 · Guest cart merge & review 🛒,"h3. Tasks
+* Merge the guest cart (keyed by device id) into the user's cart on login.
+* *Review:* an end-to-end script across identity → serviceability → catalog → cart.
+
+h3. Definition of done
+🛒 *browse and cart work:* log in → find milk → add 2 → see the correct total.
+
+h3. Features delivered
+* CUS-072 — Guest cart merged into the user cart on login (cart)
+
+How-to: Solution tab → Day 45.",High,mvp,phase-05,sprint-05,day-045,cus-072,,,,,,,
+D-045-1,D-045,Sub-task,Merge the guest cart (keyed by device id) into the user's cart on login.,Merge the guest cart (keyed by device id) into the user's cart on login.,Medium,day-045,sprint-05,,,,,,,,,,
+D-045-2,D-045,Sub-task,Review: an end-to-end script across identity → serviceability → catalog → cart.,*Review:* an end-to-end script across identity → serviceability → catalog → cart.,Medium,day-045,sprint-05,,,,,,,,,,
+EP-06,,Epic,Phase 6 · Checkout & Orders (Days 46–60),"*Goal:* the hardest part of the system. A customer pays and an order is created, and **every failure is
+handled**: payment fails, stock runs out, the user double-clicks, a webhook arrives twice.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-06,,,,,,,,,,
+D-046,EP-06,Story,Day 46 · Payment schema & gateway choice,"h3. Tasks
+* {{payment_intent}}, {{payment_attempt}}, {{refund}}, {{webhook_event}} (raw payload).
+* Create a Razorpay or Cashfree *test account*; write an ADR for the choice.
+
+h3. Definition of done
+the migration runs and the gateway sandbox credentials are stored as secrets, not in Git.
+
+How-to: Solution tab → Day 46.",High,mvp,phase-06,sprint-05,day-046,,,,,,,,
+D-046-1,D-046,Sub-task,"payment_intent, payment_attempt, refund, webhook_event (raw payload).","{{payment_intent}}, {{payment_attempt}}, {{refund}}, {{webhook_event}} (raw payload).",Medium,day-046,sprint-05,,,,,,,,,,
+D-046-2,D-046,Sub-task,Create a Razorpay or Cashfree test account; write an ADR for the choice.,Create a Razorpay or Cashfree *test account*; write an ADR for the choice.,Medium,day-046,sprint-05,,,,,,,,,,
+D-047,EP-06,Story,Day 47 · Create payment intent,"h3. Tasks
+* {{POST /payments/intents}} creates a gateway order and returns the client data the app needs to open the payment sheet.
+* Add a {{PaymentGateway}} port in the domain and a Razorpay adapter in infrastructure.
+
+h3. Definition of done
+a test UPI payment completes in the sandbox.
+
+h3. Features delivered
+* CUS-090 — UPI (intent, collect, QR) (payment)
+* CUS-091 — Debit and credit cards (payment)
+* CUS-092 — Net banking (payment)
+* CUS-094 — Third-party wallets (Paytm, PhonePe, Amazon Pay) via the gateway (payment)
+
+How-to: Solution tab → Day 47.",High,mvp,phase-06,sprint-05,day-047,cus-090,cus-091,cus-092,cus-094,,,,
+D-047-1,D-047,Sub-task,POST /payments/intents creates a gateway order and returns the client data the app needs to open the payment sheet.,{{POST /payments/intents}} creates a gateway order and returns the client data the app needs to open the payment sheet.,Medium,day-047,sprint-05,,,,,,,,,,
+D-047-2,D-047,Sub-task,Add a PaymentGateway port in the domain and a Razorpay adapter in infrastructure.,Add a {{PaymentGateway}} port in the domain and a Razorpay adapter in infrastructure.,Medium,day-047,sprint-05,,,,,,,,,,
+D-048,EP-06,Story,Day 48 · Webhooks & idempotency,"h3. Tasks
+* {{POST /payments/webhooks/razorpay}}: verify the signature, store the raw event, dedupe by event id.
+* Publish {{payment.payment.succeeded}} / {{failed}} via the outbox; a reconciliation job checks gateway status for intents stuck in PENDING.
+
+h3. Definition of done
+sending the same webhook 3 times creates exactly 1 success event.
+
+h3. Features delivered
+* CUS-102 — Payment status reconciliation (stuck ""pending"" payments) (payment)
+
+How-to: Solution tab → Day 48.",High,mvp,phase-06,sprint-05,day-048,cus-102,,,,,,,
+D-048-1,D-048,Sub-task,"POST /payments/webhooks/razorpay: verify the signature, store the raw event, dedupe by event id.","{{POST /payments/webhooks/razorpay}}: verify the signature, store the raw event, dedupe by event id.",Medium,day-048,sprint-05,,,,,,,,,,
+D-048-2,D-048,Sub-task,Publish payment.payment.succeeded / failed via the outbox; a reconciliation job checks gateway status for intents stuck in PENDING.,Publish {{payment.payment.succeeded}} / {{failed}} via the outbox; a reconciliation job checks gateway status for intents stuck in PENDING.,Medium,day-048,sprint-05,,,,,,,,,,
+D-049,EP-06,Story,"Day 49 · Refunds, COD & tests","h3. Tasks
+* Full and partial refunds; consume {{order.cancelled}} to trigger refunds.
+* Cash on delivery as a payment method with no gateway call.
+
+h3. Definition of done
+full and partial refunds work in the sandbox; WireMock tests cover gateway errors.
+
+h3. Features delivered
+* CUS-093 — Cash on delivery, with an order-value limit (payment)
+* CUS-101 — Automatic refund on cancellation or failure (payment)
+* FIN-003 — Refund tracking (payment)
+
+How-to: Solution tab → Day 49.",High,mvp,phase-06,sprint-05,day-049,cus-093,cus-101,fin-003,,,,,
+D-049-1,D-049,Sub-task,Full and partial refunds; consume order.cancelled to trigger refunds.,Full and partial refunds; consume {{order.cancelled}} to trigger refunds.,Medium,day-049,sprint-05,,,,,,,,,,
+D-049-2,D-049,Sub-task,Cash on delivery as a payment method with no gateway call.,Cash on delivery as a payment method with no gateway call.,Medium,day-049,sprint-05,,,,,,,,,,
+D-050,EP-06,Story,Day 50 · Order schema,"h3. Tasks
+* {{customer_order}} (with an address snapshot), {{order_line}} (with price snapshots), {{order_status_history}}.
+* Generate human-friendly order numbers.
+
+h3. Definition of done
+the migration runs; order numbers look like {{GR-2611-000123}}.
+
+How-to: Solution tab → Day 50.",High,mvp,phase-06,sprint-05,day-050,,,,,,,,
+D-050-1,D-050,Sub-task,"customer_order (with an address snapshot), order_line (with price snapshots), order_status_history.","{{customer_order}} (with an address snapshot), {{order_line}} (with price snapshots), {{order_status_history}}.",Medium,day-050,sprint-05,,,,,,,,,,
+D-050-2,D-050,Sub-task,Generate human-friendly order numbers.,Generate human-friendly order numbers.,Medium,day-050,sprint-05,,,,,,,,,,
+D-051,EP-06,Story,Day 51 · Order state machine (pure domain),"h3. Tasks
+* A sealed {{OrderStatus}} with allowed transitions as in the state diagram.
+* Illegal transitions throw a domain exception, which becomes a 409 ProblemDetail.
+
+h3. Definition of done
+unit tests cover every allowed and forbidden transition.
+
+How-to: Solution tab → Day 51.",High,mvp,phase-06,sprint-06,day-051,,,,,,,,
+D-051-1,D-051,Sub-task,A sealed OrderStatus with allowed transitions as in the state diagram.,A sealed {{OrderStatus}} with allowed transitions as in the state diagram.,Medium,day-051,sprint-06,,,,,,,,,,
+D-051-2,D-051,Sub-task,"Illegal transitions throw a domain exception, which becomes a 409 ProblemDetail.","Illegal transitions throw a domain exception, which becomes a 409 ProblemDetail.",Medium,day-051,sprint-06,,,,,,,,,,
+D-052,EP-06,Story,Day 52 · Order APIs,"h3. Tasks
+* Customer: {{GET /orders}}, {{GET /orders/{id}}}, {{POST /orders/{id}/cancel}} (before PACKING only).
+* Ops: an order queue by store and status, plus status updates.
+* ""Buy again"" list, reorder, and GST tax-invoice PDF with per-financial-year invoice numbering.
+
+h3. Definition of done
+a customer sees only their own orders (security test).
+
+h3. Features delivered
+* CUS-033 — ""Buy again"": previously ordered items (order)
+* CUS-115 — Order history and order detail (order)
+* CUS-116 — GST tax-invoice PDF download (order)
+* CUS-117 — Reorder a previous order (order, cart)
+* CUS-118 — Cancel the order before packing starts (order)
+* FIN-002 — GST invoice numbering (per financial year) and credit notes (order)
+
+How-to: Solution tab → Day 52.",High,mvp,phase-06,sprint-06,day-052,cus-033,cus-115,cus-116,cus-117,cus-118,fin-002,,
+D-052-1,D-052,Sub-task,"Customer: GET /orders, GET /orders/{id}, POST /orders/{id}/cancel (before PACKING only).","Customer: {{GET /orders}}, {{GET /orders/{id}}}, {{POST /orders/{id}/cancel}} (before PACKING only).",Medium,day-052,sprint-06,,,,,,,,,,
+D-052-2,D-052,Sub-task,"Ops: an order queue by store and status, plus status updates.","Ops: an order queue by store and status, plus status updates.",Medium,day-052,sprint-06,,,,,,,,,,
+D-052-3,D-052,Sub-task,"""Buy again"" list, reorder, and GST tax-invoice PDF with per-financial-year invoice numbering.","""Buy again"" list, reorder, and GST tax-invoice PDF with per-financial-year invoice numbering.",Medium,day-052,sprint-06,,,,,,,,,,
+D-053,EP-06,Story,Day 53 · Order events & tests,"h3. Tasks
+* Publish {{order.placed}}, {{order.cancelled}}, and {{order.status-changed}}.
+* Consume {{delivery.*}} events to move the status forward.
+
+h3. Definition of done
+every status change produces exactly one event and one history row.
+
+h3. Features delivered
+* CUS-111 — Live order status timeline (order)
+
+How-to: Solution tab → Day 53.",High,mvp,phase-06,sprint-06,day-053,cus-111,,,,,,,
+D-053-1,D-053,Sub-task,"Publish order.placed, order.cancelled, and order.status-changed.","Publish {{order.placed}}, {{order.cancelled}}, and {{order.status-changed}}.",Medium,day-053,sprint-06,,,,,,,,,,
+D-053-2,D-053,Sub-task,Consume delivery.* events to move the status forward.,Consume {{delivery.*}} events to move the status forward.,Medium,day-053,sprint-06,,,,,,,,,,
+D-054,EP-06,Story,Day 54 · Saga design & schema,"h3. Tasks
+* {{checkout_session}} (status, cart snapshot, totals) and {{saga_step}} (step, status, attempts, error).
+* Steps: VALIDATE → RESERVE_STOCK → RESERVE_SLOT → PRICE → CREATE_PAYMENT → AWAIT_PAYMENT → CREATE_ORDER → CONFIRM.
+
+h3. Definition of done
+the saga state machine is drawn and unit-tested with fake ports.
+
+How-to: Solution tab → Day 54.",High,mvp,phase-06,sprint-06,day-054,,,,,,,,
+D-054-1,D-054,Sub-task,"checkout_session (status, cart snapshot, totals) and saga_step (step, status, attempts, error).","{{checkout_session}} (status, cart snapshot, totals) and {{saga_step}} (step, status, attempts, error).",Medium,day-054,sprint-06,,,,,,,,,,
+D-054-2,D-054,Sub-task,Steps: VALIDATE → RESERVE_STOCK → RESERVE_SLOT → PRICE → CREATE_PAYMENT → AWAIT_PAYMENT → CREATE_ORDER → CONFIRM.,Steps: VALIDATE → RESERVE_STOCK → RESERVE_SLOT → PRICE → CREATE_PAYMENT → AWAIT_PAYMENT → CREATE_ORDER → CONFIRM.,Medium,day-054,sprint-06,,,,,,,,,,
+D-055,EP-06,Story,"Day 55 · Steps 1–3: validate, reserve stock & slot","h3. Tasks
+* {{POST /checkouts}} with an {{Idempotency-Key}}: the same key returns the same checkout.
+* Call inventory and serviceability through HTTP clients with timeouts and retries.
+
+h3. Definition of done
+running out of stock returns a clear 409 listing the affected items.
+
+h3. Features delivered
+* CUS-086 — Double-tap-safe ordering (idempotent) (checkout)
+* CUS-087 — Price-changed / out-of-stock warnings at checkout (checkout)
+
+How-to: Solution tab → Day 55.",High,mvp,phase-06,sprint-06,day-055,cus-086,cus-087,,,,,,
+D-055-1,D-055,Sub-task,POST /checkouts with an Idempotency-Key: the same key returns the same checkout.,{{POST /checkouts}} with an {{Idempotency-Key}}: the same key returns the same checkout.,Medium,day-055,sprint-06,,,,,,,,,,
+D-055-2,D-055,Sub-task,Call inventory and serviceability through HTTP clients with timeouts and retries.,Call inventory and serviceability through HTTP clients with timeouts and retries.,Medium,day-055,sprint-06,,,,,,,,,,
+D-056,EP-06,Story,Day 56 · Steps 4–5: price & payment intent,"h3. Tasks
+* Finalize the price; reject if it differs from what the user saw (stale cart → ask them to confirm again).
+* Create the payment intent.
+
+h3. Definition of done
+the checkout returns the payment-sheet data with the exact total.
+
+h3. Features delivered
+* CUS-085 — Order summary and place order (checkout)
+
+How-to: Solution tab → Day 56.",High,mvp,phase-06,sprint-06,day-056,cus-085,,,,,,,
+D-056-1,D-056,Sub-task,Finalize the price; reject if it differs from what the user saw (stale cart → ask them to confirm again).,Finalize the price; reject if it differs from what the user saw (stale cart → ask them to confirm again).,Medium,day-056,sprint-06,,,,,,,,,,
+D-056-2,D-056,Sub-task,Create the payment intent.,Create the payment intent.,Medium,day-056,sprint-06,,,,,,,,,,
+D-057,EP-06,Story,Day 57 · Steps 6–7: await payment & create order,"h3. Tasks
+* Consume {{payment.payment.succeeded}}, create the order (PLACED), then confirm the reservation and the order (CONFIRMED).
+* COD path: skip the payment step.
+
+h3. Definition of done
+a sandbox payment produces a PLACED order, and the CONFIRM step moves it to CONFIRMED.
+
+h3. Features delivered
+* CUS-110 — Order confirmation screen + push/SMS (order, notification)
+
+How-to: Solution tab → Day 57.",High,mvp,phase-06,sprint-06,day-057,cus-110,,,,,,,
+D-057-1,D-057,Sub-task,"Consume payment.payment.succeeded, create the order (PLACED), then confirm the reservation and the order (CONFIRMED).","Consume {{payment.payment.succeeded}}, create the order (PLACED), then confirm the reservation and the order (CONFIRMED).",Medium,day-057,sprint-06,,,,,,,,,,
+D-057-2,D-057,Sub-task,COD path: skip the payment step.,COD path: skip the payment step.,Medium,day-057,sprint-06,,,,,,,,,,
+D-058,EP-06,Story,Day 58 · Compensations,"h3. Tasks
+* Payment failed or timed out → release stock and slot, mark the checkout FAILED.
+* Order creation failed after payment → refund automatically, then release.
+
+h3. Definition of done
+every failure point in the saga is covered by a test and leaves no stock or slot held.
+
+h3. Features delivered
+* CUS-100 — Retry a failed payment without re-entering the order (checkout)
+
+How-to: Solution tab → Day 58.",High,mvp,phase-06,sprint-06,day-058,cus-100,,,,,,,
+D-058-1,D-058,Sub-task,"Payment failed or timed out → release stock and slot, mark the checkout FAILED.","Payment failed or timed out → release stock and slot, mark the checkout FAILED.",Medium,day-058,sprint-06,,,,,,,,,,
+D-058-2,D-058,Sub-task,"Order creation failed after payment → refund automatically, then release.","Order creation failed after payment → refund automatically, then release.",Medium,day-058,sprint-06,,,,,,,,,,
+D-059,EP-06,Story,"Day 59 · Timeouts, retries & chaos tests","h3. Tasks
+* A scheduler times out checkouts with no payment after 10 minutes (BR-06). This is shorter than inventory's 15-minute reservation TTL, so checkout always releases stock itself; the TTL only catches holds a crashed checkout left behind.
+* Kill a service mid-saga in a test (Testcontainers) and check the saga resumes from {{saga_step}}.
+
+h3. Definition of done
+the saga resumes correctly after the service is killed mid-checkout.
+
+How-to: Solution tab → Day 59.",High,mvp,phase-06,sprint-06,day-059,,,,,,,,
+D-059-1,D-059,Sub-task,"A scheduler times out checkouts with no payment after 10 minutes (BR-06). This is shorter than inventory's 15-minute reservation TTL, so checkout always releases stock itself; the TTL only catches holds a crashed checkout left behind.","A scheduler times out checkouts with no payment after 10 minutes (BR-06). This is shorter than inventory's 15-minute reservation TTL, so checkout always releases stock itself; the TTL only catches holds a crashed checkout left behind.",Medium,day-059,sprint-06,,,,,,,,,,
+D-059-2,D-059,Sub-task,Kill a service mid-saga in a test (Testcontainers) and check the saga resumes from saga_step.,Kill a service mid-saga in a test (Testcontainers) and check the saga resumes from {{saga_step}}.,Medium,day-059,sprint-06,,,,,,,,,,
+D-060,EP-06,Story,Day 60 · End-to-end: first paid order 💳,"h3. Tasks
+* A full E2E test through the gateway; check the traces in Tempo.
+* *Review:* update the plan and the ADRs.
+
+h3. Definition of done
+💳 *first paid order:* a script logs in → adds to cart → checks out → pays in the sandbox → sees the order.
+
+How-to: Solution tab → Day 60.",High,mvp,phase-06,sprint-06,day-060,,,,,,,,
+D-060-1,D-060,Sub-task,A full E2E test through the gateway; check the traces in Tempo.,A full E2E test through the gateway; check the traces in Tempo.,Medium,day-060,sprint-06,,,,,,,,,,
+D-060-2,D-060,Sub-task,Review: update the plan and the ADRs.,*Review:* update the plan and the ADRs.,Medium,day-060,sprint-06,,,,,,,,,,
+EP-07,,Epic,"Phase 7 · Delivery, Notifications & Search (Days 61–70)","*Goal:* the order reaches the customer's door, the customer is told at every step, and search
+works well enough that people find what they want.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-07,,,,,,,,,,
+D-061,EP-07,Story,Day 61 · Delivery schema & riders,"h3. Tasks
+* {{rider}} (linked to an identity user and a home store), {{delivery_task}}, and {{rider_shift}}.
+* Rider online/offline status kept in Redis.
+
+h3. Definition of done
+riders can be created and toggled online/offline.
+
+h3. Features delivered
+* RID-002 — Log in and go online/offline (delivery)
+* OPS-015 — Rider roster per store (delivery)
+
+How-to: Solution tab → Day 61.",High,mvp,phase-07,sprint-07,day-061,rid-002,ops-015,,,,,,
+D-061-1,D-061,Sub-task,"rider (linked to an identity user and a home store), delivery_task, and rider_shift.","{{rider}} (linked to an identity user and a home store), {{delivery_task}}, and {{rider_shift}}.",Medium,day-061,sprint-07,,,,,,,,,,
+D-061-2,D-061,Sub-task,Rider online/offline status kept in Redis.,Rider online/offline status kept in Redis.,Medium,day-061,sprint-07,,,,,,,,,,
+D-062,EP-07,Story,Day 62 · Rider assignment,"h3. Tasks
+* Consume {{order.status-changed}} (READY_FOR_PICKUP) and create a task.
+* Assign the nearest online, free rider (Redis GEO), with a retry and an ops alert if no rider is free.
+
+h3. Definition of done
+an order is auto-assigned to the nearest free rider within 30 seconds.
+
+How-to: Solution tab → Day 62.",High,mvp,phase-07,sprint-07,day-062,,,,,,,,
+D-062-1,D-062,Sub-task,Consume order.status-changed (READY_FOR_PICKUP) and create a task.,Consume {{order.status-changed}} (READY_FOR_PICKUP) and create a task.,Medium,day-062,sprint-07,,,,,,,,,,
+D-062-2,D-062,Sub-task,"Assign the nearest online, free rider (Redis GEO), with a retry and an ops alert if no rider is free.","Assign the nearest online, free rider (Redis GEO), with a retry and an ops alert if no rider is free.",Medium,day-062,sprint-07,,,,,,,,,,
+D-063,EP-07,Story,Day 63 · Rider task APIs & live location,"h3. Tasks
+* Accept, picked-up, and arrived actions on the task.
+* The rider app sends its location every 5 seconds; customers subscribe over WebSocket / SSE (WebFlux).
+
+h3. Definition of done
+a customer sees the rider moving on a test page.
+
+h3. Features delivered
+* CUS-112 — Live rider tracking on a map (delivery)
+* RID-005 — Accept / reject a task (delivery)
+* RID-007 — Live location sharing (delivery)
+* RID-008 — Pick-up confirmation (scan the order bag) (delivery)
+* OPS-011 — Hand-over to the rider (scan) (delivery)
+
+How-to: Solution tab → Day 63.",High,mvp,phase-07,sprint-07,day-063,cus-112,rid-005,rid-007,rid-008,ops-011,,,
+D-063-1,D-063,Sub-task,"Accept, picked-up, and arrived actions on the task.","Accept, picked-up, and arrived actions on the task.",Medium,day-063,sprint-07,,,,,,,,,,
+D-063-2,D-063,Sub-task,The rider app sends its location every 5 seconds; customers subscribe over WebSocket / SSE (WebFlux).,The rider app sends its location every 5 seconds; customers subscribe over WebSocket / SSE (WebFlux).,Medium,day-063,sprint-07,,,,,,,,,,
+D-064,EP-07,Story,Day 64 · Proof of delivery & COD,"h3. Tasks
+* The customer gets a 4-digit OTP, and the rider enters it to complete the delivery.
+* Record cash collected for COD orders.
+
+h3. Definition of done
+a wrong OTP is rejected; a correct OTP marks the order DELIVERED.
+
+h3. Features delivered
+* CUS-114 — Delivery OTP (delivery)
+* RID-009 — Delivery OTP and photo proof of delivery (delivery)
+* RID-010 — Collect cash for COD; deposit cash at the store (delivery)
+* RID-011 — Customer-unavailable flow: call, wait timer, return to store (delivery)
+
+How-to: Solution tab → Day 64.",High,mvp,phase-07,sprint-07,day-064,cus-114,rid-009,rid-010,rid-011,,,,
+D-064-1,D-064,Sub-task,"The customer gets a 4-digit OTP, and the rider enters it to complete the delivery.","The customer gets a 4-digit OTP, and the rider enters it to complete the delivery.",Medium,day-064,sprint-07,,,,,,,,,,
+D-064-2,D-064,Sub-task,Record cash collected for COD orders.,Record cash collected for COD orders.,Medium,day-064,sprint-07,,,,,,,,,,
+D-065,EP-07,Story,Day 65 · Delivery tests & first delivered order 🛵,"h3. Tasks
+* Publish {{delivery.task.assigned}}, {{picked-up}}, and {{delivered}}; the order consumes them.
+* Run the E2E test from checkout through delivery.
+
+h3. Definition of done
+🛵 *first delivered order*, end to end.
+
+How-to: Solution tab → Day 65.",High,mvp,phase-07,sprint-07,day-065,,,,,,,,
+D-065-1,D-065,Sub-task,"Publish delivery.task.assigned, picked-up, and delivered; the order consumes them.","Publish {{delivery.task.assigned}}, {{picked-up}}, and {{delivered}}; the order consumes them.",Medium,day-065,sprint-07,,,,,,,,,,
+D-065-2,D-065,Sub-task,Run the E2E test from checkout through delivery.,Run the E2E test from checkout through delivery.,Medium,day-065,sprint-07,,,,,,,,,,
+D-066,EP-07,Story,Day 66 · Templates & event consumers,"h3. Tasks
+* {{template}} (per event, channel, and language — English/Hindi), {{notification}}, {{device_token}}.
+* Consume order and delivery events and render the templates.
+
+h3. Definition of done
+placing an order stores a 'confirmed' notification.
+
+h3. Features delivered
+* CUS-150 — Order status push and SMS (notification)
+* ADM-022 — Notification template management (notification)
+
+How-to: Solution tab → Day 66.",High,mvp,phase-07,sprint-07,day-066,cus-150,adm-022,,,,,,
+D-066-1,D-066,Sub-task,"template (per event, channel, and language — English/Hindi), notification, device_token.","{{template}} (per event, channel, and language — English/Hindi), {{notification}}, {{device_token}}.",Medium,day-066,sprint-07,,,,,,,,,,
+D-066-2,D-066,Sub-task,Consume order and delivery events and render the templates.,Consume order and delivery events and render the templates.,Medium,day-066,sprint-07,,,,,,,,,,
+D-067,EP-07,Story,"Day 67 · Channels: SMS, push, email","h3. Tasks
+* Adapters for an SMS provider, Firebase Cloud Messaging, and email (Mailpit locally), with retries and a DLQ.
+* Respect user preferences and quiet hours.
+
+h3. Definition of done
+a push notification arrives on a real phone.
+
+h3. Features delivered
+* CUS-011 — Notification preferences (push / SMS / email / WhatsApp) (notification)
+* CUS-153 — Email receipts (notification)
+
+How-to: Solution tab → Day 67.",High,mvp,phase-07,sprint-07,day-067,cus-011,cus-153,,,,,,
+D-067-1,D-067,Sub-task,"Adapters for an SMS provider, Firebase Cloud Messaging, and email (Mailpit locally), with retries and a DLQ.","Adapters for an SMS provider, Firebase Cloud Messaging, and email (Mailpit locally), with retries and a DLQ.",Medium,day-067,sprint-07,,,,,,,,,,
+D-067-2,D-067,Sub-task,Respect user preferences and quiet hours.,Respect user preferences and quiet hours.,Medium,day-067,sprint-07,,,,,,,,,,
+D-068,EP-07,Story,Day 68 · Index products in OpenSearch,"h3. Tasks
+* An index mapping with an analyzer for Indian product names (""atta"", ""aata""), synonyms, and edge n-grams for autocomplete.
+* Consume catalog, pricing, and inventory events to build the search documents.
+
+h3. Definition of done
+the index fills from events and updates within 5 seconds of a change.
+
+h3. Features delivered
+* CUS-040 — Text search with typo tolerance and Hinglish synonyms (atta/aata, dahi/curd) (search)
+
+How-to: Solution tab → Day 68.",High,mvp,phase-07,sprint-07,day-068,cus-040,,,,,,,
+D-068-1,D-068,Sub-task,"An index mapping with an analyzer for Indian product names (""atta"", ""aata""), synonyms, and edge n-grams for autocomplete.","An index mapping with an analyzer for Indian product names (""atta"", ""aata""), synonyms, and edge n-grams for autocomplete.",Medium,day-068,sprint-07,,,,,,,,,,
+D-068-2,D-068,Sub-task,"Consume catalog, pricing, and inventory events to build the search documents.","Consume catalog, pricing, and inventory events to build the search documents.",Medium,day-068,sprint-07,,,,,,,,,,
+D-069,EP-07,Story,Day 69 · Search API,"h3. Tasks
+* {{GET /search?q=}} with fuzzy matching and filters (brand, price, in stock at *my* store); {{GET /search/suggest?q=}}.
+* Boost results by in-stock status and popularity.
+
+h3. Definition of done
+searching 'amul milk' returns Amul milk SKUs first.
+
+h3. Features delivered
+* CUS-041 — Autocomplete suggestions (search)
+* CUS-043 — Filters: brand, price, discount, veg/non-veg, organic, pack size (search)
+* CUS-044 — Sort: relevance, price, discount, popularity (search)
+* CUS-048 — No-results fallback: did-you-mean and similar items (search)
+
+How-to: Solution tab → Day 69.",High,mvp,phase-07,sprint-07,day-069,cus-041,cus-043,cus-044,cus-048,,,,
+D-069-1,D-069,Sub-task,"GET /search?q= with fuzzy matching and filters (brand, price, in stock at *my* store); GET /search/suggest?q=.","{{GET /search?q=}} with fuzzy matching and filters (brand, price, in stock at *my* store); {{GET /search/suggest?q=}}.",Medium,day-069,sprint-07,,,,,,,,,,
+D-069-2,D-069,Sub-task,Boost results by in-stock status and popularity.,Boost results by in-stock status and popularity.,Medium,day-069,sprint-07,,,,,,,,,,
+D-070,EP-07,Story,Day 70 · Relevance tests & review,"h3. Tasks
+* A golden set of 50 queries with expected top results.
+* *Review:* is the backend MVP complete? List any gaps for Phase 10.
+
+h3. Definition of done
+the full MVP backend is done; demo it to someone.
+
+How-to: Solution tab → Day 70.",High,mvp,phase-07,sprint-07,day-070,,,,,,,,
+D-070-1,D-070,Sub-task,A golden set of 50 queries with expected top results.,A golden set of 50 queries with expected top results.,Medium,day-070,sprint-07,,,,,,,,,,
+D-070-2,D-070,Sub-task,Review: is the backend MVP complete? List any gaps for Phase 10.,*Review:* is the backend MVP complete? List any gaps for Phase 10.,Medium,day-070,sprint-07,,,,,,,,,,
+EP-08,,Epic,Phase 8 · Angular Web (Days 71–80),"*Goal:* a fast, SEO-friendly customer website and an admin console for ops. *Stack:* Angular
+(standalone components, signals), Angular Material, SSR for product pages, Playwright for E2E tests.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-08,,,,,,,,,,
+D-071,EP-08,Story,"Day 71 · Workspace, design system & auth","h3. Tasks
+* Angular workspace with two apps ({{customer-web}}, {{admin-console}}) and a shared {{ui}} library.
+* Theme (green and orange), typography, a product-card component, and a price component that formats paise as ₹.
+* OIDC login with Keycloak ({{angular-auth-oidc-client}}) and an HTTP interceptor that adds the token and an {{Idempotency-Key}}.
+
+h3. Definition of done
+login works and the token reaches the gateway.
+
+How-to: Solution tab → Day 71.",High,mvp,phase-08,sprint-08,day-071,,,,,,,,
+D-071-1,D-071,Sub-task,"Angular workspace with two apps (customer-web, admin-console) and a shared ui library.","Angular workspace with two apps ({{customer-web}}, {{admin-console}}) and a shared {{ui}} library.",Medium,day-071,sprint-08,,,,,,,,,,
+D-071-2,D-071,Sub-task,"Theme (green and orange), typography, a product-card component, and a price component that formats paise as ₹.","Theme (green and orange), typography, a product-card component, and a price component that formats paise as ₹.",Medium,day-071,sprint-08,,,,,,,,,,
+D-071-3,D-071,Sub-task,OIDC login with Keycloak (angular-auth-oidc-client) and an HTTP interceptor that adds the token and an Idempotency-Key.,OIDC login with Keycloak ({{angular-auth-oidc-client}}) and an HTTP interceptor that adds the token and an {{Idempotency-Key}}.,Medium,day-071,sprint-08,,,,,,,,,,
+D-072,EP-08,Story,"Day 72 · Location picker, home & categories","h3. Tasks
+* Location / pincode picker that calls serviceability; remember the chosen store.
+* Home page: banners, category grid, and ""popular near you"".
+* Category page with sub-category chips.
+
+h3. Definition of done
+a user sets a location and sees only the categories their store serves.
+
+h3. Features delivered
+* CUS-022 — Switch address and reload the store-specific catalog (apps)
+
+How-to: Solution tab → Day 72.",High,mvp,phase-08,sprint-08,day-072,cus-022,,,,,,,
+D-072-1,D-072,Sub-task,Location / pincode picker that calls serviceability; remember the chosen store.,Location / pincode picker that calls serviceability; remember the chosen store.,Medium,day-072,sprint-08,,,,,,,,,,
+D-072-2,D-072,Sub-task,"Home page: banners, category grid, and ""popular near you"".","Home page: banners, category grid, and ""popular near you"".",Medium,day-072,sprint-08,,,,,,,,,,
+D-072-3,D-072,Sub-task,Category page with sub-category chips.,Category page with sub-category chips.,Medium,day-072,sprint-08,,,,,,,,,,
+D-073,EP-08,Story,Day 73 · Product listing & search,"h3. Tasks
+* Product grid with infinite scroll, filters, and sort.
+* Search box with debounced autocomplete.
+* Empty, loading, and error states for every list.
+
+h3. Definition of done
+searching for 'atta' shows results in under 1 second.
+
+How-to: Solution tab → Day 73.",High,mvp,phase-08,sprint-08,day-073,,,,,,,,
+D-073-1,D-073,Sub-task,"Product grid with infinite scroll, filters, and sort.","Product grid with infinite scroll, filters, and sort.",Medium,day-073,sprint-08,,,,,,,,,,
+D-073-2,D-073,Sub-task,Search box with debounced autocomplete.,Search box with debounced autocomplete.,Medium,day-073,sprint-08,,,,,,,,,,
+D-073-3,D-073,Sub-task,"Empty, loading, and error states for every list.","Empty, loading, and error states for every list.",Medium,day-073,sprint-08,,,,,,,,,,
+D-074,EP-08,Story,Day 74 · Product detail page (SSR),"h3. Tasks
+* Image gallery, pack-size selector, MRP vs price with % off, and an add-to-cart stepper.
+* Server-side rendering + meta tags so product pages are indexed by Google.
+
+h3. Definition of done
+Lighthouse SEO ≥ 90 and Performance ≥ 80 on a product page.
+
+h3. Features delivered
+* PLT-010 — SEO: SSR, sitemap, structured data (customer web)
+
+How-to: Solution tab → Day 74.",High,mvp,phase-08,sprint-08,day-074,plt-010,,,,,,,
+D-074-1,D-074,Sub-task,"Image gallery, pack-size selector, MRP vs price with % off, and an add-to-cart stepper.","Image gallery, pack-size selector, MRP vs price with % off, and an add-to-cart stepper.",Medium,day-074,sprint-08,,,,,,,,,,
+D-074-2,D-074,Sub-task,Server-side rendering + meta tags so product pages are indexed by Google.,Server-side rendering + meta tags so product pages are indexed by Google.,Medium,day-074,sprint-08,,,,,,,,,,
+D-075,EP-08,Story,Day 75 · Cart,"h3. Tasks
+* Cart drawer and cart page with a live total breakdown (items, GST, delivery fee).
+* Signal-based cart store kept in sync with cart-service; guest cart → login merge.
+
+h3. Definition of done
+updating a quantity changes the total within 300 ms.
+
+How-to: Solution tab → Day 75.",High,mvp,phase-08,sprint-08,day-075,,,,,,,,
+D-075-1,D-075,Sub-task,"Cart drawer and cart page with a live total breakdown (items, GST, delivery fee).","Cart drawer and cart page with a live total breakdown (items, GST, delivery fee).",Medium,day-075,sprint-08,,,,,,,,,,
+D-075-2,D-075,Sub-task,Signal-based cart store kept in sync with cart-service; guest cart → login merge.,Signal-based cart store kept in sync with cart-service; guest cart → login merge.,Medium,day-075,sprint-08,,,,,,,,,,
+D-076,EP-08,Story,Day 76 · Checkout & payment,"h3. Tasks
+* Address select/add on a map, slot picker, and payment-method choice.
+* Open the Razorpay checkout; poll or subscribe to the checkout status; success and failure pages.
+* Handle a double-click and a page refresh safely (same Idempotency-Key).
+
+h3. Definition of done
+a full sandbox payment works from the browser.
+
+h3. Features delivered
+* CUS-080 — Choose / add a delivery address at checkout (apps)
+
+How-to: Solution tab → Day 76.",High,mvp,phase-08,sprint-08,day-076,cus-080,,,,,,,
+D-076-1,D-076,Sub-task,"Address select/add on a map, slot picker, and payment-method choice.","Address select/add on a map, slot picker, and payment-method choice.",Medium,day-076,sprint-08,,,,,,,,,,
+D-076-2,D-076,Sub-task,Open the Razorpay checkout; poll or subscribe to the checkout status; success and failure pages.,Open the Razorpay checkout; poll or subscribe to the checkout status; success and failure pages.,Medium,day-076,sprint-08,,,,,,,,,,
+D-076-3,D-076,Sub-task,Handle a double-click and a page refresh safely (same Idempotency-Key).,Handle a double-click and a page refresh safely (same Idempotency-Key).,Medium,day-076,sprint-08,,,,,,,,,,
+D-077,EP-08,Story,Day 77 · Orders & tracking,"h3. Tasks
+* Order history, order detail, invoice download, and reorder.
+* Live tracking page with the rider on a map (WebSocket) and a status timeline.
+
+h3. Definition of done
+the customer watches an order move to DELIVERED live.
+
+How-to: Solution tab → Day 77.",High,mvp,phase-08,sprint-08,day-077,,,,,,,,
+D-077-1,D-077,Sub-task,"Order history, order detail, invoice download, and reorder.","Order history, order detail, invoice download, and reorder.",Medium,day-077,sprint-08,,,,,,,,,,
+D-077-2,D-077,Sub-task,Live tracking page with the rider on a map (WebSocket) and a status timeline.,Live tracking page with the rider on a map (WebSocket) and a status timeline.,Medium,day-077,sprint-08,,,,,,,,,,
+D-078,EP-08,Story,"Day 78 · Admin console: catalog, stock & pricing","h3. Tasks
+* Product/SKU forms with image upload, CSV bulk upload, and stock receiving per store.
+* Price editor; zone editor (draw a polygon on a map).
+
+h3. Definition of done
+an ops user adds a new product, prices it, stocks it, and it appears on the site.
+
+h3. Features delivered
+* ADM-004 — Bulk catalog upload (CSV) (catalog)
+
+How-to: Solution tab → Day 78.",High,mvp,phase-08,sprint-08,day-078,adm-004,,,,,,,
+D-078-1,D-078,Sub-task,"Product/SKU forms with image upload, CSV bulk upload, and stock receiving per store.","Product/SKU forms with image upload, CSV bulk upload, and stock receiving per store.",Medium,day-078,sprint-08,,,,,,,,,,
+D-078-2,D-078,Sub-task,Price editor; zone editor (draw a polygon on a map).,Price editor; zone editor (draw a polygon on a map).,Medium,day-078,sprint-08,,,,,,,,,,
+D-079,EP-08,Story,Day 79 · Admin console: orders & ops,"h3. Tasks
+* Live order queue per store (CONFIRMED → PACKING → READY), and pick lists.
+* Order lookup, cancel, and refund; role-based menus (OPS vs ADMIN).
+* Partial fulfilment: an item short at picking is removed and *partially refunded* automatically; customer lookup and block.
+
+h3. Definition of done
+a store worker can run a shift using only the admin console.
+
+h3. Features delivered
+* CUS-121 — Partial fulfilment with automatic partial refund (order, payment)
+* OPS-007 — Live order queue per store (order)
+* OPS-008 — Pick list (order)
+* OPS-009 — Packing and bag labels (order number, QR) (order)
+* ADM-010 — Order lookup, cancel, refund (order, payment)
+* ADM-011 — Customer lookup and block (identity)
+
+How-to: Solution tab → Day 79.",High,mvp,phase-08,sprint-08,day-079,cus-121,ops-007,ops-008,ops-009,adm-010,adm-011,,
+D-079-1,D-079,Sub-task,"Live order queue per store (CONFIRMED → PACKING → READY), and pick lists.","Live order queue per store (CONFIRMED → PACKING → READY), and pick lists.",Medium,day-079,sprint-08,,,,,,,,,,
+D-079-2,D-079,Sub-task,"Order lookup, cancel, and refund; role-based menus (OPS vs ADMIN).","Order lookup, cancel, and refund; role-based menus (OPS vs ADMIN).",Medium,day-079,sprint-08,,,,,,,,,,
+D-079-3,D-079,Sub-task,Partial fulfilment: an item short at picking is removed and partially refunded automatically; customer lookup and block.,Partial fulfilment: an item short at picking is removed and *partially refunded* automatically; customer lookup and block.,Medium,day-079,sprint-08,,,,,,,,,,
+D-080,EP-08,Story,"Day 80 · E2E tests, performance & deploy 🌐","h3. Tasks
+* Playwright E2E tests: login → search → cart → checkout (sandbox) → track.
+* Bundle budgets, lazy-loaded routes, and image CDN URLs.
+* Dockerfile (nginx/SSR node) and a CI job.
+
+h3. Definition of done
+🌐 *the web app is usable* and E2E tests are green in CI.
+
+How-to: Solution tab → Day 80.",High,mvp,phase-08,sprint-08,day-080,,,,,,,,
+D-080-1,D-080,Sub-task,Playwright E2E tests: login → search → cart → checkout (sandbox) → track.,Playwright E2E tests: login → search → cart → checkout (sandbox) → track.,Medium,day-080,sprint-08,,,,,,,,,,
+D-080-2,D-080,Sub-task,"Bundle budgets, lazy-loaded routes, and image CDN URLs.","Bundle budgets, lazy-loaded routes, and image CDN URLs.",Medium,day-080,sprint-08,,,,,,,,,,
+D-080-3,D-080,Sub-task,Dockerfile (nginx/SSR node) and a CI job.,Dockerfile (nginx/SSR node) and a CI job.,Medium,day-080,sprint-08,,,,,,,,,,
+EP-09,,Epic,Phase 9 · Flutter Mobile (Days 81–92),"*Goal:* a customer app and a rider app for *Android and iOS* from one codebase each, in the stores'
+test tracks. *Stack:* Flutter, Riverpod (state), go_router, Dio, freezed / json_serializable, and
+OpenAPI-generated clients.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-09,,,,,,,,,,
+D-081,EP-09,Story,Day 81 · Project architecture & flavors,"h3. Tasks
+* Feature-first folders ({{features/catalog}}, {{features/cart}}…), Riverpod, go_router, Dio with an auth interceptor.
+* *Flavors:* dev / staging / prod with different API URLs and app ids.
+* Generate API clients from the OpenAPI specs. Apply for the Play Console and Apple Developer accounts.
+
+h3. Definition of done
+the app runs on an Android emulator and an iOS simulator in the dev flavor.
+
+h3. Features delivered
+* CUS-013 — Light / dark theme (apps)
+
+How-to: Solution tab → Day 81.",High,mvp,phase-09,sprint-09,day-081,cus-013,,,,,,,
+D-081-1,D-081,Sub-task,"Feature-first folders (features/catalog, features/cart…), Riverpod, go_router, Dio with an auth interceptor.","Feature-first folders ({{features/catalog}}, {{features/cart}}…), Riverpod, go_router, Dio with an auth interceptor.",Medium,day-081,sprint-09,,,,,,,,,,
+D-081-2,D-081,Sub-task,Flavors: dev / staging / prod with different API URLs and app ids.,*Flavors:* dev / staging / prod with different API URLs and app ids.,Medium,day-081,sprint-09,,,,,,,,,,
+D-081-3,D-081,Sub-task,Generate API clients from the OpenAPI specs. Apply for the Play Console and Apple Developer accounts.,Generate API clients from the OpenAPI specs. Apply for the Play Console and Apple Developer accounts.,Medium,day-081,sprint-09,,,,,,,,,,
+D-082,EP-09,Story,Day 82 · OTP login & location,"h3. Tasks
+* Phone-number screen → OTP screen (with SMS autofill on Android); tokens kept in secure storage, with refresh.
+* Location permission → choose an address → serviceability check.
+
+h3. Definition of done
+log in on a real phone and see your store.
+
+h3. Features delivered
+* CUS-001 — Onboarding screens, location and notification permission prompts (mobile app)
+* CUS-003 — OTP autofill on Android (SMS Retriever API) (mobile app)
+* CUS-009 — Detect current location by GPS, with reverse geocoding (mobile app)
+
+How-to: Solution tab → Day 82.",High,mvp,phase-09,sprint-09,day-082,cus-001,cus-003,cus-009,,,,,
+D-082-1,D-082,Sub-task,"Phone-number screen → OTP screen (with SMS autofill on Android); tokens kept in secure storage, with refresh.","Phone-number screen → OTP screen (with SMS autofill on Android); tokens kept in secure storage, with refresh.",Medium,day-082,sprint-09,,,,,,,,,,
+D-082-2,D-082,Sub-task,Location permission → choose an address → serviceability check.,Location permission → choose an address → serviceability check.,Medium,day-082,sprint-09,,,,,,,,,,
+D-083,EP-09,Story,Day 83 · Home & categories,"h3. Tasks
+* Home with banners, a category grid, and product carousels; pull-to-refresh.
+* Cached network images and skeleton loaders.
+
+h3. Definition of done
+the home screen loads in under 1.5 s on a mid-range Android phone.
+
+How-to: Solution tab → Day 83.",High,mvp,phase-09,sprint-09,day-083,,,,,,,,
+D-083-1,D-083,Sub-task,"Home with banners, a category grid, and product carousels; pull-to-refresh.","Home with banners, a category grid, and product carousels; pull-to-refresh.",Medium,day-083,sprint-09,,,,,,,,,,
+D-083-2,D-083,Sub-task,Cached network images and skeleton loaders.,Cached network images and skeleton loaders.,Medium,day-083,sprint-09,,,,,,,,,,
+D-084,EP-09,Story,"Day 84 · Search, listing & product detail","h3. Tasks
+* Search with suggestions and recent searches; a listing with filters.
+* Product detail with a pack-size picker and an add-to-cart stepper.
+
+h3. Definition of done
+find a product and add it to the cart in 3 taps.
+
+h3. Features delivered
+* CUS-042 — Recent and popular searches (apps)
+
+How-to: Solution tab → Day 84.",High,mvp,phase-09,sprint-09,day-084,cus-042,,,,,,,
+D-084-1,D-084,Sub-task,Search with suggestions and recent searches; a listing with filters.,Search with suggestions and recent searches; a listing with filters.,Medium,day-084,sprint-09,,,,,,,,,,
+D-084-2,D-084,Sub-task,Product detail with a pack-size picker and an add-to-cart stepper.,Product detail with a pack-size picker and an add-to-cart stepper.,Medium,day-084,sprint-09,,,,,,,,,,
+D-085,EP-09,Story,Day 85 · Cart,"h3. Tasks
+* Floating cart bar, a cart screen with the price breakdown, and out-of-stock handling.
+* Optimistic updates, rolled back on error.
+* Poor-network handling: retries with backoff, cached catalog, offline banner.
+
+h3. Definition of done
+the cart stays in sync between the app and the website for the same user.
+
+h3. Features delivered
+* PLT-017 — Handle poor networks in the app (retry, cached catalog, offline banner) (apps)
+
+How-to: Solution tab → Day 85.",High,mvp,phase-09,sprint-09,day-085,plt-017,,,,,,,
+D-085-1,D-085,Sub-task,"Floating cart bar, a cart screen with the price breakdown, and out-of-stock handling.","Floating cart bar, a cart screen with the price breakdown, and out-of-stock handling.",Medium,day-085,sprint-09,,,,,,,,,,
+D-085-2,D-085,Sub-task,"Optimistic updates, rolled back on error.","Optimistic updates, rolled back on error.",Medium,day-085,sprint-09,,,,,,,,,,
+D-085-3,D-085,Sub-task,"Poor-network handling: retries with backoff, cached catalog, offline banner.","Poor-network handling: retries with backoff, cached catalog, offline banner.",Medium,day-085,sprint-09,,,,,,,,,,
+D-086,EP-09,Story,Day 86 · Checkout & payment SDK,"h3. Tasks
+* Address, slot, and payment-method screens; the Razorpay Flutter SDK (UPI intent on Android).
+* Handle the app being killed during payment: on resume, check the checkout status.
+
+h3. Definition of done
+a sandbox payment works on Android and iOS.
+
+How-to: Solution tab → Day 86.",High,mvp,phase-09,sprint-09,day-086,,,,,,,,
+D-086-1,D-086,Sub-task,"Address, slot, and payment-method screens; the Razorpay Flutter SDK (UPI intent on Android).","Address, slot, and payment-method screens; the Razorpay Flutter SDK (UPI intent on Android).",Medium,day-086,sprint-09,,,,,,,,,,
+D-086-2,D-086,Sub-task,"Handle the app being killed during payment: on resume, check the checkout status.","Handle the app being killed during payment: on resume, check the checkout status.",Medium,day-086,sprint-09,,,,,,,,,,
+D-087,EP-09,Story,Day 87 · Orders & live tracking,"h3. Tasks
+* Order list and detail; a tracking map (google_maps_flutter) with the rider marker over WebSocket.
+* Cancel and reorder.
+
+h3. Definition of done
+watch the rider move on the map on a real phone.
+
+How-to: Solution tab → Day 87.",High,mvp,phase-09,sprint-09,day-087,,,,,,,,
+D-087-1,D-087,Sub-task,Order list and detail; a tracking map (google_maps_flutter) with the rider marker over WebSocket.,Order list and detail; a tracking map (google_maps_flutter) with the rider marker over WebSocket.,Medium,day-087,sprint-09,,,,,,,,,,
+D-087-2,D-087,Sub-task,Cancel and reorder.,Cancel and reorder.,Medium,day-087,sprint-09,,,,,,,,,,
+D-088,EP-09,Story,Day 88 · Push notifications & deep links,"h3. Tasks
+* Firebase Cloud Messaging: register the token with notification-service; foreground and background handling.
+* Deep links ({{grocery://order/123}}, App Links / Universal Links) that open the right screen.
+
+h3. Definition of done
+tapping an 'Out for delivery' push opens the tracking screen.
+
+h3. Features delivered
+* CUS-061 — Share a product (deep link) (apps)
+* PLT-009 — Deep links / App Links / Universal Links (apps)
+
+How-to: Solution tab → Day 88.",High,mvp,phase-09,sprint-09,day-088,cus-061,plt-009,,,,,,
+D-088-1,D-088,Sub-task,Firebase Cloud Messaging: register the token with notification-service; foreground and background handling.,Firebase Cloud Messaging: register the token with notification-service; foreground and background handling.,Medium,day-088,sprint-09,,,,,,,,,,
+D-088-2,D-088,Sub-task,"Deep links (grocery://order/123, App Links / Universal Links) that open the right screen.","Deep links ({{grocery://order/123}}, App Links / Universal Links) that open the right screen.",Medium,day-088,sprint-09,,,,,,,,,,
+D-089,EP-09,Story,Day 89 · Rider login & task list,"h3. Tasks
+* Rider OTP login (RIDER role); online/offline toggle.
+* Assigned task card with the address, items, COD amount, and an Accept button.
+
+h3. Definition of done
+a rider gets and accepts a task assigned by the backend.
+
+h3. Features delivered
+* RID-004 — New-task alert (loud push + in-app) (delivery, notification)
+
+How-to: Solution tab → Day 89.",High,mvp,phase-09,sprint-09,day-089,rid-004,,,,,,,
+D-089-1,D-089,Sub-task,Rider OTP login (RIDER role); online/offline toggle.,Rider OTP login (RIDER role); online/offline toggle.,Medium,day-089,sprint-09,,,,,,,,,,
+D-089-2,D-089,Sub-task,"Assigned task card with the address, items, COD amount, and an Accept button.","Assigned task card with the address, items, COD amount, and an Accept button.",Medium,day-089,sprint-09,,,,,,,,,,
+D-090,EP-09,Story,"Day 90 · Navigation, location & delivery","h3. Tasks
+* Background location every 5 s while on a task (foreground service on Android, background modes on iOS).
+* Open Google Maps navigation; Picked up → Arrived → enter the OTP → Delivered.
+
+h3. Definition of done
+a full delivery is done with the rider app only.
+
+h3. Features delivered
+* RID-006 — Navigate to the store and the customer (rider app)
+
+How-to: Solution tab → Day 90.",High,mvp,phase-09,sprint-09,day-090,rid-006,,,,,,,
+D-090-1,D-090,Sub-task,"Background location every 5 s while on a task (foreground service on Android, background modes on iOS).","Background location every 5 s while on a task (foreground service on Android, background modes on iOS).",Medium,day-090,sprint-09,,,,,,,,,,
+D-090-2,D-090,Sub-task,Open Google Maps navigation; Picked up → Arrived → enter the OTP → Delivered.,Open Google Maps navigation; Picked up → Arrived → enter the OTP → Delivered.,Medium,day-090,sprint-09,,,,,,,,,,
+D-091,EP-09,Story,Day 91 · Testing,"h3. Tasks
+* Unit tests for providers, widget tests for key screens, golden tests for the product card.
+* {{integration_test}} for login → cart → checkout on an emulator in CI.
+* Accessibility basics: semantic labels, contrast, large-font layouts.
+
+h3. Definition of done
+{{flutter test}} and the integration tests are green in CI.
+
+h3. Features delivered
+* PLT-011 — Basic accessibility (labels, contrast, font scaling) (apps)
+
+How-to: Solution tab → Day 91.",High,mvp,phase-09,sprint-10,day-091,plt-011,,,,,,,
+D-091-1,D-091,Sub-task,"Unit tests for providers, widget tests for key screens, golden tests for the product card.","Unit tests for providers, widget tests for key screens, golden tests for the product card.",Medium,day-091,sprint-10,,,,,,,,,,
+D-091-2,D-091,Sub-task,integration_test for login → cart → checkout on an emulator in CI.,{{integration_test}} for login → cart → checkout on an emulator in CI.,Medium,day-091,sprint-10,,,,,,,,,,
+D-091-3,D-091,Sub-task,"Accessibility basics: semantic labels, contrast, large-font layouts.","Accessibility basics: semantic labels, contrast, large-font layouts.",Medium,day-091,sprint-10,,,,,,,,,,
+D-092,EP-09,Story,Day 92 · Store builds 📱,"h3. Tasks
+* App icons, splash screens, names, privacy policy URL, and data safety / privacy labels.
+* Android: signing key, AAB → Play *internal testing*. iOS: certificates → *TestFlight*.
+* Crash reporting (Firebase Crashlytics).
+* *Forced update:* the app checks a minimum supported version at startup and blocks old versions.
+
+h3. Definition of done
+📱 *both apps are installable* by testers from Play internal testing and TestFlight.
+
+h3. Features delivered
+* ADM-020 — App version management and forced update (platform)
+* PLT-008 — Crash reporting (apps)
+
+How-to: Solution tab → Day 92.",High,mvp,phase-09,sprint-10,day-092,adm-020,plt-008,,,,,,
+D-092-1,D-092,Sub-task,"App icons, splash screens, names, privacy policy URL, and data safety / privacy labels.","App icons, splash screens, names, privacy policy URL, and data safety / privacy labels.",Medium,day-092,sprint-10,,,,,,,,,,
+D-092-2,D-092,Sub-task,"Android: signing key, AAB → Play internal testing. iOS: certificates → TestFlight.","Android: signing key, AAB → Play *internal testing*. iOS: certificates → *TestFlight*.",Medium,day-092,sprint-10,,,,,,,,,,
+D-092-3,D-092,Sub-task,Crash reporting (Firebase Crashlytics).,Crash reporting (Firebase Crashlytics).,Medium,day-092,sprint-10,,,,,,,,,,
+D-092-4,D-092,Sub-task,Forced update: the app checks a minimum supported version at startup and blocks old versions.,*Forced update:* the app checks a minimum supported version at startup and blocks old versions.,Medium,day-092,sprint-10,,,,,,,,,,
+EP-10,,Epic,Phase 10 · Launch (Days 93–100),"*Goal:* make it safe, fast, observable, and live. Launch *small*: one city, a few pincodes, one
+dark store, invited users. Then grow.
+
+Source: docs/plan/ in the playbook repository.",High,mvp,phase-10,,,,,,,,,,
+D-093,EP-10,Story,Day 93 · Security review,"h3. Tasks
+* Go through the OWASP Top 10 and the OWASP API Top 10; check each service's role matrix and that users can't read other users' data (IDOR tests).
+* Dependency and container scans (OWASP Dependency-Check / Trivy); move secrets to a secrets manager.
+* OTP abuse protection, payment webhook signature checks, and no card data in logs.
+* *Audit log* of admin actions; *delete account / download my data* (DPDP Act); encryption at rest.
+
+h3. Definition of done
+no high or critical findings remain open.
+
+h3. Features delivered
+* CUS-014 — Delete account and download my data (DPDP Act) (identity)
+* ADM-017 — Audit log of every admin action (all services)
+* PLT-015 — Privacy: consent records, data retention, encryption at rest (platform)
+
+How-to: Solution tab → Day 93.",High,mvp,phase-10,sprint-10,day-093,cus-014,adm-017,plt-015,,,,,
+D-093-1,D-093,Sub-task,Go through the OWASP Top 10 and the OWASP API Top 10; check each service's role matrix and that users can't read other users' data (IDOR tests).,Go through the OWASP Top 10 and the OWASP API Top 10; check each service's role matrix and that users can't read other users' data (IDOR tests).,Medium,day-093,sprint-10,,,,,,,,,,
+D-093-2,D-093,Sub-task,Dependency and container scans (OWASP Dependency-Check / Trivy); move secrets to a secrets manager.,Dependency and container scans (OWASP Dependency-Check / Trivy); move secrets to a secrets manager.,Medium,day-093,sprint-10,,,,,,,,,,
+D-093-3,D-093,Sub-task,"OTP abuse protection, payment webhook signature checks, and no card data in logs.","OTP abuse protection, payment webhook signature checks, and no card data in logs.",Medium,day-093,sprint-10,,,,,,,,,,
+D-093-4,D-093,Sub-task,Audit log of admin actions; delete account / download my data (DPDP Act); encryption at rest.,*Audit log* of admin actions; *delete account / download my data* (DPDP Act); encryption at rest.,Medium,day-093,sprint-10,,,,,,,,,,
+D-094,EP-10,Story,Day 94 · Load testing,"h3. Tasks
+* k6 scripts: browse (1k users), search, add-to-cart, and checkout at 3× the expected peak.
+* Find the bottleneck, then tune DB indexes, connection pools, Redis caching, and Kafka partitions.
+
+h3. Definition of done
+p95 latency targets from Day 4 are met at 3× peak.
+
+How-to: Solution tab → Day 94.",High,mvp,phase-10,sprint-10,day-094,,,,,,,,
+D-094-1,D-094,Sub-task,"k6 scripts: browse (1k users), search, add-to-cart, and checkout at 3× the expected peak.","k6 scripts: browse (1k users), search, add-to-cart, and checkout at 3× the expected peak.",Medium,day-094,sprint-10,,,,,,,,,,
+D-094-2,D-094,Sub-task,"Find the bottleneck, then tune DB indexes, connection pools, Redis caching, and Kafka partitions.","Find the bottleneck, then tune DB indexes, connection pools, Redis caching, and Kafka partitions.",Medium,day-094,sprint-10,,,,,,,,,,
+D-095,EP-10,Story,Day 95 · Observability & alerts,"h3. Tasks
+* Dashboards: orders/minute, checkout success %, payment failures, delivery time, Kafka lag.
+* Alerts (with an on-call phone) for checkout success < 95%, error rate > 1%, and DLQ not empty.
+* Runbooks: payment gateway down, Kafka lag, DB failover.
+* Product analytics events ({{view_item}}, {{add_to_cart}}, {{begin_checkout}}, {{purchase}}) with Firebase Analytics.
+
+h3. Definition of done
+a deliberately broken service triggers an alert within 5 minutes.
+
+h3. Features delivered
+* PLT-007 — Product analytics events (view, add_to_cart, purchase) (apps)
+
+How-to: Solution tab → Day 95.",High,mvp,phase-10,sprint-10,day-095,plt-007,,,,,,,
+D-095-1,D-095,Sub-task,"Dashboards: orders/minute, checkout success %, payment failures, delivery time, Kafka lag.","Dashboards: orders/minute, checkout success %, payment failures, delivery time, Kafka lag.",Medium,day-095,sprint-10,,,,,,,,,,
+D-095-2,D-095,Sub-task,"Alerts (with an on-call phone) for checkout success < 95%, error rate > 1%, and DLQ not empty.","Alerts (with an on-call phone) for checkout success < 95%, error rate > 1%, and DLQ not empty.",Medium,day-095,sprint-10,,,,,,,,,,
+D-095-3,D-095,Sub-task,"Runbooks: payment gateway down, Kafka lag, DB failover.","Runbooks: payment gateway down, Kafka lag, DB failover.",Medium,day-095,sprint-10,,,,,,,,,,
+D-095-4,D-095,Sub-task,"Product analytics events (view_item, add_to_cart, begin_checkout, purchase) with Firebase Analytics.","Product analytics events ({{view_item}}, {{add_to_cart}}, {{begin_checkout}}, {{purchase}}) with Firebase Analytics.",Medium,day-095,sprint-10,,,,,,,,,,
+D-096,EP-10,Story,Day 96 · Cloud infrastructure,"h3. Tasks
+* Terraform: VPC, EKS, RDS PostgreSQL, ElastiCache, MSK, OpenSearch, S3 + CloudFront, ECR.
+* A Helm chart per service (shared library chart) and ArgoCD app-of-apps.
+* *Watch costs:* set AWS budgets and alerts before you apply anything.
+
+h3. Definition of done
+{{terraform plan}} is reviewed and staging is up.
+
+How-to: Solution tab → Day 96.",High,mvp,phase-10,sprint-10,day-096,,,,,,,,
+D-096-1,D-096,Sub-task,"Terraform: VPC, EKS, RDS PostgreSQL, ElastiCache, MSK, OpenSearch, S3 + CloudFront, ECR.","Terraform: VPC, EKS, RDS PostgreSQL, ElastiCache, MSK, OpenSearch, S3 + CloudFront, ECR.",Medium,day-096,sprint-10,,,,,,,,,,
+D-096-2,D-096,Sub-task,A Helm chart per service (shared library chart) and ArgoCD app-of-apps.,A Helm chart per service (shared library chart) and ArgoCD app-of-apps.,Medium,day-096,sprint-10,,,,,,,,,,
+D-096-3,D-096,Sub-task,Watch costs: set AWS budgets and alerts before you apply anything.,*Watch costs:* set AWS budgets and alerts before you apply anything.,Medium,day-096,sprint-10,,,,,,,,,,
+D-097,EP-10,Story,Day 97 · Staging deploy & full E2E,"h3. Tasks
+* Deploy everything to staging through CI → ECR → ArgoCD.
+* Run the Playwright, Flutter integration, and API E2E suites against staging; test a DB backup restore.
+
+h3. Definition of done
+all E2E suites are green on staging and the restore works.
+
+h3. Features delivered
+* PLT-014 — Backups and restore drills (platform)
+
+How-to: Solution tab → Day 97.",High,mvp,phase-10,sprint-10,day-097,plt-014,,,,,,,
+D-097-1,D-097,Sub-task,Deploy everything to staging through CI → ECR → ArgoCD.,Deploy everything to staging through CI → ECR → ArgoCD.,Medium,day-097,sprint-10,,,,,,,,,,
+D-097-2,D-097,Sub-task,"Run the Playwright, Flutter integration, and API E2E suites against staging; test a DB backup restore.","Run the Playwright, Flutter integration, and API E2E suites against staging; test a DB backup restore.",Medium,day-097,sprint-10,,,,,,,,,,
+D-098,EP-10,Story,Day 98 · Real data & operations,"h3. Tasks
+* Load the real catalog (500–2,000 SKUs with photos), store, zones, slots, prices, and stock.
+* Switch to production payment-gateway and SMS credentials (after KYC); GST invoice format; legal pages (terms, privacy, refunds).
+* Grievance officer details on the legal pages (required in India).
+
+h3. Definition of done
+a real ₹1 order works in production (refund it afterwards).
+
+h3. Features delivered
+* PLT-016 — Legal pages: terms, privacy, refunds, grievance officer (apps)
+
+How-to: Solution tab → Day 98.",High,mvp,phase-10,sprint-10,day-098,plt-016,,,,,,,
+D-098-1,D-098,Sub-task,"Load the real catalog (500–2,000 SKUs with photos), store, zones, slots, prices, and stock.","Load the real catalog (500–2,000 SKUs with photos), store, zones, slots, prices, and stock.",Medium,day-098,sprint-10,,,,,,,,,,
+D-098-2,D-098,Sub-task,"Switch to production payment-gateway and SMS credentials (after KYC); GST invoice format; legal pages (terms, privacy, refunds).","Switch to production payment-gateway and SMS credentials (after KYC); GST invoice format; legal pages (terms, privacy, refunds).",Medium,day-098,sprint-10,,,,,,,,,,
+D-098-3,D-098,Sub-task,Grievance officer details on the legal pages (required in India).,Grievance officer details on the legal pages (required in India).,Medium,day-098,sprint-10,,,,,,,,,,
+D-099,EP-10,Story,Day 99 · Beta / UAT,"h3. Tasks
+* 20–50 friends and family place real orders for a day; watch the dashboards live.
+* Fix the top bugs. Write down everything confusing; that list is your post-launch backlog.
+
+h3. Definition of done
+10 consecutive real orders are delivered with no manual fixes.
+
+How-to: Solution tab → Day 99.",High,mvp,phase-10,sprint-10,day-099,,,,,,,,
+D-099-1,D-099,Sub-task,20–50 friends and family place real orders for a day; watch the dashboards live.,20–50 friends and family place real orders for a day; watch the dashboards live.,Medium,day-099,sprint-10,,,,,,,,,,
+D-099-2,D-099,Sub-task,Fix the top bugs. Write down everything confusing; that list is your post-launch backlog.,Fix the top bugs. Write down everything confusing; that list is your post-launch backlog.,Medium,day-099,sprint-10,,,,,,,,,,
+D-100,EP-10,Story,Day 100 · Go-live 🚀,"h3. Tasks
+* Go-live checklist: backups, alerts, on-call, rollback plan, support phone/WhatsApp, rider briefing.
+* Promote the apps from test tracks to production in the Play Store and App Store.
+* Announce in your launch pincodes, and celebrate.
+
+h3. Definition of done
+🚀 *launched.* Real customers are ordering. Next stop: growth.
+
+How-to: Solution tab → Day 100.",High,mvp,phase-10,sprint-10,day-100,,,,,,,,
+D-100-1,D-100,Sub-task,"Go-live checklist: backups, alerts, on-call, rollback plan, support phone/WhatsApp, rider briefing.","Go-live checklist: backups, alerts, on-call, rollback plan, support phone/WhatsApp, rider briefing.",Medium,day-100,sprint-10,,,,,,,,,,
+D-100-2,D-100,Sub-task,Promote the apps from test tracks to production in the Play Store and App Store.,Promote the apps from test tracks to production in the Play Store and App Store.,Medium,day-100,sprint-10,,,,,,,,,,
+D-100-3,D-100,Sub-task,"Announce in your launch pincodes, and celebrate.","Announce in your launch pincodes, and celebrate.",Medium,day-100,sprint-10,,,,,,,,,,
+EP-W21,,Epic,"Week 21 · Stabilise + platform: launch bugs, feature flags, maintenance mode, Google/Apple/email login",Why now: Launch always uncovers surprises,Medium,growth,week-21,sprint-11,,,,,,,,,
+F-CUS-004,EP-W21,Story,CUS-004 · Email login / magic link,"Feature *CUS-004* from the functionality catalog.
+Owner service: identity
+Planned: Week 21.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-21,sprint-11,cus-004,svc-identity,,,,,,,
+F-CUS-005,EP-W21,Story,CUS-005 · Google and Apple sign-in,"Feature *CUS-005* from the functionality catalog.
+Owner service: identity
+Planned: Week 21.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-21,sprint-11,cus-005,svc-identity,,,,,,,
+F-ADM-019,EP-W21,Story,ADM-019 · Feature flags and remote config,"Feature *ADM-019* from the functionality catalog.
+Owner service: platform
+Planned: Week 21.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-21,sprint-11,adm-019,svc-platform,,,,,,,
+F-ADM-021,EP-W21,Story,ADM-021 · Maintenance mode,"Feature *ADM-021* from the functionality catalog.
+Owner service: gateway
+Planned: Week 21.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-21,sprint-11,adm-021,svc-gateway,,,,,,,
+EP-W22,,Epic,"Week 22 · promotion-service: coupons, best-coupon suggestion, deals of the day, combos, tiered pricing",Why now: Growth marketing needs coupons,Medium,growth,week-22,sprint-11,,,,,,,,,
+F-CUS-032,EP-W22,Story,CUS-032 · Deals of the day / offers zone,"Feature *CUS-032* from the functionality catalog.
+Owner service: promotion
+Planned: Week 22.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-22,sprint-11,cus-032,svc-promotion,,,,,,,
+F-CUS-065,EP-W22,Story,CUS-065 · Combo packs and bundles,"Feature *CUS-065* from the functionality catalog.
+Owner service: catalog, promotion
+Planned: Week 22.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-22,sprint-11,cus-065,svc-catalog,,,,,,,
+F-CUS-066,EP-W22,Story,"CUS-066 · Tiered pricing (""buy 3, save more"")","Feature *CUS-066* from the functionality catalog.
+Owner service: promotion
+Planned: Week 22.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-22,sprint-11,cus-066,svc-promotion,,,,,,,
+F-CUS-078,EP-W22,Story,CUS-078 · Apply a coupon; suggest the best coupon,"Feature *CUS-078* from the functionality catalog.
+Owner service: promotion
+Planned: Week 22.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-22,sprint-11,cus-078,svc-promotion,,,,,,,
+F-ADM-013,EP-W22,Story,ADM-013 · Coupon and promotion management,"Feature *ADM-013* from the functionality catalog.
+Owner service: promotion
+Planned: Week 22.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-22,sprint-11,adm-013,svc-promotion,,,,,,,
+EP-W23,,Epic,"Week 23 · wallet-ledger-service: double-entry ledger, wallet, cashback, gift cards, BNPL, split pay, saved cards, rider tips",Why now: Cheaper refunds and cashback offers,Medium,growth,week-23,sprint-12,,,,,,,,,
+F-CUS-084,EP-W23,Story,CUS-084 · Tip the rider,"Feature *CUS-084* from the functionality catalog.
+Owner service: payment
+Planned: Week 23.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-23,sprint-12,cus-084,svc-payment,,,,,,,
+F-CUS-095,EP-W23,Story,"CUS-095 · Saved, tokenised payment methods","Feature *CUS-095* from the functionality catalog.
+Owner service: payment
+Planned: Week 23.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-23,sprint-12,cus-095,svc-payment,,,,,,,
+F-CUS-096,EP-W23,Story,CUS-096 · App wallet balance and cashback,"Feature *CUS-096* from the functionality catalog.
+Owner service: wallet-ledger
+Planned: Week 23.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-23,sprint-12,cus-096,svc-wallet-ledger,,,,,,,
+F-CUS-097,EP-W23,Story,CUS-097 · Gift cards,"Feature *CUS-097* from the functionality catalog.
+Owner service: wallet-ledger
+Planned: Week 23.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-23,sprint-12,cus-097,svc-wallet-ledger,,,,,,,
+F-CUS-098,EP-W23,Story,"CUS-098 · Pay later / BNPL (Simpl, LazyPay)","Feature *CUS-098* from the functionality catalog.
+Owner service: payment
+Planned: Week 23.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-23,sprint-12,cus-098,svc-payment,,,,,,,
+F-CUS-099,EP-W23,Story,CUS-099 · Split payment (wallet + UPI),"Feature *CUS-099* from the functionality catalog.
+Owner service: payment, wallet-ledger
+Planned: Week 23.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-23,sprint-12,cus-099,svc-payment,,,,,,,
+F-FIN-008,EP-W23,Story,FIN-008 · Double-entry ledger for all money movements,"Feature *FIN-008* from the functionality catalog.
+Owner service: wallet-ledger
+Planned: Week 23.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-23,sprint-12,fin-008,svc-wallet-ledger,,,,,,,
+EP-W24,,Epic,"Week 24 · returns-service + review-rating-service: returns with photos, refund to wallet, reviews, Q&A, rider ratings, moderation",Why now: Trust,Medium,growth,week-24,sprint-12,,,,,,,,,
+F-CUS-059,EP-W24,Story,CUS-059 · Ratings and reviews with photos,"Feature *CUS-059* from the functionality catalog.
+Owner service: review-rating
+Planned: Week 24.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-24,sprint-12,cus-059,svc-review-rating,,,,,,,
+F-CUS-060,EP-W24,Story,CUS-060 · Product questions and answers,"Feature *CUS-060* from the functionality catalog.
+Owner service: review-rating
+Planned: Week 24.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-24,sprint-12,cus-060,svc-review-rating,,,,,,,
+F-CUS-122,EP-W24,Story,CUS-122 · Rate the delivery and the rider,"Feature *CUS-122* from the functionality catalog.
+Owner service: review-rating
+Planned: Week 24.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-24,sprint-12,cus-122,svc-review-rating,,,,,,,
+F-CUS-123,EP-W24,Story,CUS-123 · Report a missing / damaged / wrong item,"Feature *CUS-123* from the functionality catalog.
+Owner service: returns
+Planned: Week 24.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-24,sprint-12,cus-123,svc-returns,,,,,,,
+F-CUS-130,EP-W24,Story,CUS-130 · Return / replacement request with a photo,"Feature *CUS-130* from the functionality catalog.
+Owner service: returns
+Planned: Week 24.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-24,sprint-12,cus-130,svc-returns,,,,,,,
+F-CUS-131,EP-W24,Story,CUS-131 · Refund to the original method or to the wallet,"Feature *CUS-131* from the functionality catalog.
+Owner service: returns, wallet-ledger
+Planned: Week 24.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-24,sprint-12,cus-131,svc-returns,,,,,,,
+F-RID-017,EP-W24,Story,RID-017 · Rider ratings,"Feature *RID-017* from the functionality catalog.
+Owner service: review-rating
+Planned: Week 24.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-24,sprint-12,rid-017,svc-review-rating,,,,,,,
+F-ADM-016,EP-W24,Story,ADM-016 · Review moderation,"Feature *ADM-016* from the functionality catalog.
+Owner service: review-rating
+Planned: Week 24.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-24,sprint-12,adm-016,svc-review-rating,,,,,,,
+EP-W25,,Epic,"Week 25 · support-service: FAQ, chat, tickets, call-back, masked calling",Why now: Support volume grows with orders,Medium,growth,week-25,sprint-13,,,,,,,,,
+F-CUS-113,EP-W25,Story,CUS-113 · Call / chat the rider through a masked number,"Feature *CUS-113* from the functionality catalog.
+Owner service: delivery
+Planned: Week 25.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-25,sprint-13,cus-113,svc-delivery,,,,,,,
+F-CUS-132,EP-W25,Story,CUS-132 · Help centre / FAQ,"Feature *CUS-132* from the functionality catalog.
+Owner service: support
+Planned: Week 25.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-25,sprint-13,cus-132,svc-support,,,,,,,
+F-CUS-133,EP-W25,Story,CUS-133 · In-app support chat,"Feature *CUS-133* from the functionality catalog.
+Owner service: support
+Planned: Week 25.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-25,sprint-13,cus-133,svc-support,,,,,,,
+F-CUS-134,EP-W25,Story,CUS-134 · Raise a ticket linked to an order,"Feature *CUS-134* from the functionality catalog.
+Owner service: support
+Planned: Week 25.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-25,sprint-13,cus-134,svc-support,,,,,,,
+F-CUS-135,EP-W25,Story,CUS-135 · Request a call-back,"Feature *CUS-135* from the functionality catalog.
+Owner service: support
+Planned: Week 25.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-25,sprint-13,cus-135,svc-support,,,,,,,
+EP-W26,,Epic,"Week 26 · Engagement: wishlist, shopping lists, notify-me, price-drop alerts, recently viewed, referral, request a product, gifting, waitlist",Why now: Bring customers back,Medium,growth,week-26,sprint-13,,,,,,,,,
+F-CUS-016,EP-W26,Story,"CUS-016 · Referral code: invite friends, both get a reward","Feature *CUS-016* from the functionality catalog.
+Owner service: promotion
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-016,svc-promotion,,,,,,,
+F-CUS-023,EP-W26,Story,"CUS-023 · ""We're not in your area yet — notify me"" waitlist","Feature *CUS-023* from the functionality catalog.
+Owner service: serviceability
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-023,svc-serviceability,,,,,,,
+F-CUS-034,EP-W26,Story,CUS-034 · Recently viewed products,"Feature *CUS-034* from the functionality catalog.
+Owner service: recommendation
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-034,svc-recommendation,,,,,,,
+F-CUS-049,EP-W26,Story,"CUS-049 · ""Request a product"" when it isn't sold","Feature *CUS-049* from the functionality catalog.
+Owner service: catalog
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-049,svc-catalog,,,,,,,
+F-CUS-056,EP-W26,Story,"CUS-056 · ""Notify me when back in stock""","Feature *CUS-056* from the functionality catalog.
+Owner service: notification
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-056,svc-notification,,,,,,,
+F-CUS-062,EP-W26,Story,CUS-062 · Wishlist / favourites,"Feature *CUS-062* from the functionality catalog.
+Owner service: cart
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-062,svc-cart,,,,,,,
+F-CUS-063,EP-W26,Story,"CUS-063 · Shopping lists (e.g. ""monthly ration"") with one-tap add-all","Feature *CUS-063* from the functionality catalog.
+Owner service: cart
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-063,svc-cart,,,,,,,
+F-CUS-064,EP-W26,Story,CUS-064 · Price-drop alerts,"Feature *CUS-064* from the functionality catalog.
+Owner service: notification
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-064,svc-notification,,,,,,,
+F-CUS-088,EP-W26,Story,CUS-088 · Send as a gift / deliver to someone else,"Feature *CUS-088* from the functionality catalog.
+Owner service: checkout
+Planned: Week 26.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-26,sprint-13,cus-088,svc-checkout,,,,,,,
+EP-W27,,Epic,"Week 27 · CMS & campaigns: banner/home CMS, festival collections, segments, push/SMS/WhatsApp campaigns, inbox, abandoned cart",Why now: Marketing without deploys,Medium,growth,week-27,sprint-14,,,,,,,,,
+F-CUS-038,EP-W27,Story,"CUS-038 · Festival and seasonal collections (Diwali, Holi, monsoon)","Feature *CUS-038* from the functionality catalog.
+Owner service: catalog (CMS)
+Planned: Week 27.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-27,sprint-14,cus-038,svc-catalog,,,,,,,
+F-CUS-079,EP-W27,Story,CUS-079 · Abandoned-cart reminder,"Feature *CUS-079* from the functionality catalog.
+Owner service: notification
+Planned: Week 27.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-27,sprint-14,cus-079,svc-notification,,,,,,,
+F-CUS-136,EP-W27,Story,CUS-136 · WhatsApp order updates and support,"Feature *CUS-136* from the functionality catalog.
+Owner service: notification, support
+Planned: Week 27.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-27,sprint-14,cus-136,svc-notification,,,,,,,
+F-CUS-151,EP-W27,Story,CUS-151 · Offer / campaign push,"Feature *CUS-151* from the functionality catalog.
+Owner service: notification
+Planned: Week 27.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-27,sprint-14,cus-151,svc-notification,,,,,,,
+F-CUS-152,EP-W27,Story,CUS-152 · In-app notification inbox,"Feature *CUS-152* from the functionality catalog.
+Owner service: notification
+Planned: Week 27.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-27,sprint-14,cus-152,svc-notification,,,,,,,
+F-ADM-012,EP-W27,Story,"ADM-012 · CMS: banners, home layout, collections","Feature *ADM-012* from the functionality catalog.
+Owner service: catalog (CMS)
+Planned: Week 27.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-27,sprint-14,adm-012,svc-catalog,,,,,,,
+F-ADM-014,EP-W27,Story,ADM-014 · Push/SMS campaigns to customer segments,"Feature *ADM-014* from the functionality catalog.
+Owner service: notification
+Planned: Week 27.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-27,sprint-14,adm-014,svc-notification,,,,,,,
+EP-W28,,Epic,"Week 28 · seller-service (part 1): registration, KYC, agreement, listing; split shipments",Why now: Start the marketplace,Medium,growth,week-28,sprint-14,,,,,,,,,
+F-CUS-089,EP-W28,Story,CUS-089 · Split shipments for multi-seller orders,"Feature *CUS-089* from the functionality catalog.
+Owner service: checkout, order
+Planned: Week 28.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-28,sprint-14,cus-089,svc-checkout,,,,,,,
+F-SEL-001,EP-W28,Story,SEL-001 · Seller registration,"Feature *SEL-001* from the functionality catalog.
+Owner service: seller
+Planned: Week 28.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-28,sprint-14,sel-001,svc-seller,,,,,,,
+F-SEL-002,EP-W28,Story,"SEL-002 · KYC: PAN, GSTIN, bank-account check, FSSAI licence","Feature *SEL-002* from the functionality catalog.
+Owner service: seller
+Planned: Week 28.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-28,sprint-14,sel-002,svc-seller,,,,,,,
+F-SEL-003,EP-W28,Story,SEL-003 · Seller agreement and commission plan,"Feature *SEL-003* from the functionality catalog.
+Owner service: seller
+Planned: Week 28.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-28,sprint-14,sel-003,svc-seller,,,,,,,
+F-SEL-005,EP-W28,Story,"SEL-005 · List products by mapping to a catalog SKU, or request a new product","Feature *SEL-005* from the functionality catalog.
+Owner service: catalog, seller
+Planned: Week 28.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-28,sprint-14,sel-005,svc-catalog,,,,,,,
+F-ADM-015,EP-W28,Story,ADM-015 · Seller approval and management,"Feature *ADM-015* from the functionality catalog.
+Owner service: seller
+Planned: Week 28.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-28,sprint-14,adm-015,svc-seller,,,,,,,
+EP-W29,,Epic,"Week 29 · Seller portal (part 2): dashboard, bulk listing, price/stock, orders, returns, performance, users, support",Why now: Sellers run themselves,Medium,growth,week-29,sprint-15,,,,,,,,,
+F-SEL-004,EP-W29,Story,"SEL-004 · Dashboard: sales, orders, ratings","Feature *SEL-004* from the functionality catalog.
+Owner service: seller, analytics
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-004,svc-seller,,,,,,,
+F-SEL-006,EP-W29,Story,SEL-006 · Bulk listing by CSV/Excel,"Feature *SEL-006* from the functionality catalog.
+Owner service: catalog
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-006,svc-catalog,,,,,,,
+F-SEL-007,EP-W29,Story,SEL-007 · Price management and bulk price update,"Feature *SEL-007* from the functionality catalog.
+Owner service: pricing
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-007,svc-pricing,,,,,,,
+F-SEL-008,EP-W29,Story,SEL-008 · Stock updates and an inventory sync API,"Feature *SEL-008* from the functionality catalog.
+Owner service: inventory
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-008,svc-inventory,,,,,,,
+F-SEL-009,EP-W29,Story,"SEL-009 · Order management: accept, mark ready to ship","Feature *SEL-009* from the functionality catalog.
+Owner service: order, fulfillment
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-009,svc-order,,,,,,,
+F-SEL-010,EP-W29,Story,SEL-010 · Handle returns,"Feature *SEL-010* from the functionality catalog.
+Owner service: returns
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-010,svc-returns,,,,,,,
+F-SEL-014,EP-W29,Story,"SEL-014 · Seller performance: fill rate, cancellations, ratings","Feature *SEL-014* from the functionality catalog.
+Owner service: seller
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-014,svc-seller,,,,,,,
+F-SEL-016,EP-W29,Story,SEL-016 · Seller support tickets,"Feature *SEL-016* from the functionality catalog.
+Owner service: support
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-016,svc-support,,,,,,,
+F-SEL-017,EP-W29,Story,"SEL-017 · Multiple users per seller, with roles","Feature *SEL-017* from the functionality catalog.
+Owner service: identity, seller
+Planned: Week 29.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-29,sprint-15,sel-017,svc-identity,,,,,,,
+EP-W30,,Epic,"Week 30 · fulfillment-service: putaway, FEFO lots, cycle counts, reorder alerts, QC, substitutions, add-to-order, loose items, batching, surge mode","Why now: More stores, more volume",Medium,growth,week-30,sprint-15,,,,,,,,,
+F-CUS-067,EP-W30,Story,"CUS-067 · Loose items sold by weight (approximate weight, final price adjusted)","Feature *CUS-067* from the functionality catalog.
+Owner service: pricing, fulfillment
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,cus-067,svc-pricing,,,,,,,
+F-CUS-119,EP-W30,Story,CUS-119 · Add items to a placed order (before packing),"Feature *CUS-119* from the functionality catalog.
+Owner service: order
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,cus-119,svc-order,,,,,,,
+F-CUS-120,EP-W30,Story,CUS-120 · Approve or reject item substitutions during picking,"Feature *CUS-120* from the functionality catalog.
+Owner service: fulfillment
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,cus-120,svc-fulfillment,,,,,,,
+F-RID-016,EP-W30,Story,RID-016 · Batched delivery (2–3 orders in one trip),"Feature *RID-016* from the functionality catalog.
+Owner service: delivery
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,rid-016,svc-delivery,,,,,,,
+F-OPS-002,EP-W30,Story,OPS-002 · Putaway and bin locations,"Feature *OPS-002* from the functionality catalog.
+Owner service: fulfillment
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,ops-002,svc-fulfillment,,,,,,,
+F-OPS-004,EP-W30,Story,OPS-004 · Batch / lot and expiry tracking (FEFO),"Feature *OPS-004* from the functionality catalog.
+Owner service: inventory
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,ops-004,svc-inventory,,,,,,,
+F-OPS-005,EP-W30,Story,OPS-005 · Cycle counts,"Feature *OPS-005* from the functionality catalog.
+Owner service: inventory
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,ops-005,svc-inventory,,,,,,,
+F-OPS-006,EP-W30,Story,OPS-006 · Low-stock and reorder alerts,"Feature *OPS-006* from the functionality catalog.
+Owner service: inventory
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,ops-006,svc-inventory,,,,,,,
+F-OPS-010,EP-W30,Story,OPS-010 · Quality check before dispatch,"Feature *OPS-010* from the functionality catalog.
+Owner service: fulfillment
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,ops-010,svc-fulfillment,,,,,,,
+F-OPS-014,EP-W30,Story,"OPS-014 · Surge / rain mode (longer ETA, higher fee, pause instant delivery)","Feature *OPS-014* from the functionality catalog.
+Owner service: serviceability, pricing
+Planned: Week 30.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-30,sprint-15,ops-014,svc-serviceability,,,,,,,
+EP-W31,,Epic,"Week 31 · settlement-service (sellers & finance): gateway reconciliation, COD reconciliation, payouts, commission, invoices, tax reports",Why now: Sellers need to get paid,Medium,growth,week-31,sprint-16,,,,,,,,,
+F-SEL-011,EP-W31,Story,SEL-011 · Settlement statements and payouts,"Feature *SEL-011* from the functionality catalog.
+Owner service: settlement
+Planned: Week 31.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-31,sprint-16,sel-011,svc-settlement,,,,,,,
+F-SEL-012,EP-W31,Story,SEL-012 · Commission and TCS/TDS reports,"Feature *SEL-012* from the functionality catalog.
+Owner service: settlement
+Planned: Week 31.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-31,sprint-16,sel-012,svc-settlement,,,,,,,
+F-SEL-013,EP-W31,Story,SEL-013 · Invoices and credit notes,"Feature *SEL-013* from the functionality catalog.
+Owner service: settlement
+Planned: Week 31.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-31,sprint-16,sel-013,svc-settlement,,,,,,,
+F-FIN-001,EP-W31,Story,FIN-001 · Reconcile against payment-gateway settlement reports,"Feature *FIN-001* from the functionality catalog.
+Owner service: payment, settlement
+Planned: Week 31.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-31,sprint-16,fin-001,svc-payment,,,,,,,
+F-FIN-004,EP-W31,Story,FIN-004 · COD cash reconciliation per rider and store,"Feature *FIN-004* from the functionality catalog.
+Owner service: settlement
+Planned: Week 31.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-31,sprint-16,fin-004,svc-settlement,,,,,,,
+F-FIN-005,EP-W31,Story,FIN-005 · Seller settlements and commission,"Feature *FIN-005* from the functionality catalog.
+Owner service: settlement
+Planned: Week 31.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-31,sprint-16,fin-005,svc-settlement,,,,,,,
+F-FIN-007,EP-W31,Story,"FIN-007 · Tax reports: GSTR-1 data, TCS (GSTR-8), TDS","Feature *FIN-007* from the functionality catalog.
+Owner service: settlement
+Planned: Week 31.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-31,sprint-16,fin-007,svc-settlement,,,,,,,
+EP-W32,,Epic,"Week 32 · Riders at scale: onboarding documents, shifts, earnings, incentives, payouts, SOS",Why now: Rider retention,Medium,growth,week-32,sprint-16,,,,,,,,,
+F-RID-001,EP-W32,Story,"RID-001 · Rider onboarding: documents (DL, RC, Aadhaar), background check","Feature *RID-001* from the functionality catalog.
+Owner service: delivery
+Planned: Week 32.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-32,sprint-16,rid-001,svc-delivery,,,,,,,
+F-RID-003,EP-W32,Story,RID-003 · Book shifts,"Feature *RID-003* from the functionality catalog.
+Owner service: delivery
+Planned: Week 32.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-32,sprint-16,rid-003,svc-delivery,,,,,,,
+F-RID-012,EP-W32,Story,RID-012 · Earnings dashboard,"Feature *RID-012* from the functionality catalog.
+Owner service: settlement
+Planned: Week 32.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-32,sprint-16,rid-012,svc-settlement,,,,,,,
+F-RID-013,EP-W32,Story,RID-013 · Incentives and surge pay,"Feature *RID-013* from the functionality catalog.
+Owner service: settlement
+Planned: Week 32.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-32,sprint-16,rid-013,svc-settlement,,,,,,,
+F-RID-014,EP-W32,Story,RID-014 · Payout to bank account,"Feature *RID-014* from the functionality catalog.
+Owner service: settlement
+Planned: Week 32.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-32,sprint-16,rid-014,svc-settlement,,,,,,,
+F-RID-015,EP-W32,Story,RID-015 · SOS / emergency button,"Feature *RID-015* from the functionality catalog.
+Owner service: delivery
+Planned: Week 32.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-32,sprint-16,rid-015,svc-delivery,,,,,,,
+F-FIN-006,EP-W32,Story,FIN-006 · Rider payouts,"Feature *FIN-006* from the functionality catalog.
+Owner service: settlement
+Planned: Week 32.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-32,sprint-16,fin-006,svc-settlement,,,,,,,
+EP-W33,,Epic,"Week 33 · search-service extraction: ranking, voice, barcode and image search",Why now: Search drives most revenue,Medium,growth,week-33,sprint-17,,,,,,,,,
+F-CUS-045,EP-W33,Story,CUS-045 · Voice search,"Feature *CUS-045* from the functionality catalog.
+Owner service: apps, search
+Planned: Week 33.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-33,sprint-17,cus-045,svc-apps,,,,,,,
+F-CUS-046,EP-W33,Story,CUS-046 · Barcode scan to find a product,"Feature *CUS-046* from the functionality catalog.
+Owner service: apps, search
+Planned: Week 33.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-33,sprint-17,cus-046,svc-apps,,,,,,,
+F-CUS-047,EP-W33,Story,"CUS-047 · Image search (""photo of the pack"")","Feature *CUS-047* from the functionality catalog.
+Owner service: search
+Planned: Week 33.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-33,sprint-17,cus-047,svc-search,,,,,,,
+EP-W34,,Epic,"Week 34 · subscription-service: daily milk, vacation mode, prepaid balance",Why now: Recurring revenue,Medium,growth,week-34,sprint-17,,,,,,,,,
+F-CUS-140,EP-W34,Story,"CUS-140 · Daily subscriptions (milk, bread, eggs) with a morning slot","Feature *CUS-140* from the functionality catalog.
+Owner service: subscription
+Planned: Week 34.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-34,sprint-17,cus-140,svc-subscription,,,,,,,
+F-CUS-141,EP-W34,Story,CUS-141 · Vacation mode: pause or skip deliveries,"Feature *CUS-141* from the functionality catalog.
+Owner service: subscription
+Planned: Week 34.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-34,sprint-17,cus-141,svc-subscription,,,,,,,
+F-CUS-142,EP-W34,Story,CUS-142 · Prepaid subscription balance,"Feature *CUS-142* from the functionality catalog.
+Owner service: subscription, wallet-ledger
+Planned: Week 34.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-34,sprint-17,cus-142,svc-subscription,,,,,,,
+EP-W35,,Epic,"Week 35 · recommendation-service: personalised home, trending, substitutes, frequently bought together",Why now: Bigger baskets,Medium,growth,week-35,sprint-18,,,,,,,,,
+F-CUS-035,EP-W35,Story,CUS-035 · Personalised recommendations on home,"Feature *CUS-035* from the functionality catalog.
+Owner service: recommendation
+Planned: Week 35.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-35,sprint-18,cus-035,svc-recommendation,,,,,,,
+F-CUS-036,EP-W35,Story,CUS-036 · Trending / bestsellers near you,"Feature *CUS-036* from the functionality catalog.
+Owner service: recommendation
+Planned: Week 35.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-35,sprint-18,cus-036,svc-recommendation,,,,,,,
+F-CUS-057,EP-W35,Story,CUS-057 · Similar products / substitutes when out of stock,"Feature *CUS-057* from the functionality catalog.
+Owner service: recommendation
+Planned: Week 35.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-35,sprint-18,cus-057,svc-recommendation,,,,,,,
+F-CUS-058,EP-W35,Story,CUS-058 · Frequently bought together,"Feature *CUS-058* from the functionality catalog.
+Owner service: recommendation
+Planned: Week 35.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-35,sprint-18,cus-058,svc-recommendation,,,,,,,
+EP-W36,,Epic,"Week 36 · loyalty-service: membership, points, tiers, scratch cards",Why now: Retention,Medium,growth,week-36,sprint-18,,,,,,,,,
+F-CUS-143,EP-W36,Story,"CUS-143 · Membership plan (free delivery, extra discounts)","Feature *CUS-143* from the functionality catalog.
+Owner service: loyalty
+Planned: Week 36.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-36,sprint-18,cus-143,svc-loyalty,,,,,,,
+F-CUS-144,EP-W36,Story,CUS-144 · Loyalty points: earn and redeem,"Feature *CUS-144* from the functionality catalog.
+Owner service: loyalty
+Planned: Week 36.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-36,sprint-18,cus-144,svc-loyalty,,,,,,,
+F-CUS-145,EP-W36,Story,CUS-145 · Tiers and badges,"Feature *CUS-145* from the functionality catalog.
+Owner service: loyalty
+Planned: Week 36.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-36,sprint-18,cus-145,svc-loyalty,,,,,,,
+F-CUS-146,EP-W36,Story,CUS-146 · Scratch cards / gamified rewards,"Feature *CUS-146* from the functionality catalog.
+Owner service: loyalty
+Planned: Week 36.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-36,sprint-18,cus-146,svc-loyalty,,,,,,,
+EP-W37,,Epic,Week 37 · recipe-service: recipes → add all ingredients,Why now: Differentiation,Medium,growth,week-37,sprint-19,,,,,,,,,
+F-CUS-037,EP-W37,Story,CUS-037 · Recipes and shoppable content,"Feature *CUS-037* from the functionality catalog.
+Owner service: recipe
+Planned: Week 37.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-37,sprint-19,cus-037,svc-recipe,,,,,,,
+EP-W38,,Epic,"Week 38 · analytics-service: GMV, cohorts, store SLA dashboards, A/B testing",Why now: Decide with data,Medium,growth,week-38,sprint-19,,,,,,,,,
+F-OPS-016,EP-W38,Story,"OPS-016 · Store performance dashboard (pick time, fill rate, SLA)","Feature *OPS-016* from the functionality catalog.
+Owner service: analytics
+Planned: Week 38.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-38,sprint-19,ops-016,svc-analytics,,,,,,,
+F-ADM-018,EP-W38,Story,"ADM-018 · Reports: sales, GMV, orders, cancellations","Feature *ADM-018* from the functionality catalog.
+Owner service: analytics
+Planned: Week 38.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-38,sprint-19,adm-018,svc-analytics,,,,,,,
+F-PLT-013,EP-W38,Story,PLT-013 · A/B testing,"Feature *PLT-013* from the functionality catalog.
+Owner service: platform
+Planned: Week 38.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-38,sprint-19,plt-013,svc-platform,,,,,,,
+EP-W39,,Epic,"Week 39–40 · assistant-service: AI shopping assistant (""ingredients for paneer butter masala for 4"")",Why now: Differentiation,Medium,growth,week-39,sprint-20,,,,,,,,,
+EP-W41,,Epic,Week 41 · bff-web / bff-mobile / bff-admin: one aggregated API per app,Why now: Fewer round-trips on mobile,Medium,growth,week-41,sprint-21,,,,,,,,,
+EP-W42,,Epic,"Week 42 · B2B & ads: business accounts with GSTIN, bulk pricing, credit terms, sponsored products",Why now: New revenue lines,Medium,growth,week-42,sprint-21,,,,,,,,,
+F-CUS-160,EP-W42,Story,"CUS-160 · Business account with a GSTIN, and GST input-credit invoices","Feature *CUS-160* from the functionality catalog.
+Owner service: identity, order
+Planned: Week 42.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-42,sprint-21,cus-160,svc-identity,,,,,,,
+F-CUS-161,EP-W42,Story,CUS-161 · Bulk orders with quantity pricing,"Feature *CUS-161* from the functionality catalog.
+Owner service: pricing, promotion
+Planned: Week 42.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-42,sprint-21,cus-161,svc-pricing,,,,,,,
+F-CUS-162,EP-W42,Story,CUS-162 · Credit terms / pay by invoice,"Feature *CUS-162* from the functionality catalog.
+Owner service: payment
+Planned: Week 42.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-42,sprint-21,cus-162,svc-payment,,,,,,,
+F-SEL-015,EP-W42,Story,SEL-015 · Sponsored products / ads,"Feature *SEL-015* from the functionality catalog.
+Owner service: promotion
+Planned: Week 42.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-42,sprint-21,sel-015,svc-promotion,,,,,,,
+EP-W43,,Epic,"Week 43 · Localisation, accessibility audit, fraud & risk",Why now: Reach and safety,Medium,growth,week-43,sprint-22,,,,,,,,,
+F-CUS-012,EP-W43,Story,"CUS-012 · Choose language (English, Hindi, regional)","Feature *CUS-012* from the functionality catalog.
+Owner service: all apps
+Planned: Week 43.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-43,sprint-22,cus-012,svc-all,,,,,,,
+F-ADM-023,EP-W43,Story,"ADM-023 · Fraud and risk rules (COD abuse, coupon abuse, fake accounts)","Feature *ADM-023* from the functionality catalog.
+Owner service: identity, promotion
+Planned: Week 43.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-43,sprint-22,adm-023,svc-identity,,,,,,,
+F-PLT-012,EP-W43,Story,PLT-012 · Localisation infrastructure (i18n),"Feature *PLT-012* from the functionality catalog.
+Owner service: apps
+Planned: Week 43.
+
+h3. Acceptance criteria
+* (write Given/When/Then before the sprint starts)",Medium,growth,week-43,sprint-22,plt-012,svc-apps,,,,,,,
+EP-W44,,Epic,"Week 44 · Multi-city scale-out: more stores, read replicas, partitioning, DR drills",Why now: Expansion,Medium,growth,week-44,sprint-22,,,,,,,,,
