@@ -150,6 +150,7 @@ nav:
       - "W43 · Localisation & fraud": services/theme-localisation-fraud.md
       - "W44 · Multi-city scale-out": services/theme-multi-city.md
       - Jira Backlog: services/jira.md
+      - Glossary: services/glossary.md
   - Jira:
       - jira/index.md
       - Structure & Workflow: jira/structure.md

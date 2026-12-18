@@ -24,7 +24,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "docs" / "services"
-SKIP = {"index.md", "mvp-services.md", "jira.md"}
+SKIP = {"index.md", "mvp-services.md", "jira.md", "glossary.md"}
 CATALOG = ROOT / "docs" / "blueprint" / "functionality.md"
 MAIN_CSV = ROOT / "docs" / "assets" / "jira" / "grocery-jira-import.csv"
 OUT = ROOT / "docs" / "assets" / "jira" / "grocery-services-jira-import.csv"

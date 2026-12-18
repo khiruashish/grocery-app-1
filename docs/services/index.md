@@ -128,3 +128,8 @@ schema and domain → use cases and adapters → API and events → UI behind a 
 
 Everything in this tab is also a ready Jira backlog: **one epic per guide, one story per feature, one
 story per build step, and one sub-task per task**. See [Jira backlog for this tab](jira.md).
+
+## Glossary
+
+New to terms like double-entry, FEFO, buy-box score, or shadow mode? See the
+[glossary for this tab](glossary.md).
