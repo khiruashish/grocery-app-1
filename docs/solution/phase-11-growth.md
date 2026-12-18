@@ -28,7 +28,7 @@ week: the one thing to get right. The features for each week are in the [growth 
 | 27 | CMS & campaigns | Home layout as JSON "widgets" (banner, rail, grid) served per store and segment, so marketing changes need no app release. |
 | 28–29 | seller | Seller KYC through verification APIs (PAN, GSTIN, penny-drop bank check). Seller offers map to catalog SKUs: one product, many offers, then a buy-box. |
 | 30 | fulfillment | Pick path sorted by bin location; FEFO lot picking; substitutions need customer approval with a timeout (default: refund). |
-| 31 | settlement | Payout = sales − commission − TCS (1%) − TDS (as applicable) − returns. Generate it from the ledger, not from orders, so it always reconciles. |
+| 31 | settlement | Payout = sales − commission and fees − GST on fees − TCS (0.5% of net taxable value under GST, since July 2024) − TDS (0.1% under section 194-O, since October 2024) − returns. Keep the rates in configuration with effective dates, because they change. Generate the payout from the ledger, not from orders, so it always reconciles. See the [settlement guide](../services/settlement.md). |
 | 32 | Riders | Earnings per task (base + distance + surge + incentive) computed from `delivery.task.delivered` events. |
 | 33 | search-service | Learning-to-rank later. First add query-understanding rules (brand detection, unit parsing like "1 kg") and click-through tracking. |
 | 34 | subscription | A nightly scheduler creates the next day's orders at 10 pm with a pre-reserved slot; vacation mode skips dates; insufficient balance → push, then skip. |
