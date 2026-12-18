@@ -26,6 +26,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Regenerate the Jira backlog CSV from the playbook
         run: python3 tools/build_jira_csv.py
+      - name: Regenerate the All 26 Services backlog from its guides
+        run: python3 tools/build_services_jira_csv.py
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"

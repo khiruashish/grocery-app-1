@@ -123,6 +123,33 @@ nav:
       - "Days 81–92 · Flutter Mobile": solution/phase-09-flutter-mobile.md
       - "Days 93–100 · Launch": solution/phase-10-launch.md
       - "Weeks 21–44 · Growth": solution/phase-11-growth.md
+  - All 26 Services:
+      - services/index.md
+      - MVP Services at a Glance: services/mvp-services.md
+      - "W21 · Platform & login": services/theme-platform.md
+      - "W22 · promotion-service": services/promotion.md
+      - "W23 · wallet-ledger-service": services/wallet-ledger.md
+      - "W24 · returns-service": services/returns.md
+      - "W24 · review-rating-service": services/review-rating.md
+      - "W25 · support-service": services/support.md
+      - "W26 · Engagement": services/theme-engagement.md
+      - "W27 · CMS & campaigns": services/theme-cms-campaigns.md
+      - "W28–29 · seller-service": services/seller.md
+      - "W30 · fulfillment-service": services/fulfillment.md
+      - "W31 · settlement-service": services/settlement.md
+      - "W32 · Riders at scale": services/theme-riders.md
+      - "W33 · search-service": services/search.md
+      - "W34 · subscription-service": services/subscription.md
+      - "W35 · recommendation-service": services/recommendation.md
+      - "W36 · loyalty-service": services/loyalty.md
+      - "W37 · recipe-service": services/recipe.md
+      - "W38 · analytics-service": services/analytics.md
+      - "W39–40 · assistant-service": services/assistant.md
+      - "W41 · BFFs": services/bff.md
+      - "W42 · B2B & ads": services/theme-b2b-ads.md
+      - "W43 · Localisation & fraud": services/theme-localisation-fraud.md
+      - "W44 · Multi-city scale-out": services/theme-multi-city.md
+      - Jira Backlog: services/jira.md
   - Jira:
       - jira/index.md
       - Structure & Workflow: jira/structure.md

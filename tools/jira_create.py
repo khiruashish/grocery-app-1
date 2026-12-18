@@ -7,6 +7,8 @@
   python3 tools/jira_create.py --project GRO --dry-run          # show what would be created
   python3 tools/jira_create.py --project GRO --only-phase 1     # create Phase 1 only (Day 1 start)
   python3 tools/jira_create.py --project GRO                    # create everything
+  python3 tools/jira_create.py --project GRO --csv docs/assets/jira/grocery-services-jira-import.csv \
+      --only-epic SVC-promotion                                 # one guide from the All 26 Services tab
 
 Creates Epics, then Stories (parent = epic), then Sub-tasks (parent = story). Issue type names are read from the
 project, so it works for both company-managed ("Sub-task") and team-managed ("Subtask") projects. A state file
@@ -50,8 +52,8 @@ class Jira:
                 raise SystemExit(f"{method} {path} -> {e.code}: {e.read().decode()[:500]}")
 
 
-def load_rows():
-    with CSV_FILE.open(encoding="utf-8") as fh:
+def load_rows(csv_file=CSV_FILE):
+    with pathlib.Path(csv_file).open(encoding="utf-8") as fh:
         reader = csv.reader(fh)
         header = next(reader)
         rows = []
@@ -68,9 +70,15 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only-phase", type=int, help="create only this MVP phase (1-10)")
     ap.add_argument("--skip-subtasks", action="store_true")
+    ap.add_argument("--csv", default=str(CSV_FILE), help="CSV to load (default: the main backlog)")
+    ap.add_argument("--only-epic", help="create only this epic and its stories and sub-tasks, e.g. SVC-promotion")
     a = ap.parse_args()
 
-    rows = load_rows()
+    rows = load_rows(a.csv)
+    if a.only_epic:
+        stories = {r["Issue Id"] for r in rows if r["Parent Id"] == a.only_epic}
+        rows = [r for r in rows if r["Issue Id"] == a.only_epic or r["Parent Id"] == a.only_epic
+                or r["Parent Id"] in stories]
     if a.only_phase:
         tag = f"phase-{a.only_phase:02d}"
         keep = {r["Issue Id"] for r in rows if tag in r["Labels"]}
