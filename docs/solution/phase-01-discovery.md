@@ -91,7 +91,7 @@ journey
 | BR-03 | Small-cart fee ₹15 below ₹99 (when allowed) | pricing |
 | BR-04 | COD allowed only for orders ≤ ₹2,000 and accounts with ≥ 1 delivered order | payment |
 | BR-05 | Customer can cancel until status = PACKING | order |
-| BR-06 | Stock reservation expires after 10 minutes without payment | inventory |
+| BR-06 | A checkout with no payment after 10 minutes is cancelled and its stock and slot are released (inventory also expires holds after 15 minutes, as a backstop) | checkout-orchestrator |
 | BR-07 | Rider must enter the 4-digit customer OTP to mark DELIVERED | delivery |
 | BR-08 | Prices shown include GST; invoice shows CGST/SGST split | pricing |
 | BR-09 | OTP: 3 sends per 10 min, 5 wrong attempts → 30 min lock | identity |

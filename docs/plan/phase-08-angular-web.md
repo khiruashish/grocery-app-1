@@ -93,7 +93,7 @@
 <span class="gp-num"><small>DAY</small>79</span>
 
 ### Admin console: orders & ops
-- Live order queue per store (PLACED → PACKING → READY), and pick lists.
+- Live order queue per store (CONFIRMED → PACKING → READY), and pick lists.
 - Order lookup, cancel, and refund; role-based menus (OPS vs ADMIN).
 - Partial fulfilment: an item short at picking is removed and **partially refunded** automatically; customer lookup and block.
 

@@ -2,7 +2,7 @@ name: Deploy playbook to GitHub Pages
 
 on:
   push:
-    branches: [main, claude/upbeat-noether-om83sa]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

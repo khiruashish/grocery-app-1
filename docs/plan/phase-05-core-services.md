@@ -161,7 +161,7 @@ tests, security rules, and Docker image.
 
 ### Reserve / confirm / release
 - `POST /reservations` locks rows (`SELECT … FOR UPDATE`, ordered by sku_id to avoid deadlocks) and increments `reserved`.
-- Confirm (on order placed) and release (on cancel or failure).
+- Confirm (called by checkout's CONFIRM step: `reserved` and `on_hand` both drop, and a SALE movement is written) and release (on checkout failure or timeout).
 
 <div class="gp-done" markdown>**Done when:** a reservation holds stock and releasing it restores availability.</div>
 </div>
@@ -170,7 +170,7 @@ tests, security rules, and Docker image.
 <span class="gp-num"><small>DAY</small>41</span>
 
 ### Concurrency & expiry
-- A scheduled sweeper releases expired reservations (10-minute TTL).
+- A scheduled sweeper releases expired reservations (15-minute TTL). It is a backstop: checkout times out after 10 minutes and releases stock itself (BR-06).
 - `GET /availability?storeId=&skuIds=` for the product pages.
 
 <div class="gp-done" markdown>**Done when:** a test with 100 threads buying the last 10 units never oversells.</div>
@@ -181,7 +181,7 @@ tests, security rules, and Docker image.
 
 ### Inventory events & tests
 - Publish `inventory.availability.changed` (in-stock ↔ out-of-stock transitions only).
-- Consume `order.placed` and `order.cancelled` idempotently.
+- Consume `order.cancelled` idempotently and put the stock back (a RETURN movement). Inventory does not consume `order.placed`: checkout already confirmed the stock.
 
 <div class="gp-done" markdown>**Done when:** consuming `order.cancelled` returns stock exactly once.</div>
 </div>

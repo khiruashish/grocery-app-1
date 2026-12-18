@@ -65,22 +65,26 @@ sequenceDiagram
   participant App
   participant CO as checkout-orchestrator
   participant INV as inventory
+  participant SV as serviceability
   participant PR as pricing
   participant PAY as payment
   participant ORD as order
   App->>CO: POST /checkouts (Idempotency-Key)
-  CO->>INV: reserve(items, store) — TTL 10 min
+  CO->>INV: reserve(items, store) — TTL 15 min (backstop)
   INV-->>CO: reservationId
+  CO->>SV: reserveSlot(slot, store)
+  SV-->>CO: slot booked
   CO->>PR: finalize(cart, address)
   PR-->>CO: total ₹ (in paise)
   CO->>PAY: createIntent(total)
   PAY-->>App: UPI / card payment page
   App->>PAY: pays
   PAY-->>CO: payment.succeeded (webhook → event)
-  CO->>ORD: createOrder(...)
+  CO->>ORD: createOrder(...) → PLACED
   ORD-->>CO: orderId
-  CO->>INV: confirm reservation
-  Note over CO: on any failure → release reservation,<br/>refund payment, mark checkout FAILED
+  CO->>INV: confirm reservation (stock is now sold)
+  CO->>ORD: confirm → CONFIRMED
+  Note over CO: no payment within 10 min → time out.<br/>On any failure → release stock and slot,<br/>refund payment, mark checkout FAILED
 ```
 
 ## 5. Order state machine
@@ -88,8 +92,8 @@ sequenceDiagram
 ```mermaid
 stateDiagram-v2
   [*] --> PLACED
-  PLACED --> CONFIRMED: payment ok / COD
-  PLACED --> CANCELLED: payment failed
+  PLACED --> CONFIRMED: checkout confirmed the stock
+  PLACED --> CANCELLED: checkout compensation
   CONFIRMED --> PACKING
   PACKING --> READY_FOR_PICKUP
   READY_FOR_PICKUP --> OUT_FOR_DELIVERY: rider picked up
@@ -100,6 +104,10 @@ stateDiagram-v2
   DELIVERED --> [*]
   CANCELLED --> [*]
 ```
+
+An order only exists once payment has succeeded (or COD was chosen). A failed or abandoned payment never
+creates an order: it fails the **checkout**, not the order. `PLACED` is the short moment between the saga's
+`CREATE_ORDER` and `CONFIRM` steps; store staff work from `CONFIRMED` onward.
 
 ## 6. Inside every service: hexagonal layers
 

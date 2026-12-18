@@ -34,7 +34,7 @@ the design to answer questions like:
 
 - Can one order contain items from several sellers? *(Yes, so an order splits into shipments.)*
 - When is stock taken: when the item goes into the cart, or at checkout? *(It's reserved at checkout and
-  committed when the order is dispatched.)*
+  committed as soon as payment succeeds and the order is created.)*
 - What happens if payment succeeds but the order can't be created? *(A saga with compensating steps.)*
 
 ## Then build in "vertical slices"

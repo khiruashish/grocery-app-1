@@ -126,10 +126,10 @@ handled**: payment fails, stock runs out, the user double-clicks, a webhook arri
 <span class="gp-num"><small>DAY</small>57</span>
 
 ### Steps 6–7: await payment & create order
-- Consume `payment.succeeded`, create the order, and confirm the reservations.
+- Consume `payment.payment.succeeded`, create the order (PLACED), then confirm the reservation and the order (CONFIRMED).
 - COD path: skip the payment step.
 
-<div class="gp-done" markdown>**Done when:** a sandbox payment produces a PLACED order.</div>
+<div class="gp-done" markdown>**Done when:** a sandbox payment produces a PLACED order, and the CONFIRM step moves it to CONFIRMED.</div>
 </div>
 
 <div class="gp-day" markdown>
@@ -146,7 +146,7 @@ handled**: payment fails, stock runs out, the user double-clicks, a webhook arri
 <span class="gp-num"><small>DAY</small>59</span>
 
 ### Timeouts, retries & chaos tests
-- A scheduler times out checkouts with no payment after 15 minutes.
+- A scheduler times out checkouts with no payment after 10 minutes (BR-06). This is shorter than inventory's 15-minute reservation TTL, so checkout always releases stock itself; the TTL only catches holds a crashed checkout left behind.
 - Kill a service mid-saga in a test (Testcontainers) and check the saga resumes from `saga_step`.
 
 <div class="gp-done" markdown>**Done when:** the saga resumes correctly after the service is killed mid-checkout.</div>
