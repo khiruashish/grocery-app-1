@@ -1,0 +1,2083 @@
+Issue Id,Parent Id,Issue Type,Summary,Description,Priority,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels,Labels
+TH-platform,,Epic,Week 21 · Platform & login,"*The first week after launch.* Fix what launch uncovered, then add the platform switches every later week
+depends on: *feature flags* (every growth feature ships behind one), *maintenance mode*, and more ways
+to log in.
+
+*Type:* Growth theme (extends MVP services)
+*Service:* identity-service, api-gateway, platform libraries
+*Build:* Week 21
+*Owns:* nothing new; adds feature flags, remote config, and login methods
+*Database:* PostgreSQL identity (new tables), Redis (flag cache)
+*Depends on:* Keycloak / Cognito identity providers
+
+Guide: docs/services/theme-platform.md in the playbook repository (All 26 Services tab).",High,growth,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,
+TH-platform-ADM-019,TH-platform,Story,ADM-019 · Feature flags and remote config,"h3. Acceptance criteria
+Given a flag {{promotions}} at 10%, when users open the app, then about 10% see the feature, each user consistently, and an admin can change the percentage without a deploy
+
+Built in: Step 2 · Feature flags & remote config (TH-platform-T2).
+Feature ADM-019 from the functionality catalog.",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,feature,adm-019,,,,,
+TH-platform-ADM-021,TH-platform,Story,ADM-021 · Maintenance mode,"h3. Acceptance criteria
+Given an admin turns on maintenance mode, when anyone calls the API, then the gateway returns 503 with a friendly message and a retry time, except for admin and health endpoints
+
+Built in: Step 3 · Maintenance mode (TH-platform-T3).
+Feature ADM-021 from the functionality catalog.",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,feature,adm-021,,,,,
+TH-platform-CUS-004,TH-platform,Story,CUS-004 · Email login / magic link,"h3. Acceptance criteria
+Given a customer with a verified email, when they request a magic link, then a single-use link valid for 15 minutes logs them in to the same account
+
+Built in: Step 4 · Email magic link (TH-platform-T4).
+Feature CUS-004 from the functionality catalog.",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,feature,cus-004,,,,,
+TH-platform-CUS-005,TH-platform,Story,CUS-005 · Google and Apple sign-in,"h3. Acceptance criteria
+Given a customer, when they choose Google or Apple, then they are signed in; if the verified email matches an existing account, they link to it after an OTP check
+
+Built in: Step 5 · Google & Apple sign-in (TH-platform-T5).
+Feature CUS-005 from the functionality catalog.",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,feature,cus-005,,,,,
+TH-platform-T1,TH-platform,Story,platform · Step 1 · Launch fixes,"h3. Tasks
+* Triage launch bugs by impact (orders lost > money wrong > UX); fix the top 10 with regression tests.
+* Review dashboards and alerts that fired in launch week; tune noisy ones.
+
+h3. Definition of done
+no open launch bug is marked High, and every fix has a test.",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,build-step,,,,,,
+TH-platform-T1-1,TH-platform-T1,Sub-task,Triage launch bugs by impact (orders lost > money wrong > UX); fix the top 10 with regression tests.,Triage launch bugs by impact (orders lost > money wrong > UX); fix the top 10 with regression tests.,Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+TH-platform-T1-2,TH-platform-T1,Sub-task,Review dashboards and alerts that fired in launch week; tune noisy ones.,Review dashboards and alerts that fired in launch week; tune noisy ones.,Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+TH-platform-T2,TH-platform,Story,platform · Step 2 · Feature flags & remote config,"h3. Tasks
+* Flag table + Redis cache (or OpenFeature with flagd); consistent bucketing by user id; Java, Angular, and Flutter clients.
+* Remote config for forced update (min version) and app settings; admin screen.
+
+h3. Definition of done
+changing a flag in the console changes app behaviour within a minute, with no deploy.
+
+h3. Features delivered
+* ADM-019",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,build-step,adm-019,,,,,
+TH-platform-T2-1,TH-platform-T2,Sub-task,"Flag table + Redis cache (or OpenFeature with flagd); consistent bucketing by user id; Java, Angular, and Flutter clients.","Flag table + Redis cache (or OpenFeature with flagd); consistent bucketing by user id; Java, Angular, and Flutter clients.",Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+TH-platform-T2-2,TH-platform-T2,Sub-task,Remote config for forced update (min version) and app settings; admin screen.,Remote config for forced update (min version) and app settings; admin screen.,Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+TH-platform-T3,TH-platform,Story,platform · Step 3 · Maintenance mode,"h3. Tasks
+* Gateway filter reads the {{maintenance}} config; returns 503 + {{Retry-After}} and a ProblemDetail; admin and health routes pass.
+* Apps show a maintenance screen.
+
+h3. Definition of done
+turning maintenance on blocks customer APIs and the apps show the maintenance screen.
+
+h3. Features delivered
+* ADM-021",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,build-step,adm-021,,,,,
+TH-platform-T3-1,TH-platform-T3,Sub-task,Gateway filter reads the maintenance config; returns 503 + Retry-After and a ProblemDetail; admin and health routes pass.,Gateway filter reads the {{maintenance}} config; returns 503 + {{Retry-After}} and a ProblemDetail; admin and health routes pass.,Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+TH-platform-T3-2,TH-platform-T3,Sub-task,Apps show a maintenance screen.,Apps show a maintenance screen.,Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+TH-platform-T4,TH-platform,Story,platform · Step 4 · Email magic link,"h3. Tasks
+* Verified email on the profile; magic link token (hashed, single use, 15 minutes) sent by notification.
+
+h3. Definition of done
+a magic link logs in once and fails the second time.
+
+h3. Features delivered
+* CUS-004",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,build-step,cus-004,,,,,
+TH-platform-T4-1,TH-platform-T4,Sub-task,"Verified email on the profile; magic link token (hashed, single use, 15 minutes) sent by notification.","Verified email on the profile; magic link token (hashed, single use, 15 minutes) sent by notification.",Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+TH-platform-T5,TH-platform,Story,platform · Step 5 · Google & Apple sign-in,"h3. Tasks
+* Keycloak identity providers (or Cognito federation); account linking by verified email with an OTP step-up.
+* Apple sign-in is required on iOS if other social logins are offered.
+
+h3. Definition of done
+Google and Apple sign-in work on both apps and link to an existing phone account after OTP.
+
+h3. Features delivered
+* CUS-005",Medium,growth,svc-identity,svc-api-gateway,week-21,sprint-11,build-step,cus-005,,,,,
+TH-platform-T5-1,TH-platform-T5,Sub-task,Keycloak identity providers (or Cognito federation); account linking by verified email with an OTP step-up.,Keycloak identity providers (or Cognito federation); account linking by verified email with an OTP step-up.,Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+TH-platform-T5-2,TH-platform-T5,Sub-task,Apple sign-in is required on iOS if other social logins are offered.,Apple sign-in is required on iOS if other social logins are offered.,Medium,svc-identity,svc-api-gateway,week-21,sprint-11,,,,,,,,
+SVC-promotion,,Epic,Week 22 · promotion-service,"*Coupons, deals, combos, and ""buy 3, save more"".* Growth marketing needs offers, and offers touch money,
+so they get their own service with strict rules: every discount is allocated per line, every redemption is
+capped, and nothing is ever discounted twice.
+
+*Type:* New domain service
+*Service:* promotion-service
+*Build:* Week 22
+*Owns:* promotions, coupon codes, eligibility rules, redemptions, budgets
+*Database:* PostgreSQL promotion + Redis (redemption counters)
+*Depends on:* pricing (calls promotion during a quote), checkout (reserve/commit redemptions), order (cancellations)
+
+Guide: docs/services/promotion.md in the playbook repository (All 26 Services tab).",High,growth,svc-promotion,week-22,sprint-11,,,,,,,,
+SVC-promotion-ADM-013,SVC-promotion,Story,ADM-013 · Coupon and promotion management,"h3. Acceptance criteria
+Given an admin, when they create a coupon with a code, rule, budget, and dates, then it is inactive until its start time and every change is audit-logged
+
+Built in: Step 2 · Admin management (SVC-promotion-T2).
+Feature ADM-013 from the functionality catalog.",Medium,growth,svc-promotion,week-22,sprint-11,feature,adm-013,,,,,,
+SVC-promotion-CUS-078,SVC-promotion,Story,CUS-078 · Apply a coupon; suggest the best coupon,"h3. Acceptance criteria
+Given a cart of ₹501 and coupon FLAT50 (₹50 off ≥ ₹499), when the customer applies it, then the quote shows −₹50 split across the lines; and the cart screen suggests the coupon that saves the most
+
+Built in: Step 3 · Evaluate, coupons & best-coupon suggestion (SVC-promotion-T3).
+Feature CUS-078 from the functionality catalog.",Medium,growth,svc-promotion,week-22,sprint-11,feature,cus-078,,,,,,
+SVC-promotion-CUS-066,SVC-promotion,Story,"CUS-066 · Tiered pricing (""buy 3, save more"")","h3. Acceptance criteria
+Given a ""3 for ₹150"" rule on a ₹55 SKU, when the cart has 3, then the quote shows ₹150 for the 3 and a hint ""add 1 more to save"" appears at 2
+
+Built in: Step 4 · Tiered prices, bundles & deals (SVC-promotion-T4).
+Feature CUS-066 from the functionality catalog.",Medium,growth,svc-promotion,week-22,sprint-11,feature,cus-066,,,,,,
+SVC-promotion-CUS-065,SVC-promotion,Story,CUS-065 · Combo packs and bundles,"h3. Acceptance criteria
+Given a bundle of bread + butter at ₹99, when both SKUs are in the cart, then the bundle price applies once per complete set and the saving is shown on the bill
+
+Built in: Step 4 · Tiered prices, bundles & deals (SVC-promotion-T4).
+Feature CUS-065 from the functionality catalog.",Medium,growth,svc-promotion,week-22,sprint-11,feature,cus-065,,,,,,
+SVC-promotion-CUS-032,SVC-promotion,Story,CUS-032 · Deals of the day / offers zone,"h3. Acceptance criteria
+Given deals scheduled for today at the customer's store, when they open the offers zone, then only live, in-stock deals appear, sorted by saving, and they disappear at their end time
+
+Built in: Step 4 · Tiered prices, bundles & deals (SVC-promotion-T4).
+Feature CUS-032 from the functionality catalog.",Medium,growth,svc-promotion,week-22,sprint-11,feature,cus-032,,,,,,
+SVC-promotion-T1,SVC-promotion,Story,promotion · Step 1 · Schema & benefit model,"h3. Tasks
+* Copy {{service-template}} to {{promotion-service}}; add the migration above.
+* Model benefits as a sealed interface: {{FlatOff}}, {{PercentOff}} (with cap), {{FreeDelivery}}, {{BuyXGetY}}, {{TieredPrice}}, {{BundlePrice}}.
+* Write the per-line allocation rule and unit tests for every benefit type.
+
+h3. Definition of done
+unit tests show every benefit allocates to lines in paise, and the line shares always sum to the total discount.",Medium,growth,svc-promotion,week-22,sprint-11,build-step,,,,,,,
+SVC-promotion-T1-1,SVC-promotion-T1,Sub-task,Copy service-template to promotion-service; add the migration above.,Copy {{service-template}} to {{promotion-service}}; add the migration above.,Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T1-2,SVC-promotion-T1,Sub-task,"Model benefits as a sealed interface: FlatOff, PercentOff (with cap), FreeDelivery, BuyXGetY, TieredPrice, BundlePrice.","Model benefits as a sealed interface: {{FlatOff}}, {{PercentOff}} (with cap), {{FreeDelivery}}, {{BuyXGetY}}, {{TieredPrice}}, {{BundlePrice}}.",Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T1-3,SVC-promotion-T1,Sub-task,Write the per-line allocation rule and unit tests for every benefit type.,Write the per-line allocation rule and unit tests for every benefit type.,Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T2,SVC-promotion,Story,promotion · Step 2 · Admin management,"h3. Tasks
+* Admin CRUD with validation (end after start, budget ≥ 0, codes unique, case-insensitive).
+* Scheduler activates and ends promotions on time; publish {{promotion.promotion.activated}} / {{ended}} via the outbox.
+* Audit log for every change (who, what, before, after).
+
+h3. Definition of done
+a coupon created for tomorrow is invisible today and goes live at its start time without anyone pressing a button.
+
+h3. Features delivered
+* ADM-013",Medium,growth,svc-promotion,week-22,sprint-11,build-step,adm-013,,,,,,
+SVC-promotion-T2-1,SVC-promotion-T2,Sub-task,"Admin CRUD with validation (end after start, budget ≥ 0, codes unique, case-insensitive).","Admin CRUD with validation (end after start, budget ≥ 0, codes unique, case-insensitive).",Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T2-2,SVC-promotion-T2,Sub-task,Scheduler activates and ends promotions on time; publish promotion.promotion.activated / ended via the outbox.,Scheduler activates and ends promotions on time; publish {{promotion.promotion.activated}} / {{ended}} via the outbox.,Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T2-3,SVC-promotion-T2,Sub-task,"Audit log for every change (who, what, before, after).","Audit log for every change (who, what, before, after).",Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T3,SVC-promotion,Story,"promotion · Step 3 · Evaluate, coupons & best-coupon suggestion","h3. Tasks
+* {{POST /internal/promotions/evaluate}}: eligibility (min cart, store, first order, user limit), then benefits, then allocation.
+* Pricing calls it while building a quote; the quote shows the discount per line.
+* Suggest: evaluate every coupon the user may use against the cart and return the top 3 by saving.
+
+h3. Definition of done
+the Priya example (₹501 cart, FLAT50) quotes ₹451 with shares ₹10.78 / ₹24.45 / ₹4.89 / ₹9.88.
+
+h3. Features delivered
+* CUS-078",Medium,growth,svc-promotion,week-22,sprint-11,build-step,cus-078,,,,,,
+SVC-promotion-T3-1,SVC-promotion-T3,Sub-task,"POST /internal/promotions/evaluate: eligibility (min cart, store, first order, user limit), then benefits, then allocation.","{{POST /internal/promotions/evaluate}}: eligibility (min cart, store, first order, user limit), then benefits, then allocation.",Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T3-2,SVC-promotion-T3,Sub-task,Pricing calls it while building a quote; the quote shows the discount per line.,Pricing calls it while building a quote; the quote shows the discount per line.,Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T3-3,SVC-promotion-T3,Sub-task,Suggest: evaluate every coupon the user may use against the cart and return the top 3 by saving.,Suggest: evaluate every coupon the user may use against the cart and return the top 3 by saving.,Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T4,SVC-promotion,Story,"promotion · Step 4 · Tiered prices, bundles & deals","h3. Tasks
+* Tiered and bundle benefits in evaluate, with an ""add N more to save"" hint.
+* {{GET /offers}} for the offers zone: live, in-stock deals at the store, sorted by saving.
+* Angular admin screens; Flutter offers zone and coupon sheet behind the {{promotions}} flag.
+
+h3. Definition of done
+""3 for ₹150"" and a bread + butter bundle both price correctly in a contract test with pricing.
+
+h3. Features delivered
+* CUS-066
+* CUS-065
+* CUS-032",Medium,growth,svc-promotion,week-22,sprint-11,build-step,cus-066,cus-065,cus-032,,,,
+SVC-promotion-T4-1,SVC-promotion-T4,Sub-task,"Tiered and bundle benefits in evaluate, with an ""add N more to save"" hint.","Tiered and bundle benefits in evaluate, with an ""add N more to save"" hint.",Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T4-2,SVC-promotion-T4,Sub-task,"GET /offers for the offers zone: live, in-stock deals at the store, sorted by saving.","{{GET /offers}} for the offers zone: live, in-stock deals at the store, sorted by saving.",Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T4-3,SVC-promotion-T4,Sub-task,Angular admin screens; Flutter offers zone and coupon sheet behind the promotions flag.,Angular admin screens; Flutter offers zone and coupon sheet behind the {{promotions}} flag.,Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T5,SVC-promotion,Story,promotion · Step 5 · Redemptions in checkout & release,"h3. Tasks
+* Checkout gets a new saga step, RESERVE_PROMOTION, after PRICE: reserve, commit on order, release on failure.
+* Budget and per-user caps checked atomically (row lock or a Redis counter with a DB backstop).
+* Consume {{order.order.cancelled}} to release; staging E2E; production with the flag on for 10%.
+
+h3. Definition of done
+100 parallel checkouts with a 10-use coupon produce exactly 10 committed redemptions.",Medium,growth,svc-promotion,week-22,sprint-11,build-step,,,,,,,
+SVC-promotion-T5-1,SVC-promotion-T5,Sub-task,"Checkout gets a new saga step, RESERVE_PROMOTION, after PRICE: reserve, commit on order, release on failure.","Checkout gets a new saga step, RESERVE_PROMOTION, after PRICE: reserve, commit on order, release on failure.",Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T5-2,SVC-promotion-T5,Sub-task,Budget and per-user caps checked atomically (row lock or a Redis counter with a DB backstop).,Budget and per-user caps checked atomically (row lock or a Redis counter with a DB backstop).,Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-promotion-T5-3,SVC-promotion-T5,Sub-task,Consume order.order.cancelled to release; staging E2E; production with the flag on for 10%.,Consume {{order.order.cancelled}} to release; staging E2E; production with the flag on for 10%.,Medium,svc-promotion,week-22,sprint-11,,,,,,,,,
+SVC-wallet-ledger,,Epic,Week 23 · wallet-ledger-service,"*One place where every rupee is written down.* The ledger records all money movements with
+*double-entry* bookkeeping, and the customer wallet, cashback, gift cards, split payments, and rider
+tips are built on top of it. Get this right and refunds, payouts, and audits all reconcile.
+
+*Type:* New domain service
+*Service:* wallet-ledger-service
+*Build:* Week 23
+*Owns:* accounts, journal entries, postings, wallets, gift cards
+*Database:* PostgreSQL ledger (append-only postings)
+*Depends on:* payment (top-ups, split pay), order (cashback, tips), returns (refund to wallet)
+
+Guide: docs/services/wallet-ledger.md in the playbook repository (All 26 Services tab).",High,growth,svc-wallet-ledger,week-23,sprint-12,,,,,,,,
+SVC-wallet-ledger-FIN-008,SVC-wallet-ledger,Story,FIN-008 · Double-entry ledger for all money movements,"h3. Acceptance criteria
+Given any money movement, when it is recorded, then it is one journal entry whose postings sum to zero, and no balance is ever updated without a posting
+
+Built in: Step 1 · The double-entry core (SVC-wallet-ledger-T1).
+Feature FIN-008 from the functionality catalog.",Medium,growth,svc-wallet-ledger,week-23,sprint-12,feature,fin-008,,,,,,
+SVC-wallet-ledger-CUS-096,SVC-wallet-ledger,Story,CUS-096 · App wallet balance and cashback,"h3. Acceptance criteria
+Given a delivered order with 5% cashback, when the order is delivered, then the wallet shows the cashback with its source, and the balance equals the sum of the wallet's postings
+
+Built in: Step 2 · Wallet, cashback & gift cards (SVC-wallet-ledger-T2).
+Feature CUS-096 from the functionality catalog.",Medium,growth,svc-wallet-ledger,week-23,sprint-12,feature,cus-096,,,,,,
+SVC-wallet-ledger-CUS-097,SVC-wallet-ledger,Story,CUS-097 · Gift cards,"h3. Acceptance criteria
+Given a ₹500 gift card code, when a customer redeems it, then ₹500 moves from the gift-card liability account to their wallet, and the code can't be redeemed again
+
+Built in: Step 2 · Wallet, cashback & gift cards (SVC-wallet-ledger-T2).
+Feature CUS-097 from the functionality catalog.",Medium,growth,svc-wallet-ledger,week-23,sprint-12,feature,cus-097,,,,,,
+SVC-wallet-ledger-CUS-099,SVC-wallet-ledger,Story,CUS-099 · Split payment (wallet + UPI),"h3. Acceptance criteria
+Given a ₹451 order and ₹100 in the wallet, when the customer chooses split pay, then ₹100 is held from the wallet and a ₹351 UPI intent is created; if UPI fails, the ₹100 hold is released
+
+Built in: Step 3 · Split payment (SVC-wallet-ledger-T3).
+Feature CUS-099 from the functionality catalog.",Medium,growth,svc-wallet-ledger,week-23,sprint-12,feature,cus-099,,,,,,
+SVC-wallet-ledger-CUS-095,SVC-wallet-ledger,Story,"CUS-095 · Saved, tokenised payment methods","h3. Acceptance criteria
+Given a card paid once with consent, when the customer pays again, then the card appears as a gateway token (last 4 digits only), and the platform stores no card number
+
+Built in: Step 4 · Saved methods, BNPL & tips (SVC-wallet-ledger-T4).
+Feature CUS-095 from the functionality catalog.",Medium,growth,svc-wallet-ledger,week-23,sprint-12,feature,cus-095,,,,,,
+SVC-wallet-ledger-CUS-098,SVC-wallet-ledger,Story,"CUS-098 · Pay later / BNPL (Simpl, LazyPay)","h3. Acceptance criteria
+Given an eligible customer, when they pick a BNPL provider at checkout, then the provider's eligibility check and payment flow complete and the order is paid in full to the platform
+
+Built in: Step 4 · Saved methods, BNPL & tips (SVC-wallet-ledger-T4).
+Feature CUS-098 from the functionality catalog.",Medium,growth,svc-wallet-ledger,week-23,sprint-12,feature,cus-098,,,,,,
+SVC-wallet-ledger-CUS-084,SVC-wallet-ledger,Story,CUS-084 · Tip the rider,"h3. Acceptance criteria
+Given a delivered order, when the customer adds a ₹20 tip, then it is charged, posted to the rider's earnings account, and shown on the rider's earnings screen
+
+Built in: Step 4 · Saved methods, BNPL & tips (SVC-wallet-ledger-T4).
+Feature CUS-084 from the functionality catalog.",Medium,growth,svc-wallet-ledger,week-23,sprint-12,feature,cus-084,,,,,,
+SVC-wallet-ledger-T1,SVC-wallet-ledger,Story,wallet-ledger · Step 1 · The double-entry core,"h3. Tasks
+* Migration above; chart of accounts seeded (platform cash, gateway clearing, gift-card liability, cashback expense).
+* {{post(entry)}}: reject unless postings sum to zero; idempotent by key; balances derived with {{SUM(amount_paise)}}.
+* Property-based tests: random sequences of entries always keep the trial balance at zero.
+
+h3. Definition of done
+the trial balance across all accounts is exactly 0 after 10,000 random entries.
+
+h3. Features delivered
+* FIN-008",Medium,growth,svc-wallet-ledger,week-23,sprint-12,build-step,fin-008,,,,,,
+SVC-wallet-ledger-T1-1,SVC-wallet-ledger-T1,Sub-task,"Migration above; chart of accounts seeded (platform cash, gateway clearing, gift-card liability, cashback expense).","Migration above; chart of accounts seeded (platform cash, gateway clearing, gift-card liability, cashback expense).",Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T1-2,SVC-wallet-ledger-T1,Sub-task,post(entry): reject unless postings sum to zero; idempotent by key; balances derived with SUM(amount_paise).,{{post(entry)}}: reject unless postings sum to zero; idempotent by key; balances derived with {{SUM(amount_paise)}}.,Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T1-3,SVC-wallet-ledger-T1,Sub-task,Property-based tests: random sequences of entries always keep the trial balance at zero.,Property-based tests: random sequences of entries always keep the trial balance at zero.,Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T2,SVC-wallet-ledger,Story,"wallet-ledger · Step 2 · Wallet, cashback & gift cards","h3. Tasks
+* Wallet account per customer, created on first use; statement API with paging.
+* Cashback rule consumes {{delivery.task.delivered}}; gift cards stored as a hash of the code, redeemed once.
+
+h3. Definition of done
+a delivered order credits cashback once even if the event arrives twice, and a gift card redeems exactly once under concurrency.
+
+h3. Features delivered
+* CUS-096
+* CUS-097",Medium,growth,svc-wallet-ledger,week-23,sprint-12,build-step,cus-096,cus-097,,,,,
+SVC-wallet-ledger-T2-1,SVC-wallet-ledger-T2,Sub-task,"Wallet account per customer, created on first use; statement API with paging.","Wallet account per customer, created on first use; statement API with paging.",Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T2-2,SVC-wallet-ledger-T2,Sub-task,"Cashback rule consumes delivery.task.delivered; gift cards stored as a hash of the code, redeemed once.","Cashback rule consumes {{delivery.task.delivered}}; gift cards stored as a hash of the code, redeemed once.",Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T3,SVC-wallet-ledger,Story,wallet-ledger · Step 3 · Split payment,"h3. Tasks
+* Hold → capture → release on the wallet, mirroring stock reservations.
+* Checkout gets an optional WALLET_HOLD step before CREATE_PAYMENT; compensation releases the hold.
+
+h3. Definition of done
+a failed UPI payment in a split checkout leaves the wallet balance unchanged.
+
+h3. Features delivered
+* CUS-099",Medium,growth,svc-wallet-ledger,week-23,sprint-12,build-step,cus-099,,,,,,
+SVC-wallet-ledger-T3-1,SVC-wallet-ledger-T3,Sub-task,"Hold → capture → release on the wallet, mirroring stock reservations.","Hold → capture → release on the wallet, mirroring stock reservations.",Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T3-2,SVC-wallet-ledger-T3,Sub-task,Checkout gets an optional WALLET_HOLD step before CREATE_PAYMENT; compensation releases the hold.,Checkout gets an optional WALLET_HOLD step before CREATE_PAYMENT; compensation releases the hold.,Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T4,SVC-wallet-ledger,Story,"wallet-ledger · Step 4 · Saved methods, BNPL & tips","h3. Tasks
+* Gateway tokenisation for cards (store the token and last 4 digits only), with explicit consent.
+* BNPL providers as extra payment methods behind the {{PaymentGateway}} port.
+* Tip endpoint: charge, then post to the rider's earnings account.
+
+h3. Definition of done
+a sandbox BNPL payment completes, and a ₹20 tip appears on the rider's earnings statement.
+
+h3. Features delivered
+* CUS-095
+* CUS-098
+* CUS-084",Medium,growth,svc-wallet-ledger,week-23,sprint-12,build-step,cus-095,cus-098,cus-084,,,,
+SVC-wallet-ledger-T4-1,SVC-wallet-ledger-T4,Sub-task,"Gateway tokenisation for cards (store the token and last 4 digits only), with explicit consent.","Gateway tokenisation for cards (store the token and last 4 digits only), with explicit consent.",Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T4-2,SVC-wallet-ledger-T4,Sub-task,BNPL providers as extra payment methods behind the PaymentGateway port.,BNPL providers as extra payment methods behind the {{PaymentGateway}} port.,Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T4-3,SVC-wallet-ledger-T4,Sub-task,"Tip endpoint: charge, then post to the rider's earnings account.","Tip endpoint: charge, then post to the rider's earnings account.",Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T5,SVC-wallet-ledger,Story,"wallet-ledger · Step 5 · Screens, reconciliation & release","h3. Tasks
+* Flutter wallet screen, gift-card redeem, split-pay toggle, tip sheet; admin ledger viewer.
+* Nightly job: trial balance = 0 and wallet balances = sum of postings; alert on any difference.
+* Staging E2E; release behind the {{wallet}} flag to 10%.
+
+h3. Definition of done
+the nightly reconciliation runs green on staging for 3 nights in a row.",Medium,growth,svc-wallet-ledger,week-23,sprint-12,build-step,,,,,,,
+SVC-wallet-ledger-T5-1,SVC-wallet-ledger-T5,Sub-task,"Flutter wallet screen, gift-card redeem, split-pay toggle, tip sheet; admin ledger viewer.","Flutter wallet screen, gift-card redeem, split-pay toggle, tip sheet; admin ledger viewer.",Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T5-2,SVC-wallet-ledger-T5,Sub-task,Nightly job: trial balance = 0 and wallet balances = sum of postings; alert on any difference.,Nightly job: trial balance = 0 and wallet balances = sum of postings; alert on any difference.,Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-wallet-ledger-T5-3,SVC-wallet-ledger-T5,Sub-task,Staging E2E; release behind the wallet flag to 10%.,Staging E2E; release behind the {{wallet}} flag to 10%.,Medium,svc-wallet-ledger,week-23,sprint-12,,,,,,,,,
+SVC-returns,,Epic,Week 24 · returns-service,"*Missing items, damaged items, wrong items, and returns.* For groceries most claims are refunded without
+collecting the item; for marketplace parcels the item comes back first. Either way, the refund is always
+the *net amount the customer paid for that line*, never the list price.
+
+*Type:* New domain service
+*Service:* returns-service
+*Build:* Week 24
+*Owns:* return requests, claims, evidence photos, return pickups, refund decisions
+*Database:* PostgreSQL returns + S3 (photos)
+*Depends on:* order (lines and net amounts), payment (refunds), wallet-ledger (refund to wallet), delivery (pickups)
+
+Guide: docs/services/returns.md in the playbook repository (All 26 Services tab).",High,growth,svc-returns,week-24,sprint-12,,,,,,,,
+SVC-returns-CUS-123,SVC-returns,Story,CUS-123 · Report a missing / damaged / wrong item,"h3. Acceptance criteria
+Given a delivered order less than 48 hours old, when the customer reports one damaged item with a photo, then a claim is created and, within the auto-approve limit, refunded at once
+
+Built in: Step 2 · Claims with photos & auto-approval (SVC-returns-T2).
+Feature CUS-123 from the functionality catalog.",Medium,growth,svc-returns,week-24,sprint-12,feature,cus-123,,,,,,
+SVC-returns-CUS-130,SVC-returns,Story,CUS-130 · Return / replacement request with a photo,"h3. Acceptance criteria
+Given a returnable item inside its return window, when the customer requests a return with a reason and photo, then a pickup task is created and the refund waits for the quality check
+
+Built in: Step 3 · Returns with pickup & quality check (SVC-returns-T3).
+Feature CUS-130 from the functionality catalog.",Medium,growth,svc-returns,week-24,sprint-12,feature,cus-130,,,,,,
+SVC-returns-CUS-131,SVC-returns,Story,CUS-131 · Refund to the original method or to the wallet,"h3. Acceptance criteria
+Given an approved claim, when the customer chooses ""wallet"", then the net line amount reaches the wallet instantly; if they choose ""original method"", a gateway refund is created
+
+Built in: Step 4 · Refund routing (SVC-returns-T4).
+Feature CUS-131 from the functionality catalog.",Medium,growth,svc-returns,week-24,sprint-12,feature,cus-131,,,,,,
+SVC-returns-T1,SVC-returns,Story,returns · Step 1 · Schema & return policy rules,"h3. Tasks
+* Migration above; policy per category: claim window (e.g. 48 h for fresh), return window (e.g. 7 days for parcels), non-returnable items.
+* Refund amount = net unit price (after the line's discount share) × quantity.
+
+h3. Definition of done
+unit tests cover every policy rule, and a claim for one of Priya's bananas computes ₹7.35.",Medium,growth,svc-returns,week-24,sprint-12,build-step,,,,,,,
+SVC-returns-T1-1,SVC-returns-T1,Sub-task,"Migration above; policy per category: claim window (e.g. 48 h for fresh), return window (e.g. 7 days for parcels), non-returnable items.","Migration above; policy per category: claim window (e.g. 48 h for fresh), return window (e.g. 7 days for parcels), non-returnable items.",Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T1-2,SVC-returns-T1,Sub-task,Refund amount = net unit price (after the line's discount share) × quantity.,Refund amount = net unit price (after the line's discount share) × quantity.,Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T2,SVC-returns,Story,returns · Step 2 · Claims with photos & auto-approval,"h3. Tasks
+* Create claim, upload photos to S3 by pre-signed URL, auto-approve under a limit (e.g. ≤ ₹200 and fewer than 3 claims in 30 days).
+* Everything else goes to the support queue.
+
+h3. Definition of done
+a small damaged-item claim is refunded within a minute with no human involved.
+
+h3. Features delivered
+* CUS-123",Medium,growth,svc-returns,week-24,sprint-12,build-step,cus-123,,,,,,
+SVC-returns-T2-1,SVC-returns-T2,Sub-task,"Create claim, upload photos to S3 by pre-signed URL, auto-approve under a limit (e.g. ≤ ₹200 and fewer than 3 claims in 30 days).","Create claim, upload photos to S3 by pre-signed URL, auto-approve under a limit (e.g. ≤ ₹200 and fewer than 3 claims in 30 days).",Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T2-2,SVC-returns-T2,Sub-task,Everything else goes to the support queue.,Everything else goes to the support queue.,Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T3,SVC-returns,Story,returns · Step 3 · Returns with pickup & quality check,"h3. Tasks
+* RETURN requests publish {{pickup-requested}}; delivery creates a reverse task; QC result decides the refund.
+* Replacement: on approval, create a zero-value replacement order through checkout's internal API.
+
+h3. Definition of done
+a parcel return moves REQUESTED → PICKUP_SCHEDULED → RECEIVED → QC_PASSED → REFUNDED in an IT.
+
+h3. Features delivered
+* CUS-130",Medium,growth,svc-returns,week-24,sprint-12,build-step,cus-130,,,,,,
+SVC-returns-T3-1,SVC-returns-T3,Sub-task,RETURN requests publish pickup-requested; delivery creates a reverse task; QC result decides the refund.,RETURN requests publish {{pickup-requested}}; delivery creates a reverse task; QC result decides the refund.,Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T3-2,SVC-returns-T3,Sub-task,"Replacement: on approval, create a zero-value replacement order through checkout's internal API.","Replacement: on approval, create a zero-value replacement order through checkout's internal API.",Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T4,SVC-returns,Story,returns · Step 4 · Refund routing,"h3. Tasks
+* WALLET: post a ledger entry (instant). ORIGINAL: call payment's refund API; partial refunds supported.
+* Idempotent by return id, so a retry never refunds twice.
+
+h3. Definition of done
+replaying the approval event 3 times produces exactly one refund.
+
+h3. Features delivered
+* CUS-131",Medium,growth,svc-returns,week-24,sprint-12,build-step,cus-131,,,,,,
+SVC-returns-T4-1,SVC-returns-T4,Sub-task,WALLET: post a ledger entry (instant). ORIGINAL: call payment's refund API; partial refunds supported.,WALLET: post a ledger entry (instant). ORIGINAL: call payment's refund API; partial refunds supported.,Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T4-2,SVC-returns-T4,Sub-task,"Idempotent by return id, so a retry never refunds twice.","Idempotent by return id, so a retry never refunds twice.",Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T5,SVC-returns,Story,returns · Step 5 · Screens & release,"h3. Tasks
+* Flutter ""Report an issue"" flow with camera; admin return queue with photos and decide buttons.
+* Fraud guard: claim rate per user on the admin screen. Release behind the {{returns}} flag.
+
+h3. Definition of done
+a support agent can approve a claim from the console in under 30 seconds.",Medium,growth,svc-returns,week-24,sprint-12,build-step,,,,,,,
+SVC-returns-T5-1,SVC-returns-T5,Sub-task,"Flutter ""Report an issue"" flow with camera; admin return queue with photos and decide buttons.","Flutter ""Report an issue"" flow with camera; admin return queue with photos and decide buttons.",Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-returns-T5-2,SVC-returns-T5,Sub-task,Fraud guard: claim rate per user on the admin screen. Release behind the returns flag.,Fraud guard: claim rate per user on the admin screen. Release behind the {{returns}} flag.,Medium,svc-returns,week-24,sprint-12,,,,,,,,,
+SVC-review-rating,,Epic,Week 24 · review-rating-service,"*Ratings and reviews build trust.* Customers rate products, deliveries, and riders; they ask and answer
+questions; moderators keep it clean. Only verified buyers can review a product.
+
+*Type:* New domain service
+*Service:* review-rating-service
+*Build:* Week 24
+*Owns:* reviews, review photos, product Q&A, delivery and rider ratings, moderation queue
+*Database:* PostgreSQL review + S3 (photos)
+*Depends on:* order (verified purchase), catalog (product ids), delivery (rider ids)
+
+Guide: docs/services/review-rating.md in the playbook repository (All 26 Services tab).",High,growth,svc-review-rating,week-24,sprint-12,,,,,,,,
+SVC-review-rating-CUS-059,SVC-review-rating,Story,CUS-059 · Ratings and reviews with photos,"h3. Acceptance criteria
+Given a customer who received a SKU, when they submit 1–5 stars, text, and up to 3 photos, then the review shows on the product after moderation and the product's average updates
+
+Built in: Step 2 · Reviews, photos & summaries (SVC-review-rating-T2).
+Feature CUS-059 from the functionality catalog.",Medium,growth,svc-review-rating,week-24,sprint-12,feature,cus-059,,,,,,
+SVC-review-rating-CUS-060,SVC-review-rating,Story,CUS-060 · Product questions and answers,"h3. Acceptance criteria
+Given a product page, when a customer asks a question, then verified buyers are invited to answer and answers show after moderation
+
+Built in: Step 3 · Q&A and delivery ratings (SVC-review-rating-T3).
+Feature CUS-060 from the functionality catalog.",Medium,growth,svc-review-rating,week-24,sprint-12,feature,cus-060,,,,,,
+SVC-review-rating-CUS-122,SVC-review-rating,Story,CUS-122 · Rate the delivery and the rider,"h3. Acceptance criteria
+Given a delivered order, when the customer rates delivery 1–5 with optional tags (""late"", ""polite""), then the rating is stored once per order
+
+Built in: Step 3 · Q&A and delivery ratings (SVC-review-rating-T3).
+Feature CUS-122 from the functionality catalog.",Medium,growth,svc-review-rating,week-24,sprint-12,feature,cus-122,,,,,,
+SVC-review-rating-RID-017,SVC-review-rating,Story,RID-017 · Rider ratings,"h3. Acceptance criteria
+Given a rider with delivered orders, when they open their profile, then they see their average rating over the last 30 days, without customer names
+
+Built in: Step 3 · Q&A and delivery ratings (SVC-review-rating-T3).
+Feature RID-017 from the functionality catalog.",Medium,growth,svc-review-rating,week-24,sprint-12,feature,rid-017,,,,,,
+SVC-review-rating-ADM-016,SVC-review-rating,Story,ADM-016 · Review moderation,"h3. Acceptance criteria
+Given a review with a phone number or abusive words, when it is submitted, then it is held for moderation; a moderator can approve or reject with a reason
+
+Built in: Step 4 · Moderation (SVC-review-rating-T4).
+Feature ADM-016 from the functionality catalog.",Medium,growth,svc-review-rating,week-24,sprint-12,feature,adm-016,,,,,,
+SVC-review-rating-T1,SVC-review-rating,Story,review-rating · Step 1 · Schema & verified-buyer rule,"h3. Tasks
+* Migration above; consume {{delivery.task.delivered}} to record which user received which SKUs.
+* A review is only accepted from a user who received the product.
+
+h3. Definition of done
+a review from a user who never bought the product returns 403.",Medium,growth,svc-review-rating,week-24,sprint-12,build-step,,,,,,,
+SVC-review-rating-T1-1,SVC-review-rating-T1,Sub-task,Migration above; consume delivery.task.delivered to record which user received which SKUs.,Migration above; consume {{delivery.task.delivered}} to record which user received which SKUs.,Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T1-2,SVC-review-rating-T1,Sub-task,A review is only accepted from a user who received the product.,A review is only accepted from a user who received the product.,Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T2,SVC-review-rating,Story,"review-rating · Step 2 · Reviews, photos & summaries","h3. Tasks
+* Create and list reviews; photos by pre-signed S3 URL; summary row updated in the same transaction.
+* Publish {{review.rating.summary-changed}} via the outbox.
+
+h3. Definition of done
+the product page shows the right average and histogram after 3 reviews.
+
+h3. Features delivered
+* CUS-059",Medium,growth,svc-review-rating,week-24,sprint-12,build-step,cus-059,,,,,,
+SVC-review-rating-T2-1,SVC-review-rating-T2,Sub-task,Create and list reviews; photos by pre-signed S3 URL; summary row updated in the same transaction.,Create and list reviews; photos by pre-signed S3 URL; summary row updated in the same transaction.,Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T2-2,SVC-review-rating-T2,Sub-task,Publish review.rating.summary-changed via the outbox.,Publish {{review.rating.summary-changed}} via the outbox.,Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T3,SVC-review-rating,Story,review-rating · Step 3 · Q&A and delivery ratings,"h3. Tasks
+* Questions and answers with verified-buyer answers marked.
+* Delivery rating once per order; rider average over 30 days, names hidden.
+
+h3. Definition of done
+a second rating for the same order is rejected, and the rider app shows the 30-day average.
+
+h3. Features delivered
+* CUS-060
+* CUS-122
+* RID-017",Medium,growth,svc-review-rating,week-24,sprint-12,build-step,cus-060,cus-122,rid-017,,,,
+SVC-review-rating-T3-1,SVC-review-rating-T3,Sub-task,Questions and answers with verified-buyer answers marked.,Questions and answers with verified-buyer answers marked.,Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T3-2,SVC-review-rating-T3,Sub-task,"Delivery rating once per order; rider average over 30 days, names hidden.","Delivery rating once per order; rider average over 30 days, names hidden.",Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T4,SVC-review-rating,Story,review-rating · Step 4 · Moderation,"h3. Tasks
+* Automatic checks: phone numbers, links, banned words, profanity → hold for review.
+* Admin queue with approve / reject and a reason; rejected text is never shown.
+
+h3. Definition of done
+a review containing a phone number lands in the queue instead of the product page.
+
+h3. Features delivered
+* ADM-016",Medium,growth,svc-review-rating,week-24,sprint-12,build-step,adm-016,,,,,,
+SVC-review-rating-T4-1,SVC-review-rating-T4,Sub-task,"Automatic checks: phone numbers, links, banned words, profanity → hold for review.","Automatic checks: phone numbers, links, banned words, profanity → hold for review.",Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T4-2,SVC-review-rating-T4,Sub-task,Admin queue with approve / reject and a reason; rejected text is never shown.,Admin queue with approve / reject and a reason; rejected text is never shown.,Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T5,SVC-review-rating,Story,review-rating · Step 5 · Screens & release,"h3. Tasks
+* Flutter: stars on product cards, review list, write-review flow, delivery-rating prompt; Angular moderation screen.
+* Release behind the {{reviews}} flag.
+
+h3. Definition of done
+a customer can review a delivered product and see it published after approval, end to end on staging.",Medium,growth,svc-review-rating,week-24,sprint-12,build-step,,,,,,,
+SVC-review-rating-T5-1,SVC-review-rating-T5,Sub-task,"Flutter: stars on product cards, review list, write-review flow, delivery-rating prompt; Angular moderation screen.","Flutter: stars on product cards, review list, write-review flow, delivery-rating prompt; Angular moderation screen.",Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-review-rating-T5-2,SVC-review-rating-T5,Sub-task,Release behind the reviews flag.,Release behind the {{reviews}} flag.,Medium,svc-review-rating,week-24,sprint-12,,,,,,,,,
+SVC-support,,Epic,Week 25 · support-service,"*Help when something goes wrong.* A help centre for common questions, chat and tickets linked to orders,
+call-backs, and masked calls between customer and rider, with agents who can refund within limits.
+
+*Type:* New domain service
+*Service:* support-service
+*Build:* Week 25
+*Owns:* FAQ articles, tickets, chat conversations, call-back requests, masked-call sessions
+*Database:* PostgreSQL support
+*Depends on:* order (order context), returns (claims), delivery (rider phone), a masked-calling provider
+
+Guide: docs/services/support.md in the playbook repository (All 26 Services tab).",High,growth,svc-support,week-25,sprint-13,,,,,,,,
+SVC-support-CUS-132,SVC-support,Story,CUS-132 · Help centre / FAQ,"h3. Acceptance criteria
+Given the help screen, when a customer searches ""refund"", then matching articles appear, and articles can be updated from the console without an app release
+
+Built in: Step 1 · Schema & help centre (SVC-support-T1).
+Feature CUS-132 from the functionality catalog.",Medium,growth,svc-support,week-25,sprint-13,feature,cus-132,,,,,,
+SVC-support-CUS-133,SVC-support,Story,CUS-133 · In-app support chat,"h3. Acceptance criteria
+Given a logged-in customer, when they start a chat, then an agent sees their recent orders next to the conversation, and messages are delivered in real time
+
+Built in: Step 3 · Chat & call-backs (SVC-support-T3).
+Feature CUS-133 from the functionality catalog.",Medium,growth,svc-support,week-25,sprint-13,feature,cus-133,,,,,,
+SVC-support-CUS-134,SVC-support,Story,CUS-134 · Raise a ticket linked to an order,"h3. Acceptance criteria
+Given an order, when the customer raises a ticket, then it has the order id, a category, and an SLA due time, and the customer is notified on every status change
+
+Built in: Step 2 · Tickets with SLAs (SVC-support-T2).
+Feature CUS-134 from the functionality catalog.",Medium,growth,svc-support,week-25,sprint-13,feature,cus-134,,,,,,
+SVC-support-CUS-135,SVC-support,Story,CUS-135 · Request a call-back,"h3. Acceptance criteria
+Given support hours, when a customer requests a call-back, then it is queued with a time slot and assigned to an agent
+
+Built in: Step 3 · Chat & call-backs (SVC-support-T3).
+Feature CUS-135 from the functionality catalog.",Medium,growth,svc-support,week-25,sprint-13,feature,cus-135,,,,,,
+SVC-support-CUS-113,SVC-support,Story,CUS-113 · Call / chat the rider through a masked number,"h3. Acceptance criteria
+Given an order out for delivery, when the customer taps ""Call rider"", then the call connects through a virtual number and neither side sees the other's real number
+
+Built in: Step 4 · Masked calling (SVC-support-T4).
+Feature CUS-113 from the functionality catalog.",Medium,growth,svc-support,week-25,sprint-13,feature,cus-113,,,,,,
+SVC-support-T1,SVC-support,Story,support · Step 1 · Schema & help centre,"h3. Tasks
+* Migration above; FAQ articles in Markdown with categories and locales; full-text search with PostgreSQL {{tsvector}}.
+* Console editor to publish articles.
+
+h3. Definition of done
+an article published in the console appears in the app search within a minute.
+
+h3. Features delivered
+* CUS-132",Medium,growth,svc-support,week-25,sprint-13,build-step,cus-132,,,,,,
+SVC-support-T1-1,SVC-support-T1,Sub-task,Migration above; FAQ articles in Markdown with categories and locales; full-text search with PostgreSQL tsvector.,Migration above; FAQ articles in Markdown with categories and locales; full-text search with PostgreSQL {{tsvector}}.,Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T1-2,SVC-support-T1,Sub-task,Console editor to publish articles.,Console editor to publish articles.,Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T2,SVC-support,Story,support · Step 2 · Tickets with SLAs,"h3. Tasks
+* Ticket numbers like {{T-2612-000031}}; SLA due time by category and priority; auto-escalate when overdue.
+* Agent actions: reply, change status, refund up to ₹1,000 without approval (through returns/ledger).
+
+h3. Definition of done
+an overdue ticket is escalated automatically and the customer is notified of each status change.
+
+h3. Features delivered
+* CUS-134",Medium,growth,svc-support,week-25,sprint-13,build-step,cus-134,,,,,,
+SVC-support-T2-1,SVC-support-T2,Sub-task,Ticket numbers like T-2612-000031; SLA due time by category and priority; auto-escalate when overdue.,Ticket numbers like {{T-2612-000031}}; SLA due time by category and priority; auto-escalate when overdue.,Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T2-2,SVC-support-T2,Sub-task,"Agent actions: reply, change status, refund up to ₹1,000 without approval (through returns/ledger).","Agent actions: reply, change status, refund up to ₹1,000 without approval (through returns/ledger).",Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T3,SVC-support,Story,support · Step 3 · Chat & call-backs,"h3. Tasks
+* WebSocket chat stored as ticket messages; agent view shows the customer's last 5 orders.
+* Call-back requests with time slots and assignment.
+
+h3. Definition of done
+a chat message reaches the agent in under a second on staging, and a call-back appears in the agent's queue for its slot.
+
+h3. Features delivered
+* CUS-133
+* CUS-135",Medium,growth,svc-support,week-25,sprint-13,build-step,cus-133,cus-135,,,,,
+SVC-support-T3-1,SVC-support-T3,Sub-task,WebSocket chat stored as ticket messages; agent view shows the customer's last 5 orders.,WebSocket chat stored as ticket messages; agent view shows the customer's last 5 orders.,Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T3-2,SVC-support-T3,Sub-task,Call-back requests with time slots and assignment.,Call-back requests with time slots and assignment.,Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T4,SVC-support,Story,support · Step 4 · Masked calling,"h3. Tasks
+* Integrate a masked-calling provider: allocate a virtual number per order, bridge customer ↔ rider, expire it on delivery.
+* Chat with the rider through the same session.
+
+h3. Definition of done
+a test call connects through the virtual number and the number stops working after delivery.
+
+h3. Features delivered
+* CUS-113",Medium,growth,svc-support,week-25,sprint-13,build-step,cus-113,,,,,,
+SVC-support-T4-1,SVC-support-T4,Sub-task,"Integrate a masked-calling provider: allocate a virtual number per order, bridge customer ↔ rider, expire it on delivery.","Integrate a masked-calling provider: allocate a virtual number per order, bridge customer ↔ rider, expire it on delivery.",Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T4-2,SVC-support-T4,Sub-task,Chat with the rider through the same session.,Chat with the rider through the same session.,Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T5,SVC-support,Story,support · Step 5 · Screens & release,"h3. Tasks
+* Flutter help, ticket and chat screens; ""Call rider"" button; Angular agent console.
+* Release behind the {{support}} flag; agent training on refund limits.
+
+h3. Definition of done
+an agent resolves a test ticket with a refund, end to end on staging.",Medium,growth,svc-support,week-25,sprint-13,build-step,,,,,,,
+SVC-support-T5-1,SVC-support-T5,Sub-task,"Flutter help, ticket and chat screens; ""Call rider"" button; Angular agent console.","Flutter help, ticket and chat screens; ""Call rider"" button; Angular agent console.",Medium,svc-support,week-25,sprint-13,,,,,,,,,
+SVC-support-T5-2,SVC-support-T5,Sub-task,Release behind the support flag; agent training on refund limits.,Release behind the {{support}} flag; agent training on refund limits.,Medium,svc-support,week-25,sprint-13,,,,,,,,,
+TH-engagement,,Epic,Week 26 · Engagement,"*Bring customers back.* Wishlists and shopping lists, ""notify me"" for out-of-stock items and price drops,
+recently viewed, referrals, ""request a product"", gifting, and a waitlist for areas you don't serve yet.
+Each feature extends an MVP service; none needs a new service.
+
+*Type:* Growth theme (extends MVP services)
+*Service:* cart-service, notification-service, catalog-service, serviceability-service, checkout-orchestrator, promotion-service
+*Build:* Week 26
+*Owns:* nothing new; adds lists, alerts, referrals, and waitlists to existing services
+*Database:* the owning services' databases (new migrations only)
+*Depends on:* inventory and pricing events; promotion (referral rewards)
+
+Guide: docs/services/theme-engagement.md in the playbook repository (All 26 Services tab).",High,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,
+TH-engagement-CUS-062,TH-engagement,Story,CUS-062 · Wishlist / favourites,"h3. Acceptance criteria
+Given a product, when the customer taps the heart, then it's saved to their favourites on all devices
+
+Built in: Step 1 · Wishlist, lists & recently viewed (TH-engagement-T1).
+Feature CUS-062 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-062,,,,
+TH-engagement-CUS-063,TH-engagement,Story,"CUS-063 · Shopping lists (e.g. ""monthly ration"") with one-tap add-all","h3. Acceptance criteria
+Given a list of 15 items, when the customer taps ""Add all"", then every in-stock item goes into the cart and out-of-stock ones are listed
+
+Built in: Step 1 · Wishlist, lists & recently viewed (TH-engagement-T1).
+Feature CUS-063 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-063,,,,
+TH-engagement-CUS-034,TH-engagement,Story,CUS-034 · Recently viewed products,"h3. Acceptance criteria
+Given a customer who viewed 5 products, when they open home, then a ""Recently viewed"" rail shows them, newest first (stored by the app until recommendation-service takes it over in Week 35)
+
+Built in: Step 1 · Wishlist, lists & recently viewed (TH-engagement-T1).
+Feature CUS-034 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-034,,,,
+TH-engagement-CUS-056,TH-engagement,Story,"CUS-056 · ""Notify me when back in stock""","h3. Acceptance criteria
+Given an out-of-stock SKU, when the customer taps ""Notify me"" and it comes back in stock at their store, then they get one push within 5 minutes
+
+Built in: Step 2 · Back-in-stock & price-drop alerts (TH-engagement-T2).
+Feature CUS-056 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-056,,,,
+TH-engagement-CUS-064,TH-engagement,Story,CUS-064 · Price-drop alerts,"h3. Acceptance criteria
+Given a wishlisted SKU, when its price drops by 5% or more, then the customer gets at most one alert per SKU per day
+
+Built in: Step 2 · Back-in-stock & price-drop alerts (TH-engagement-T2).
+Feature CUS-064 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-064,,,,
+TH-engagement-CUS-049,TH-engagement,Story,"CUS-049 · ""Request a product"" when it isn't sold","h3. Acceptance criteria
+Given a search with no results, when the customer requests the product, then the request is stored with their store and counted for the category team
+
+Built in: Step 3 · Request a product & waitlist (TH-engagement-T3).
+Feature CUS-049 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-049,,,,
+TH-engagement-CUS-016,TH-engagement,Story,"CUS-016 · Referral code: invite friends, both get a reward","h3. Acceptance criteria
+Given a referral code, when a new customer signs up with it and their first order is delivered, then both get the reward once, and self-referral on the same device is blocked
+
+Built in: Step 4 · Referrals (TH-engagement-T4).
+Feature CUS-016 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-016,,,,
+TH-engagement-CUS-088,TH-engagement,Story,CUS-088 · Send as a gift / deliver to someone else,"h3. Acceptance criteria
+Given checkout, when the customer marks ""gift"" and enters the recipient's name, phone, and address, then the rider contacts the recipient, the bag has no invoice, and an optional message is printed
+
+Built in: Step 5 · Gifting & release (TH-engagement-T5).
+Feature CUS-088 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-088,,,,
+TH-engagement-CUS-023,TH-engagement,Story,"CUS-023 · ""We're not in your area yet — notify me"" waitlist","h3. Acceptance criteria
+Given an unserviceable location, when the customer joins the waitlist, then their point is stored, and they're notified when a zone covering it opens
+
+Built in: Step 3 · Request a product & waitlist (TH-engagement-T3).
+Feature CUS-023 from the functionality catalog.",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,feature,cus-023,,,,
+TH-engagement-T1,TH-engagement,Story,"engagement · Step 1 · Wishlist, lists & recently viewed","h3. Tasks
+* cart-service: {{favourite}} and {{shopping_list}} tables (new migration), ""Add all"" through the cart API.
+* Apps keep recently viewed locally (last 20) and render the rail.
+
+h3. Definition of done
+a list's ""Add all"" fills the cart and reports out-of-stock items.
+
+h3. Features delivered
+* CUS-062
+* CUS-063
+* CUS-034",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,build-step,cus-062,cus-063,cus-034,,
+TH-engagement-T1-1,TH-engagement-T1,Sub-task,"cart-service: favourite and shopping_list tables (new migration), ""Add all"" through the cart API.","cart-service: {{favourite}} and {{shopping_list}} tables (new migration), ""Add all"" through the cart API.",Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-engagement-T1-2,TH-engagement-T1,Sub-task,Apps keep recently viewed locally (last 20) and render the rail.,Apps keep recently viewed locally (last 20) and render the rail.,Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-engagement-T2,TH-engagement,Story,engagement · Step 2 · Back-in-stock & price-drop alerts,"h3. Tasks
+* notification-service: {{alert_subscription}} table; consume {{inventory.availability.changed}} and {{pricing.price.changed}} (pricing starts publishing it this week through its outbox).
+* Throttle: at most one alert per user per SKU per day.
+
+h3. Definition of done
+restocking a SKU sends one push to each subscriber within 5 minutes, and a second price drop the same day sends nothing.
+
+h3. Features delivered
+* CUS-056
+* CUS-064",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,build-step,cus-056,cus-064,,,
+TH-engagement-T2-1,TH-engagement-T2,Sub-task,notification-service: alert_subscription table; consume inventory.availability.changed and pricing.price.changed (pricing starts publishing it this week through its outbox).,notification-service: {{alert_subscription}} table; consume {{inventory.availability.changed}} and {{pricing.price.changed}} (pricing starts publishing it this week through its outbox).,Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-engagement-T2-2,TH-engagement-T2,Sub-task,Throttle: at most one alert per user per SKU per day.,Throttle: at most one alert per user per SKU per day.,Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-engagement-T3,TH-engagement,Story,engagement · Step 3 · Request a product & waitlist,"h3. Tasks
+* catalog: {{product_request}} table with counts per store and category; console report.
+* serviceability: {{waitlist}} table with the point; when a new zone is published, notify everyone inside it.
+
+h3. Definition of done
+publishing a new zone notifies waitlisted users whose point falls inside it.
+
+h3. Features delivered
+* CUS-049
+* CUS-023",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,build-step,cus-049,cus-023,,,
+TH-engagement-T3-1,TH-engagement-T3,Sub-task,catalog: product_request table with counts per store and category; console report.,catalog: {{product_request}} table with counts per store and category; console report.,Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-engagement-T3-2,TH-engagement-T3,Sub-task,"serviceability: waitlist table with the point; when a new zone is published, notify everyone inside it.","serviceability: {{waitlist}} table with the point; when a new zone is published, notify everyone inside it.",Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-engagement-T4,TH-engagement,Story,engagement · Step 4 · Referrals,"h3. Tasks
+* promotion-service: referral codes per user; reward both sides on the referee's first delivered order; block same device and same phone.
+
+h3. Definition of done
+a referral rewards both users once, and a self-referral from the same device gets nothing.
+
+h3. Features delivered
+* CUS-016",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,build-step,cus-016,,,,
+TH-engagement-T4-1,TH-engagement-T4,Sub-task,promotion-service: referral codes per user; reward both sides on the referee's first delivered order; block same device and same phone.,promotion-service: referral codes per user; reward both sides on the referee's first delivered order; block same device and same phone.,Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-engagement-T5,TH-engagement,Story,engagement · Step 5 · Gifting & release,"h3. Tasks
+* checkout: gift flag, recipient details, gift message; the invoice goes to the buyer, not into the bag.
+* Release all features behind their own flags.
+
+h3. Definition of done
+a gift order is delivered to the recipient with the message, and the buyer receives the invoice.
+
+h3. Features delivered
+* CUS-088",Medium,growth,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,build-step,cus-088,,,,
+TH-engagement-T5-1,TH-engagement-T5,Sub-task,"checkout: gift flag, recipient details, gift message; the invoice goes to the buyer, not into the bag.","checkout: gift flag, recipient details, gift message; the invoice goes to the buyer, not into the bag.",Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-engagement-T5-2,TH-engagement-T5,Sub-task,Release all features behind their own flags.,Release all features behind their own flags.,Medium,svc-cart,svc-notification,svc-catalog,week-26,sprint-13,,,,,,,
+TH-cms-campaigns,,Epic,Week 27 · CMS & campaigns,"*Marketing without app releases.* The home screen becomes JSON ""widgets"" served per store and segment;
+festival collections go live on schedule; push, SMS, and WhatsApp campaigns reach the right customers; an
+in-app inbox keeps every message.
+
+*Type:* Growth theme (extends MVP services)
+*Service:* catalog-service (CMS module), notification-service
+*Build:* Week 27
+*Owns:* nothing new; adds CMS pages, segments, campaigns, and an inbox to existing services
+*Database:* catalog and notification databases (new migrations only)
+*Depends on:* analytics (segments), cart (abandoned carts), WhatsApp Business API provider
+
+Guide: docs/services/theme-cms-campaigns.md in the playbook repository (All 26 Services tab).",High,growth,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,
+TH-cms-campaigns-ADM-012,TH-cms-campaigns,Story,"ADM-012 · CMS: banners, home layout, collections","h3. Acceptance criteria
+Given a home layout of widgets (banner, rail, grid) for a city, when marketing publishes it, then the apps show it on next open, with no app release
+
+Built in: Step 1 · Home CMS (TH-cms-campaigns-T1).
+Feature ADM-012 from the functionality catalog.",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,feature,adm-012,,,,,
+TH-cms-campaigns-CUS-038,TH-cms-campaigns,Story,"CUS-038 · Festival and seasonal collections (Diwali, Holi, monsoon)","h3. Acceptance criteria
+Given a ""Diwali"" collection scheduled for 20 Oct–3 Nov, when a customer opens home in that window, then the collection banner and page appear, and they disappear after
+
+Built in: Step 2 · Collections & scheduling (TH-cms-campaigns-T2).
+Feature CUS-038 from the functionality catalog.",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,feature,cus-038,,,,,
+TH-cms-campaigns-ADM-014,TH-cms-campaigns,Story,ADM-014 · Push/SMS campaigns to customer segments,"h3. Acceptance criteria
+Given a segment ""ordered milk in the last 30 days in Bengaluru"", when a campaign is scheduled, then only that segment receives it, respecting opt-outs and quiet hours
+
+Built in: Step 3 · Segments & campaigns (TH-cms-campaigns-T3).
+Feature ADM-014 from the functionality catalog.",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,feature,adm-014,,,,,
+TH-cms-campaigns-CUS-151,TH-cms-campaigns,Story,CUS-151 · Offer / campaign push,"h3. Acceptance criteria
+Given a customer in a campaign's segment, when the campaign sends, then they get one push that deep-links to the offer
+
+Built in: Step 3 · Segments & campaigns (TH-cms-campaigns-T3).
+Feature CUS-151 from the functionality catalog.",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,feature,cus-151,,,,,
+TH-cms-campaigns-CUS-152,TH-cms-campaigns,Story,CUS-152 · In-app notification inbox,"h3. Acceptance criteria
+Given any push or campaign sent to a customer, when they open the inbox, then it is listed there for 30 days, with read and unread state
+
+Built in: Step 4 · Inbox & abandoned cart (TH-cms-campaigns-T4).
+Feature CUS-152 from the functionality catalog.",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,feature,cus-152,,,,,
+TH-cms-campaigns-CUS-079,TH-cms-campaigns,Story,CUS-079 · Abandoned-cart reminder,"h3. Acceptance criteria
+Given a cart left for 2 hours, when the customer hasn't ordered, then they get one reminder, and never more than one a day
+
+Built in: Step 4 · Inbox & abandoned cart (TH-cms-campaigns-T4).
+Feature CUS-079 from the functionality catalog.",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,feature,cus-079,,,,,
+TH-cms-campaigns-CUS-136,TH-cms-campaigns,Story,CUS-136 · WhatsApp order updates and support,"h3. Acceptance criteria
+Given a customer who opted in to WhatsApp, when their order status changes, then they get a WhatsApp message from an approved template, and replies open a support ticket
+
+Built in: Step 5 · WhatsApp (TH-cms-campaigns-T5).
+Feature CUS-136 from the functionality catalog.",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,feature,cus-136,,,,,
+TH-cms-campaigns-T1,TH-cms-campaigns,Story,cms-campaigns · Step 1 · Home CMS,"h3. Tasks
+* catalog CMS module: {{page}}, {{widget}}, {{schedule}} tables; widgets typed as banner, rail (by query), grid, collection link.
+* {{GET /api/v1/cms/home?storeId=&segment=}}; Flutter and Angular render widgets by type.
+
+h3. Definition of done
+reordering widgets in the console changes the app home on next open.
+
+h3. Features delivered
+* ADM-012",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,build-step,adm-012,,,,,
+TH-cms-campaigns-T1-1,TH-cms-campaigns-T1,Sub-task,"catalog CMS module: page, widget, schedule tables; widgets typed as banner, rail (by query), grid, collection link.","catalog CMS module: {{page}}, {{widget}}, {{schedule}} tables; widgets typed as banner, rail (by query), grid, collection link.",Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+TH-cms-campaigns-T1-2,TH-cms-campaigns-T1,Sub-task,GET /api/v1/cms/home?storeId=&segment=; Flutter and Angular render widgets by type.,{{GET /api/v1/cms/home?storeId=&segment=}}; Flutter and Angular render widgets by type.,Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+TH-cms-campaigns-T2,TH-cms-campaigns,Story,cms-campaigns · Step 2 · Collections & scheduling,"h3. Tasks
+* Collections as curated SKU lists or saved queries; publish and unpublish on schedule.
+
+h3. Definition of done
+a scheduled collection appears and disappears at its times with no manual step.
+
+h3. Features delivered
+* CUS-038",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,build-step,cus-038,,,,,
+TH-cms-campaigns-T2-1,TH-cms-campaigns-T2,Sub-task,Collections as curated SKU lists or saved queries; publish and unpublish on schedule.,Collections as curated SKU lists or saved queries; publish and unpublish on schedule.,Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+TH-cms-campaigns-T3,TH-cms-campaigns,Story,cms-campaigns · Step 3 · Segments & campaigns,"h3. Tasks
+* Segments as saved queries over analytics data, refreshed daily; campaign = segment + channel + template + schedule.
+* Respect opt-outs (CUS-011 preferences) and quiet hours (no promotional push 9 pm–9 am).
+
+h3. Definition of done
+a test campaign reaches exactly the segment's opted-in users and nobody during quiet hours.
+
+h3. Features delivered
+* ADM-014
+* CUS-151",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,build-step,adm-014,cus-151,,,,
+TH-cms-campaigns-T3-1,TH-cms-campaigns-T3,Sub-task,"Segments as saved queries over analytics data, refreshed daily; campaign = segment + channel + template + schedule.","Segments as saved queries over analytics data, refreshed daily; campaign = segment + channel + template + schedule.",Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+TH-cms-campaigns-T3-2,TH-cms-campaigns-T3,Sub-task,Respect opt-outs (CUS-011 preferences) and quiet hours (no promotional push 9 pm–9 am).,Respect opt-outs (CUS-011 preferences) and quiet hours (no promotional push 9 pm–9 am).,Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+TH-cms-campaigns-T4,TH-cms-campaigns,Story,cms-campaigns · Step 4 · Inbox & abandoned cart,"h3. Tasks
+* notification-service stores every sent message in an inbox table (30 days); read/unread API.
+* Abandoned cart: a delayed job checks carts untouched for 2 hours with no order since.
+
+h3. Definition of done
+a cart left for 2 hours triggers exactly one reminder, and it shows in the inbox.
+
+h3. Features delivered
+* CUS-152
+* CUS-079",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,build-step,cus-152,cus-079,,,,
+TH-cms-campaigns-T4-1,TH-cms-campaigns-T4,Sub-task,notification-service stores every sent message in an inbox table (30 days); read/unread API.,notification-service stores every sent message in an inbox table (30 days); read/unread API.,Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+TH-cms-campaigns-T4-2,TH-cms-campaigns-T4,Sub-task,Abandoned cart: a delayed job checks carts untouched for 2 hours with no order since.,Abandoned cart: a delayed job checks carts untouched for 2 hours with no order since.,Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+TH-cms-campaigns-T5,TH-cms-campaigns,Story,cms-campaigns · Step 5 · WhatsApp,"h3. Tasks
+* WhatsApp Business API provider; pre-approved templates for order updates; opt-in captured in the app.
+* Inbound replies create support tickets.
+
+h3. Definition of done
+an opted-in test user gets WhatsApp updates for every status change, and a reply opens a ticket.
+
+h3. Features delivered
+* CUS-136",Medium,growth,svc-catalog,svc-notification,week-27,sprint-14,build-step,cus-136,,,,,
+TH-cms-campaigns-T5-1,TH-cms-campaigns-T5,Sub-task,WhatsApp Business API provider; pre-approved templates for order updates; opt-in captured in the app.,WhatsApp Business API provider; pre-approved templates for order updates; opt-in captured in the app.,Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+TH-cms-campaigns-T5-2,TH-cms-campaigns-T5,Sub-task,Inbound replies create support tickets.,Inbound replies create support tickets.,Medium,svc-catalog,svc-notification,week-27,sprint-14,,,,,,,,
+SVC-seller,,Epic,Weeks 28–29 · seller-service,"*This is where the marketplace starts.* Sellers register, pass KYC, accept an agreement, list products
+against catalog SKUs, manage price and stock, ship orders, and track their performance in their own
+portal. Two weeks: onboarding and listing first, then the seller portal.
+
+*Type:* New domain service
+*Service:* seller-service
+*Build:* Weeks 28–29
+*Owns:* sellers, KYC records, agreements, commission plans, offers (seller × SKU), seller users
+*Database:* PostgreSQL seller + S3 (documents)
+*Depends on:* catalog (SKUs), pricing (offer prices), inventory (offer stock), order (split shipments), identity (seller logins)
+
+Guide: docs/services/seller.md in the playbook repository (All 26 Services tab).",High,growth,svc-seller,week-28,sprint-14,,,,,,,,
+SVC-seller-SEL-001,SVC-seller,Story,SEL-001 · Seller registration,"h3. Acceptance criteria
+Given a business owner, when they sign up with mobile OTP, business name, and pickup address, then a seller in status DRAFT is created and they can continue to KYC
+
+Built in: Step 1 · Schema & registration (SVC-seller-T1).
+Feature SEL-001 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-001,,,,,,
+SVC-seller-SEL-002,SVC-seller,Story,"SEL-002 · KYC: PAN, GSTIN, bank-account check, FSSAI licence","h3. Acceptance criteria
+Given a seller in DRAFT, when they submit PAN, GSTIN, bank account, and (for food) FSSAI, then each is verified through an API (bank by penny drop) and failures say exactly what to fix
+
+Built in: Step 2 · KYC & agreement (SVC-seller-T2).
+Feature SEL-002 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-002,,,,,,
+SVC-seller-SEL-003,SVC-seller,Story,SEL-003 · Seller agreement and commission plan,"h3. Acceptance criteria
+Given a verified seller, when they accept the agreement, then the version accepted, time, and IP are stored and a commission plan by category is attached
+
+Built in: Step 2 · KYC & agreement (SVC-seller-T2).
+Feature SEL-003 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-003,,,,,,
+SVC-seller-ADM-015,SVC-seller,Story,ADM-015 · Seller approval and management,"h3. Acceptance criteria
+Given a seller awaiting approval, when an admin reviews their KYC, then they can approve, reject with a reason, or suspend later; every action is audit-logged
+
+Built in: Step 3 · Admin approval & offers (SVC-seller-T3).
+Feature ADM-015 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,adm-015,,,,,,
+SVC-seller-SEL-005,SVC-seller,Story,"SEL-005 · List products by mapping to a catalog SKU, or request a new product","h3. Acceptance criteria
+Given an approved seller, when they search the catalog by barcode or name, then they can add an offer to an existing SKU, or request a new product that goes to catalog QC
+
+Built in: Step 3 · Admin approval & offers (SVC-seller-T3).
+Feature SEL-005 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-005,,,,,,
+SVC-seller-CUS-089,SVC-seller,Story,CUS-089 · Split shipments for multi-seller orders,"h3. Acceptance criteria
+Given a cart with items from 2 sellers, when the order is placed, then it has one order and 2 shipments, each with its own status and tracking
+
+Built in: Step 4 · Multi-seller orders: split shipments (SVC-seller-T4).
+Feature CUS-089 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,cus-089,,,,,,
+SVC-seller-SEL-004,SVC-seller,Story,"SEL-004 · Dashboard: sales, orders, ratings","h3. Acceptance criteria
+Given a seller, when they open the dashboard, then they see today's and this month's sales, open orders, and rating, updated within 5 minutes
+
+Built in: Step 7 · Portal: dashboard, performance, users & support (SVC-seller-T7).
+Feature SEL-004 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-004,,,,,,
+SVC-seller-SEL-006,SVC-seller,Story,SEL-006 · Bulk listing by CSV/Excel,"h3. Acceptance criteria
+Given a CSV of 500 offers, when the seller uploads it, then valid rows are created, and invalid rows come back in an error file with the reason per row
+
+Built in: Step 5 · Portal: price, stock & bulk upload (SVC-seller-T5).
+Feature SEL-006 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-006,,,,,,
+SVC-seller-SEL-007,SVC-seller,Story,SEL-007 · Price management and bulk price update,"h3. Acceptance criteria
+Given offers, when the seller changes prices (one or by file), then prices above MRP are rejected and new prices are live within a minute
+
+Built in: Step 5 · Portal: price, stock & bulk upload (SVC-seller-T5).
+Feature SEL-007 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-007,,,,,,
+SVC-seller-SEL-008,SVC-seller,Story,SEL-008 · Stock updates and an inventory sync API,"h3. Acceptance criteria
+Given a seller with their own inventory software, when it calls the stock API with an API key, then offer stock updates and stays idempotent per request id
+
+Built in: Step 5 · Portal: price, stock & bulk upload (SVC-seller-T5).
+Feature SEL-008 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-008,,,,,,
+SVC-seller-SEL-009,SVC-seller,Story,"SEL-009 · Order management: accept, mark ready to ship","h3. Acceptance criteria
+Given a new shipment, when the seller accepts it and marks it ready, then a pickup is scheduled; shipments not accepted within the SLA are auto-cancelled
+
+Built in: Step 6 · Portal: orders & returns (SVC-seller-T6).
+Feature SEL-009 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-009,,,,,,
+SVC-seller-SEL-010,SVC-seller,Story,SEL-010 · Handle returns,"h3. Acceptance criteria
+Given a return for the seller's item, when it reaches them, then they can accept it or raise a dispute with photos within 48 hours
+
+Built in: Step 6 · Portal: orders & returns (SVC-seller-T6).
+Feature SEL-010 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-010,,,,,,
+SVC-seller-SEL-014,SVC-seller,Story,"SEL-014 · Seller performance: fill rate, cancellations, ratings","h3. Acceptance criteria
+Given 30 days of orders, when the seller opens performance, then they see fill rate, cancellation rate, late shipments, and rating against the platform's limits
+
+Built in: Step 7 · Portal: dashboard, performance, users & support (SVC-seller-T7).
+Feature SEL-014 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-014,,,,,,
+SVC-seller-SEL-016,SVC-seller,Story,SEL-016 · Seller support tickets,"h3. Acceptance criteria
+Given a seller problem, when they raise a ticket from the portal, then it reaches the seller-support queue with their seller id
+
+Built in: Step 7 · Portal: dashboard, performance, users & support (SVC-seller-T7).
+Feature SEL-016 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-016,,,,,,
+SVC-seller-SEL-017,SVC-seller,Story,"SEL-017 · Multiple users per seller, with roles","h3. Acceptance criteria
+Given a seller owner, when they invite a user as ""Catalog"" or ""Orders"", then that user can only see and change what the role allows
+
+Built in: Step 7 · Portal: dashboard, performance, users & support (SVC-seller-T7).
+Feature SEL-017 from the functionality catalog.",Medium,growth,svc-seller,week-28,sprint-14,feature,sel-017,,,,,,
+SVC-seller-T1,SVC-seller,Story,seller · Step 1 · Schema & registration,"h3. Tasks
+* Migration above; seller status state machine with allowed transitions as a sealed type.
+* Registration with mobile OTP through identity; the seller owner gets the {{SELLER_OWNER}} role.
+
+h3. Definition of done
+a new business can register and lands in DRAFT, and illegal status jumps throw a 409.
+
+h3. Features delivered
+* SEL-001",Medium,growth,svc-seller,week-28,sprint-14,build-step,sel-001,,,,,,
+SVC-seller-T1-1,SVC-seller-T1,Sub-task,Migration above; seller status state machine with allowed transitions as a sealed type.,Migration above; seller status state machine with allowed transitions as a sealed type.,Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T1-2,SVC-seller-T1,Sub-task,Registration with mobile OTP through identity; the seller owner gets the SELLER_OWNER role.,Registration with mobile OTP through identity; the seller owner gets the {{SELLER_OWNER}} role.,Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T2,SVC-seller,Story,seller · Step 2 · KYC & agreement,"h3. Tasks
+* KYC adapters behind a {{KycVerifier}} port: PAN, GSTIN, penny-drop bank check, FSSAI; documents to S3.
+* Agreement versions stored; acceptance records version, time, and IP; commission plan by category.
+
+h3. Definition of done
+a sandbox seller passes all four checks and accepts the agreement, and a wrong IFSC returns a clear error.
+
+h3. Features delivered
+* SEL-002
+* SEL-003",Medium,growth,svc-seller,week-28,sprint-14,build-step,sel-002,sel-003,,,,,
+SVC-seller-T2-1,SVC-seller-T2,Sub-task,"KYC adapters behind a KycVerifier port: PAN, GSTIN, penny-drop bank check, FSSAI; documents to S3.","KYC adapters behind a {{KycVerifier}} port: PAN, GSTIN, penny-drop bank check, FSSAI; documents to S3.",Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T2-2,SVC-seller-T2,Sub-task,"Agreement versions stored; acceptance records version, time, and IP; commission plan by category.","Agreement versions stored; acceptance records version, time, and IP; commission plan by category.",Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T3,SVC-seller,Story,seller · Step 3 · Admin approval & offers,"h3. Tasks
+* Admin queue: approve, reject with a reason, suspend; audit log.
+* Offer creation by mapping to a catalog SKU (barcode or search), or a ""new product request"" to catalog QC.
+
+h3. Definition of done
+an approved seller adds an offer to an existing SKU and it shows under ""Other sellers"" on the product page.
+
+h3. Features delivered
+* ADM-015
+* SEL-005",Medium,growth,svc-seller,week-28,sprint-14,build-step,adm-015,sel-005,,,,,
+SVC-seller-T3-1,SVC-seller-T3,Sub-task,"Admin queue: approve, reject with a reason, suspend; audit log.","Admin queue: approve, reject with a reason, suspend; audit log.",Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T3-2,SVC-seller-T3,Sub-task,"Offer creation by mapping to a catalog SKU (barcode or search), or a ""new product request"" to catalog QC.","Offer creation by mapping to a catalog SKU (barcode or search), or a ""new product request"" to catalog QC.",Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T4,SVC-seller,Story,seller · Step 4 · Multi-seller orders: split shipments,"h3. Tasks
+* Order gets {{shipment}} rows (one per seller and fulfilment node); checkout reserves per seller.
+* Publish {{order.shipment.created}}; each shipment has its own status and tracking.
+
+h3. Definition of done
+an order with items from 2 sellers creates 2 shipments, and cancelling one doesn't cancel the other.
+
+h3. Features delivered
+* CUS-089",Medium,growth,svc-seller,week-28,sprint-14,build-step,cus-089,,,,,,
+SVC-seller-T4-1,SVC-seller-T4,Sub-task,Order gets shipment rows (one per seller and fulfilment node); checkout reserves per seller.,Order gets {{shipment}} rows (one per seller and fulfilment node); checkout reserves per seller.,Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T4-2,SVC-seller-T4,Sub-task,Publish order.shipment.created; each shipment has its own status and tracking.,Publish {{order.shipment.created}}; each shipment has its own status and tracking.,Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T5,SVC-seller,Story,"seller · Step 5 · Portal: price, stock & bulk upload","h3. Tasks
+* Angular seller portal shell (separate app in the web workspace) with the {{seller}} theme.
+* Price and stock screens; bulk CSV/Excel upload processed async with an error file; stock sync API with API keys.
+
+h3. Definition of done
+a 500-row file loads with a correct error file for bad rows, and a price above MRP is rejected.
+
+h3. Features delivered
+* SEL-006
+* SEL-007
+* SEL-008",Medium,growth,svc-seller,week-28,sprint-14,build-step,sel-006,sel-007,sel-008,,,,
+SVC-seller-T5-1,SVC-seller-T5,Sub-task,Angular seller portal shell (separate app in the web workspace) with the seller theme.,Angular seller portal shell (separate app in the web workspace) with the {{seller}} theme.,Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T5-2,SVC-seller-T5,Sub-task,Price and stock screens; bulk CSV/Excel upload processed async with an error file; stock sync API with API keys.,Price and stock screens; bulk CSV/Excel upload processed async with an error file; stock sync API with API keys.,Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T6,SVC-seller,Story,seller · Step 6 · Portal: orders & returns,"h3. Tasks
+* Shipment queue: accept, print label, mark ready to ship; auto-cancel after the acceptance SLA.
+* Returns queue: accept or dispute with photos.
+
+h3. Definition of done
+a shipment not accepted in time is auto-cancelled and the customer is refunded for that shipment only.
+
+h3. Features delivered
+* SEL-009
+* SEL-010",Medium,growth,svc-seller,week-28,sprint-14,build-step,sel-009,sel-010,,,,,
+SVC-seller-T6-1,SVC-seller-T6,Sub-task,"Shipment queue: accept, print label, mark ready to ship; auto-cancel after the acceptance SLA.","Shipment queue: accept, print label, mark ready to ship; auto-cancel after the acceptance SLA.",Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T6-2,SVC-seller-T6,Sub-task,Returns queue: accept or dispute with photos.,Returns queue: accept or dispute with photos.,Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T7,SVC-seller,Story,"seller · Step 7 · Portal: dashboard, performance, users & support","h3. Tasks
+* Dashboard and performance from a read model fed by order, returns, and review events.
+* Seller users with roles (Owner, Catalog, Orders, Finance); seller support tickets through support-service.
+
+h3. Definition of done
+a ""Catalog"" user can edit offers but gets 403 on shipments, and the dashboard matches the orders table.
+
+h3. Features delivered
+* SEL-004
+* SEL-014
+* SEL-016
+* SEL-017",Medium,growth,svc-seller,week-28,sprint-14,build-step,sel-004,sel-014,sel-016,sel-017,,,
+SVC-seller-T7-1,SVC-seller-T7,Sub-task,"Dashboard and performance from a read model fed by order, returns, and review events.","Dashboard and performance from a read model fed by order, returns, and review events.",Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T7-2,SVC-seller-T7,Sub-task,"Seller users with roles (Owner, Catalog, Orders, Finance); seller support tickets through support-service.","Seller users with roles (Owner, Catalog, Orders, Finance); seller support tickets through support-service.",Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T8,SVC-seller,Story,seller · Step 8 · Buy-box & release,"h3. Tasks
+* Buy-box score per SKU from price, delivery promise, seller rating, and stock; recomputed on {{seller.offer.updated}}.
+* Pilot with 5 sellers behind the {{marketplace}} flag; watch cancellations daily.
+
+h3. Definition of done
+with 2 offers on one SKU, the product page shows the higher-scoring seller and the other under ""Other sellers"".",Medium,growth,svc-seller,week-28,sprint-14,build-step,,,,,,,
+SVC-seller-T8-1,SVC-seller-T8,Sub-task,"Buy-box score per SKU from price, delivery promise, seller rating, and stock; recomputed on seller.offer.updated.","Buy-box score per SKU from price, delivery promise, seller rating, and stock; recomputed on {{seller.offer.updated}}.",Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-seller-T8-2,SVC-seller-T8,Sub-task,Pilot with 5 sellers behind the marketplace flag; watch cancellations daily.,Pilot with 5 sellers behind the {{marketplace}} flag; watch cancellations daily.,Medium,svc-seller,week-28,sprint-14,,,,,,,,,
+SVC-fulfillment,,Epic,Week 30 · fulfillment-service,"*Everything that happens inside the store or warehouse.* Bin locations, putaway, batches with expiry
+dates (FEFO), cycle counts, reorder alerts, picking with substitutions, quality checks, loose items by
+weight, batched deliveries, and surge mode. More stores and more orders need this to run smoothly.
+
+*Type:* New domain service
+*Service:* fulfillment-service
+*Build:* Week 30
+*Owns:* bins, lots (batches with expiry), pick tasks, pick lists, QC results, substitution requests
+*Database:* PostgreSQL fulfillment
+*Depends on:* inventory (stock movements), order (orders and status), delivery (handover), pricing (weighed items), serviceability (surge)
+
+Guide: docs/services/fulfillment.md in the playbook repository (All 26 Services tab).",High,growth,svc-fulfillment,week-30,sprint-15,,,,,,,,
+SVC-fulfillment-OPS-002,SVC-fulfillment,Story,OPS-002 · Putaway and bin locations,"h3. Acceptance criteria
+Given a GRN, when staff scan each item to a bin, then the system knows the bin, and pick lists send pickers to it
+
+Built in: Step 1 · Bins, putaway & lots (SVC-fulfillment-T1).
+Feature OPS-002 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,ops-002,,,,,,
+SVC-fulfillment-OPS-004,SVC-fulfillment,Story,OPS-004 · Batch / lot and expiry tracking (FEFO),"h3. Acceptance criteria
+Given two lots of milk with different expiry dates, when a picker picks milk, then they are told to pick from the earliest-expiring lot that still meets the minimum shelf life
+
+Built in: Step 1 · Bins, putaway & lots (SVC-fulfillment-T1).
+Feature OPS-004 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,ops-004,,,,,,
+SVC-fulfillment-OPS-005,SVC-fulfillment,Story,OPS-005 · Cycle counts,"h3. Acceptance criteria
+Given a daily count plan, when staff count the assigned bins, then differences post stock adjustments with a reason, and repeated differences are flagged
+
+Built in: Step 4 · Cycle counts, reorder alerts & surge mode (SVC-fulfillment-T4).
+Feature OPS-005 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,ops-005,,,,,,
+SVC-fulfillment-OPS-006,SVC-fulfillment,Story,OPS-006 · Low-stock and reorder alerts,"h3. Acceptance criteria
+Given a SKU below its reorder point at a store, when the nightly job runs, then a reorder suggestion appears with the quantity from the replenishment formula
+
+Built in: Step 4 · Cycle counts, reorder alerts & surge mode (SVC-fulfillment-T4).
+Feature OPS-006 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,ops-006,,,,,,
+SVC-fulfillment-OPS-010,SVC-fulfillment,Story,OPS-010 · Quality check before dispatch,"h3. Acceptance criteria
+Given a packed order, when QC scans the bag, then every line is checked, and an order failing QC goes back to picking
+
+Built in: Step 2 · Pick tasks, weighing & QC (SVC-fulfillment-T2).
+Feature OPS-010 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,ops-010,,,,,,
+SVC-fulfillment-CUS-120,SVC-fulfillment,Story,CUS-120 · Approve or reject item substitutions during picking,"h3. Acceptance criteria
+Given an out-of-stock item, when the picker proposes a substitute, then the customer gets 2 minutes to approve; with no answer, the line is refunded
+
+Built in: Step 3 · Substitutions & add to order (SVC-fulfillment-T3).
+Feature CUS-120 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,cus-120,,,,,,
+SVC-fulfillment-CUS-119,SVC-fulfillment,Story,CUS-119 · Add items to a placed order (before packing),"h3. Acceptance criteria
+Given a CONFIRMED order not yet in PACKING, when the customer adds an item, then it is reserved, paid as a top-up, and added to the pick list
+
+Built in: Step 3 · Substitutions & add to order (SVC-fulfillment-T3).
+Feature CUS-119 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,cus-119,,,,,,
+SVC-fulfillment-CUS-067,SVC-fulfillment,Story,"CUS-067 · Loose items sold by weight (approximate weight, final price adjusted)","h3. Acceptance criteria
+Given bananas sold as ""about 1 kg at ₹49"", when the picker weighs 1.04 kg, then the final price follows the configured rule (fixed price, or adjusted within ±10% with a partial refund or top-up)
+
+Built in: Step 2 · Pick tasks, weighing & QC (SVC-fulfillment-T2).
+Feature CUS-067 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,cus-067,,,,,,
+SVC-fulfillment-RID-016,SVC-fulfillment,Story,RID-016 · Batched delivery (2–3 orders in one trip),"h3. Acceptance criteria
+Given two ready orders whose drops are close, when both can still arrive on time, then one rider gets both, in drop order
+
+Built in: Step 5 · Batched delivery & release (SVC-fulfillment-T5).
+Feature RID-016 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,rid-016,,,,,,
+SVC-fulfillment-OPS-014,SVC-fulfillment,Story,"OPS-014 · Surge / rain mode (longer ETA, higher fee, pause instant delivery)","h3. Acceptance criteria
+Given a store manager turns on rain mode, when customers open the app, then the ETA is longer, the surge fee applies, and instant delivery can be paused
+
+Built in: Step 4 · Cycle counts, reorder alerts & surge mode (SVC-fulfillment-T4).
+Feature OPS-014 from the functionality catalog.",Medium,growth,svc-fulfillment,week-30,sprint-15,feature,ops-014,,,,,,
+SVC-fulfillment-T1,SVC-fulfillment,Story,"fulfillment · Step 1 · Bins, putaway & lots","h3. Tasks
+* Bins per store with a walk order; putaway by scanning item then bin; lots with batch and expiry.
+* GRN in inventory now also creates lots here (consume the movement event).
+
+h3. Definition of done
+two lots of milk with different expiry dates exist and the FEFO query returns the earlier one first.
+
+h3. Features delivered
+* OPS-002
+* OPS-004",Medium,growth,svc-fulfillment,week-30,sprint-15,build-step,ops-002,ops-004,,,,,
+SVC-fulfillment-T1-1,SVC-fulfillment-T1,Sub-task,Bins per store with a walk order; putaway by scanning item then bin; lots with batch and expiry.,Bins per store with a walk order; putaway by scanning item then bin; lots with batch and expiry.,Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T1-2,SVC-fulfillment-T1,Sub-task,GRN in inventory now also creates lots here (consume the movement event).,GRN in inventory now also creates lots here (consume the movement event).,Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T2,SVC-fulfillment,Story,"fulfillment · Step 2 · Pick tasks, weighing & QC","h3. Tasks
+* Pick task per order; lines sorted by bin walk order and FEFO lot; weighed lines record grams and the price rule.
+* QC scan before dispatch; fail sends the task back to picking.
+
+h3. Definition of done
+a weighed banana line at 1.04 kg produces the configured price adjustment event, and a failed QC returns the task to picking.
+
+h3. Features delivered
+* CUS-067
+* OPS-010",Medium,growth,svc-fulfillment,week-30,sprint-15,build-step,cus-067,ops-010,,,,,
+SVC-fulfillment-T2-1,SVC-fulfillment-T2,Sub-task,Pick task per order; lines sorted by bin walk order and FEFO lot; weighed lines record grams and the price rule.,Pick task per order; lines sorted by bin walk order and FEFO lot; weighed lines record grams and the price rule.,Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T2-2,SVC-fulfillment-T2,Sub-task,QC scan before dispatch; fail sends the task back to picking.,QC scan before dispatch; fail sends the task back to picking.,Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T3,SVC-fulfillment,Story,fulfillment · Step 3 · Substitutions & add to order,"h3. Tasks
+* Substitution request with a 2-minute timeout (default: refund the line); push to the customer.
+* Add items before PACKING: reserve, top-up payment, append pick lines.
+
+h3. Definition of done
+an unanswered substitution refunds the line after 2 minutes, and an add-to-order after PACKING returns 409.
+
+h3. Features delivered
+* CUS-120
+* CUS-119",Medium,growth,svc-fulfillment,week-30,sprint-15,build-step,cus-120,cus-119,,,,,
+SVC-fulfillment-T3-1,SVC-fulfillment-T3,Sub-task,Substitution request with a 2-minute timeout (default: refund the line); push to the customer.,Substitution request with a 2-minute timeout (default: refund the line); push to the customer.,Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T3-2,SVC-fulfillment-T3,Sub-task,"Add items before PACKING: reserve, top-up payment, append pick lines.","Add items before PACKING: reserve, top-up payment, append pick lines.",Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T4,SVC-fulfillment,Story,"fulfillment · Step 4 · Cycle counts, reorder alerts & surge mode","h3. Tasks
+* Daily count plan so every bin is counted every 2 weeks; differences post {{ADJUST}} movements to inventory.
+* Nightly reorder suggestions from the replenishment formula; store mode (normal, surge, rain, paused).
+
+h3. Definition of done
+a count difference posts an adjustment with a reason, and rain mode changes the app's ETA within a minute.
+
+h3. Features delivered
+* OPS-005
+* OPS-006
+* OPS-014",Medium,growth,svc-fulfillment,week-30,sprint-15,build-step,ops-005,ops-006,ops-014,,,,
+SVC-fulfillment-T4-1,SVC-fulfillment-T4,Sub-task,Daily count plan so every bin is counted every 2 weeks; differences post ADJUST movements to inventory.,Daily count plan so every bin is counted every 2 weeks; differences post {{ADJUST}} movements to inventory.,Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T4-2,SVC-fulfillment-T4,Sub-task,"Nightly reorder suggestions from the replenishment formula; store mode (normal, surge, rain, paused).","Nightly reorder suggestions from the replenishment formula; store mode (normal, surge, rain, paused).",Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T5,SVC-fulfillment,Story,fulfillment · Step 5 · Batched delivery & release,"h3. Tasks
+* When two orders are packed within a few minutes and their drops are close, offer one rider both, in drop order, if both still meet their promise.
+* Store handheld app (Flutter) screens; release store by store behind the {{fulfillment}} flag.
+
+h3. Definition of done
+a simulation of 200 orders shows batched trips never break a delivery promise.
+
+h3. Features delivered
+* RID-016",Medium,growth,svc-fulfillment,week-30,sprint-15,build-step,rid-016,,,,,,
+SVC-fulfillment-T5-1,SVC-fulfillment-T5,Sub-task,"When two orders are packed within a few minutes and their drops are close, offer one rider both, in drop order, if both still meet their promise.","When two orders are packed within a few minutes and their drops are close, offer one rider both, in drop order, if both still meet their promise.",Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-fulfillment-T5-2,SVC-fulfillment-T5,Sub-task,Store handheld app (Flutter) screens; release store by store behind the fulfillment flag.,Store handheld app (Flutter) screens; release store by store behind the {{fulfillment}} flag.,Medium,svc-fulfillment,week-30,sprint-15,,,,,,,,,
+SVC-settlement,,Epic,Week 31 · settlement-service,"*Making sure everyone is paid the right amount, and proving it.* Settlement reconciles gateway reports
+and COD cash, pays sellers their net amount after commission and taxes, issues invoices and credit notes,
+and produces the data for tax returns. It reads money from the ledger, not from
+orders, so the numbers always agree.
+
+*Type:* New domain service
+*Service:* settlement-service
+*Build:* Week 31
+*Owns:* reconciliation runs, settlement statements, payouts, invoices and credit notes, tax report extracts
+*Database:* PostgreSQL settlement + S3 (reports and PDFs)
+*Depends on:* wallet-ledger (money movements), payment (gateway reports), seller (commission plans, bank details), order and returns (invoice lines)
+
+Guide: docs/services/settlement.md in the playbook repository (All 26 Services tab).",High,growth,svc-settlement,week-31,sprint-16,,,,,,,,
+SVC-settlement-FIN-001,SVC-settlement,Story,FIN-001 · Reconcile against payment-gateway settlement reports,"h3. Acceptance criteria
+Given yesterday's gateway settlement file, when reconciliation runs, then every payment and refund is matched to the ledger, and unmatched or mismatched items appear in an exceptions list
+
+Built in: Step 2 · Gateway & COD reconciliation (SVC-settlement-T2).
+Feature FIN-001 from the functionality catalog.",Medium,growth,svc-settlement,week-31,sprint-16,feature,fin-001,,,,,,
+SVC-settlement-FIN-004,SVC-settlement,Story,FIN-004 · COD cash reconciliation per rider and store,"h3. Acceptance criteria
+Given riders who collected cash, when they deposit it at the store, then each rider's expected and deposited amounts are compared and shortfalls are flagged the same day
+
+Built in: Step 2 · Gateway & COD reconciliation (SVC-settlement-T2).
+Feature FIN-004 from the functionality catalog.",Medium,growth,svc-settlement,week-31,sprint-16,feature,fin-004,,,,,,
+SVC-settlement-FIN-005,SVC-settlement,Story,FIN-005 · Seller settlements and commission,"h3. Acceptance criteria
+Given delivered shipments past their return window, when the payout cycle runs, then each seller's payout = sales − commission − fees − GST on fees − TCS − TDS − returns, posted to the ledger
+
+Built in: Step 3 · Seller payouts (SVC-settlement-T3).
+Feature FIN-005 from the functionality catalog.",Medium,growth,svc-settlement,week-31,sprint-16,feature,fin-005,,,,,,
+SVC-settlement-SEL-011,SVC-settlement,Story,SEL-011 · Settlement statements and payouts,"h3. Acceptance criteria
+Given a payout cycle, when it completes, then the seller sees a statement with every order line and deduction, and the bank transfer reference
+
+Built in: Step 4 · Statements & tax reports (SVC-settlement-T4).
+Feature SEL-011 from the functionality catalog.",Medium,growth,svc-settlement,week-31,sprint-16,feature,sel-011,,,,,,
+SVC-settlement-SEL-012,SVC-settlement,Story,SEL-012 · Commission and TCS/TDS reports,"h3. Acceptance criteria
+Given a month, when the seller downloads tax reports, then TCS and TDS deducted are listed per order, matching the amounts filed
+
+Built in: Step 4 · Statements & tax reports (SVC-settlement-T4).
+Feature SEL-012 from the functionality catalog.",Medium,growth,svc-settlement,week-31,sprint-16,feature,sel-012,,,,,,
+SVC-settlement-SEL-013,SVC-settlement,Story,SEL-013 · Invoices and credit notes,"h3. Acceptance criteria
+Given a delivered marketplace shipment, when it is invoiced, then a GST invoice in the seller's name (seller GSTIN) with the seller's per-financial-year number is generated; a return produces a credit note referencing it
+
+Built in: Step 1 · Schema & invoices (SVC-settlement-T1).
+Feature SEL-013 from the functionality catalog.",Medium,growth,svc-settlement,week-31,sprint-16,feature,sel-013,,,,,,
+SVC-settlement-FIN-007,SVC-settlement,Story,"FIN-007 · Tax reports: GSTR-1 data, TCS (GSTR-8), TDS","h3. Acceptance criteria
+Given a month, when finance exports tax data, then GSTR-1 (outward supplies), GSTR-8 (TCS collected), and TDS data are produced and tie out to the ledger
+
+Built in: Step 4 · Statements & tax reports (SVC-settlement-T4).
+Feature FIN-007 from the functionality catalog.",Medium,growth,svc-settlement,week-31,sprint-16,feature,fin-007,,,,,,
+SVC-settlement-T1,SVC-settlement,Story,settlement · Step 1 · Schema & invoices,"h3. Tasks
+* Migration above; invoice numbers per issuer (each seller) and financial year, allocated in a locked sequence row.
+* Seller invoice on delivery of a marketplace shipment; credit note on return, referencing the invoice; PDF to S3.
+* The MVP customer invoice from order-service (Day 52) stays as it is for the platform's own stock; this step adds invoices issued on behalf of sellers.
+
+h3. Definition of done
+invoice numbers have no gaps or duplicates under 50 parallel deliveries, and a return produces a matching credit note.
+
+h3. Features delivered
+* SEL-013",Medium,growth,svc-settlement,week-31,sprint-16,build-step,sel-013,,,,,,
+SVC-settlement-T1-1,SVC-settlement-T1,Sub-task,"Migration above; invoice numbers per issuer (each seller) and financial year, allocated in a locked sequence row.","Migration above; invoice numbers per issuer (each seller) and financial year, allocated in a locked sequence row.",Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T1-2,SVC-settlement-T1,Sub-task,"Seller invoice on delivery of a marketplace shipment; credit note on return, referencing the invoice; PDF to S3.","Seller invoice on delivery of a marketplace shipment; credit note on return, referencing the invoice; PDF to S3.",Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T1-3,SVC-settlement-T1,Sub-task,The MVP customer invoice from order-service (Day 52) stays as it is for the platform's own stock; this step adds invoices issued on behalf of sellers.,The MVP customer invoice from order-service (Day 52) stays as it is for the platform's own stock; this step adds invoices issued on behalf of sellers.,Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T2,SVC-settlement,Story,settlement · Step 2 · Gateway & COD reconciliation,"h3. Tasks
+* Import the gateway's daily settlement file; match by gateway payment id and amount; exceptions list.
+* COD: expected cash per rider from delivered COD orders vs deposits recorded at the store.
+
+h3. Definition of done
+a test file with one missing and one mismatched payment produces exactly two exceptions.
+
+h3. Features delivered
+* FIN-001
+* FIN-004",Medium,growth,svc-settlement,week-31,sprint-16,build-step,fin-001,fin-004,,,,,
+SVC-settlement-T2-1,SVC-settlement-T2,Sub-task,Import the gateway's daily settlement file; match by gateway payment id and amount; exceptions list.,Import the gateway's daily settlement file; match by gateway payment id and amount; exceptions list.,Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T2-2,SVC-settlement-T2,Sub-task,COD: expected cash per rider from delivered COD orders vs deposits recorded at the store.,COD: expected cash per rider from delivered COD orders vs deposits recorded at the store.,Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T3,SVC-settlement,Story,settlement · Step 3 · Seller payouts,"h3. Tasks
+* Payout cycle (e.g. weekly) for shipments whose return window has closed; deductions from the commission plan and tax rules.
+* Post the payout as a ledger entry, then send the bank transfer through a payouts API; store the bank reference.
+
+h3. Definition of done
+the worked example (₹1,180 sale) pays ₹968.03, and a return after the payout is deducted from the next cycle.
+
+h3. Features delivered
+* FIN-005",Medium,growth,svc-settlement,week-31,sprint-16,build-step,fin-005,,,,,,
+SVC-settlement-T3-1,SVC-settlement-T3,Sub-task,Payout cycle (e.g. weekly) for shipments whose return window has closed; deductions from the commission plan and tax rules.,Payout cycle (e.g. weekly) for shipments whose return window has closed; deductions from the commission plan and tax rules.,Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T3-2,SVC-settlement-T3,Sub-task,"Post the payout as a ledger entry, then send the bank transfer through a payouts API; store the bank reference.","Post the payout as a ledger entry, then send the bank transfer through a payouts API; store the bank reference.",Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T4,SVC-settlement,Story,settlement · Step 4 · Statements & tax reports,"h3. Tasks
+* Seller statements per cycle, line by line; monthly TCS and TDS reports per seller.
+* Finance exports: GSTR-1 data, GSTR-8 (TCS), TDS, all tying out to ledger totals.
+
+h3. Definition of done
+the month's GSTR-8 TCS total equals the sum of TCS postings in the ledger.
+
+h3. Features delivered
+* SEL-011
+* SEL-012
+* FIN-007",Medium,growth,svc-settlement,week-31,sprint-16,build-step,sel-011,sel-012,fin-007,,,,
+SVC-settlement-T4-1,SVC-settlement-T4,Sub-task,"Seller statements per cycle, line by line; monthly TCS and TDS reports per seller.","Seller statements per cycle, line by line; monthly TCS and TDS reports per seller.",Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T4-2,SVC-settlement-T4,Sub-task,"Finance exports: GSTR-1 data, GSTR-8 (TCS), TDS, all tying out to ledger totals.","Finance exports: GSTR-1 data, GSTR-8 (TCS), TDS, all tying out to ledger totals.",Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T5,SVC-settlement,Story,settlement · Step 5 · Screens & release,"h3. Tasks
+* Finance console: reconciliation runs, exceptions, payouts; seller portal statements and downloads.
+* Dry-run payouts for 2 cycles with finance checking by hand before real money moves.
+
+h3. Definition of done
+finance signs off two dry-run cycles with no unexplained differences.",Medium,growth,svc-settlement,week-31,sprint-16,build-step,,,,,,,
+SVC-settlement-T5-1,SVC-settlement-T5,Sub-task,"Finance console: reconciliation runs, exceptions, payouts; seller portal statements and downloads.","Finance console: reconciliation runs, exceptions, payouts; seller portal statements and downloads.",Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+SVC-settlement-T5-2,SVC-settlement-T5,Sub-task,Dry-run payouts for 2 cycles with finance checking by hand before real money moves.,Dry-run payouts for 2 cycles with finance checking by hand before real money moves.,Medium,svc-settlement,week-31,sprint-16,,,,,,,,,
+TH-riders,,Epic,Week 32 · Riders at scale,"*Riders are the biggest cost and the hardest people to keep.* This week adds proper onboarding with
+document checks, shift booking, an earnings dashboard with incentives, bank payouts, and an SOS button.
+Delivery-service gets the onboarding and safety features; settlement-service gets the money.
+
+*Type:* Growth theme (extends MVP and new services)
+*Service:* delivery-service, settlement-service
+*Build:* Week 32
+*Owns:* nothing new; adds rider documents, shifts, earnings, and payouts
+*Database:* delivery and settlement databases (new migrations only)
+*Depends on:* wallet-ledger (rider earnings accounts), a background-check provider, a payouts API
+
+Guide: docs/services/theme-riders.md in the playbook repository (All 26 Services tab).",High,growth,svc-delivery,svc-settlement,week-32,sprint-16,,,,,,,
+TH-riders-RID-001,TH-riders,Story,"RID-001 · Rider onboarding: documents (DL, RC, Aadhaar), background check","h3. Acceptance criteria
+Given a new rider, when they upload their driving licence, vehicle RC, and ID, then each is verified (API or manual), a background check runs, and they can't take tasks until all pass
+
+Built in: Step 1 · Onboarding & documents (TH-riders-T1).
+Feature RID-001 from the functionality catalog.",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,feature,rid-001,,,,,
+TH-riders-RID-003,TH-riders,Story,RID-003 · Book shifts,"h3. Acceptance criteria
+Given published shifts per store with caps, when a rider books one, then they're guaranteed tasks priority in that shift, and a full shift can't be booked
+
+Built in: Step 2 · Shifts (TH-riders-T2).
+Feature RID-003 from the functionality catalog.",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,feature,rid-003,,,,,
+TH-riders-RID-012,TH-riders,Story,RID-012 · Earnings dashboard,"h3. Acceptance criteria
+Given a rider's delivered tasks, when they open earnings, then today's and this week's earnings are shown per task (base + distance + surge + incentive + tips)
+
+Built in: Step 3 · Earnings & incentives (TH-riders-T3).
+Feature RID-012 from the functionality catalog.",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,feature,rid-012,,,,,
+TH-riders-RID-013,TH-riders,Story,RID-013 · Incentives and surge pay,"h3. Acceptance criteria
+Given an incentive ""20 deliveries on Saturday = ₹300"", when a rider completes the 20th, then ₹300 is added to their earnings once
+
+Built in: Step 3 · Earnings & incentives (TH-riders-T3).
+Feature RID-013 from the functionality catalog.",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,feature,rid-013,,,,,
+TH-riders-RID-014,TH-riders,Story,RID-014 · Payout to bank account,"h3. Acceptance criteria
+Given a rider's weekly earnings, when the payout runs, then the net amount is transferred to their verified bank account and the reference is shown in the app
+
+Built in: Step 4 · Weekly payouts (TH-riders-T4).
+Feature RID-014 from the functionality catalog.",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,feature,rid-014,,,,,
+TH-riders-FIN-006,TH-riders,Story,FIN-006 · Rider payouts,"h3. Acceptance criteria
+Given all riders' earnings for the week, when finance runs the payout, then every payout ties out to the ledger, and failed transfers are retried and reported
+
+Built in: Step 4 · Weekly payouts (TH-riders-T4).
+Feature FIN-006 from the functionality catalog.",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,feature,fin-006,,,,,
+TH-riders-RID-015,TH-riders,Story,RID-015 · SOS / emergency button,"h3. Acceptance criteria
+Given a rider in trouble, when they press and hold SOS, then their live location goes to the safety team and an emergency contact within seconds, and the active order is reassigned
+
+Built in: Step 5 · SOS & release (TH-riders-T5).
+Feature RID-015 from the functionality catalog.",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,feature,rid-015,,,,,
+TH-riders-T1,TH-riders,Story,riders · Step 1 · Onboarding & documents,"h3. Tasks
+* delivery: {{rider_document}} table (new migration); uploads to S3; verification through a provider or the ops console; background check status.
+* A rider is {{ACTIVE}} only when every check passes.
+
+h3. Definition of done
+a rider with an unverified licence can't go online.
+
+h3. Features delivered
+* RID-001",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,build-step,rid-001,,,,,
+TH-riders-T1-1,TH-riders-T1,Sub-task,delivery: rider_document table (new migration); uploads to S3; verification through a provider or the ops console; background check status.,delivery: {{rider_document}} table (new migration); uploads to S3; verification through a provider or the ops console; background check status.,Medium,svc-delivery,svc-settlement,week-32,sprint-16,,,,,,,,
+TH-riders-T1-2,TH-riders-T1,Sub-task,A rider is ACTIVE only when every check passes.,A rider is {{ACTIVE}} only when every check passes.,Medium,svc-delivery,svc-settlement,week-32,sprint-16,,,,,,,,
+TH-riders-T2,TH-riders,Story,riders · Step 2 · Shifts,"h3. Tasks
+* {{shift}} and {{shift_booking}} tables with caps per store; assignment gives booked riders priority.
+
+h3. Definition of done
+two riders racing for the last slot in a shift result in one booking.
+
+h3. Features delivered
+* RID-003",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,build-step,rid-003,,,,,
+TH-riders-T2-1,TH-riders-T2,Sub-task,shift and shift_booking tables with caps per store; assignment gives booked riders priority.,{{shift}} and {{shift_booking}} tables with caps per store; assignment gives booked riders priority.,Medium,svc-delivery,svc-settlement,week-32,sprint-16,,,,,,,,
+TH-riders-T3,TH-riders,Story,riders · Step 3 · Earnings & incentives,"h3. Tasks
+* settlement: earnings per task from {{delivery.task.delivered}} (base + distance + surge + incentive), posted to the rider's ledger account; tips from Week 23 included.
+* Incentive rules evaluated on each delivery, paid once.
+
+h3. Definition of done
+the 20th Saturday delivery adds the ₹300 incentive once, and the earnings screen equals the ledger.
+
+h3. Features delivered
+* RID-012
+* RID-013",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,build-step,rid-012,rid-013,,,,
+TH-riders-T3-1,TH-riders-T3,Sub-task,"settlement: earnings per task from delivery.task.delivered (base + distance + surge + incentive), posted to the rider's ledger account; tips from Week 23 included.","settlement: earnings per task from {{delivery.task.delivered}} (base + distance + surge + incentive), posted to the rider's ledger account; tips from Week 23 included.",Medium,svc-delivery,svc-settlement,week-32,sprint-16,,,,,,,,
+TH-riders-T3-2,TH-riders-T3,Sub-task,"Incentive rules evaluated on each delivery, paid once.","Incentive rules evaluated on each delivery, paid once.",Medium,svc-delivery,svc-settlement,week-32,sprint-16,,,,,,,,
+TH-riders-T4,TH-riders,Story,riders · Step 4 · Weekly payouts,"h3. Tasks
+* Payout cycle for riders (minus COD cash still held, from the COD reconciliation); bank transfer through the payouts API.
+
+h3. Definition of done
+a dry-run week pays every rider the ledger amount, and a failed transfer is retried and reported.
+
+h3. Features delivered
+* RID-014
+* FIN-006",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,build-step,rid-014,fin-006,,,,
+TH-riders-T4-1,TH-riders-T4,Sub-task,"Payout cycle for riders (minus COD cash still held, from the COD reconciliation); bank transfer through the payouts API.","Payout cycle for riders (minus COD cash still held, from the COD reconciliation); bank transfer through the payouts API.",Medium,svc-delivery,svc-settlement,week-32,sprint-16,,,,,,,,
+TH-riders-T5,TH-riders,Story,riders · Step 5 · SOS & release,"h3. Tasks
+* Press-and-hold SOS in the rider app; alert to the safety team console and an emergency contact; reassign the active order.
+
+h3. Definition of done
+an SOS test reaches the safety console in under 5 seconds with a live location.
+
+h3. Features delivered
+* RID-015",Medium,growth,svc-delivery,svc-settlement,week-32,sprint-16,build-step,rid-015,,,,,
+TH-riders-T5-1,TH-riders-T5,Sub-task,Press-and-hold SOS in the rider app; alert to the safety team console and an emergency contact; reassign the active order.,Press-and-hold SOS in the rider app; alert to the safety team console and an emergency contact; reassign the active order.,Medium,svc-delivery,svc-settlement,week-32,sprint-16,,,,,,,,
+SVC-search,,Epic,Week 33 · search-service,"*Search drives most revenue, so it gets its own service.* In the MVP, search runs inside catalog on
+OpenSearch. This week moves it into {{search-service}}, which owns the index and ranking, and adds voice,
+barcode, and image search.
+
+*Type:* New domain service (extracted from catalog)
+*Service:* search-service
+*Build:* Week 33
+*Owns:* the search index, synonyms, query rules, ranking, click and search logs
+*Database:* OpenSearch (index) + PostgreSQL search (synonyms, rules)
+*Depends on:* catalog, pricing, inventory, review-rating, promotion, seller (all through events)
+
+Guide: docs/services/search.md in the playbook repository (All 26 Services tab).",High,growth,svc-search,week-33,sprint-17,,,,,,,,
+SVC-search-CUS-045,SVC-search,Story,CUS-045 · Voice search,"h3. Acceptance criteria
+Given the search bar, when the customer taps the mic and says ""do kilo atta"", then the speech is turned into text on the device and the results match a typed search for ""2 kg atta""
+
+Built in: Step 4 · Voice & barcode (SVC-search-T4).
+Feature CUS-045 from the functionality catalog.",Medium,growth,svc-search,week-33,sprint-17,feature,cus-045,,,,,,
+SVC-search-CUS-046,SVC-search,Story,CUS-046 · Barcode scan to find a product,"h3. Acceptance criteria
+Given the camera, when the customer scans a pack's barcode, then the matching SKU opens; if it isn't sold, they can tap ""Request this product""
+
+Built in: Step 4 · Voice & barcode (SVC-search-T4).
+Feature CUS-046 from the functionality catalog.",Medium,growth,svc-search,week-33,sprint-17,feature,cus-046,,,,,,
+SVC-search-CUS-047,SVC-search,Story,"CUS-047 · Image search (""photo of the pack"")","h3. Acceptance criteria
+Given a photo of a product pack, when the customer searches with it, then the 10 most similar SKUs in stock at their store are shown
+
+Built in: Step 5 · Image search & release (SVC-search-T5).
+Feature CUS-047 from the functionality catalog.",Medium,growth,svc-search,week-33,sprint-17,feature,cus-047,,,,,,
+SVC-search-T1,SVC-search,Story,"search · Step 1 · New service, new index","h3. Tasks
+* Copy {{service-template}}; define the {{sku-v2}} mapping with analyzers for Indian spellings and units.
+* Consumers for all the events above; a backfill job that reads catalog, pricing, and inventory APIs once.
+
+h3. Definition of done
+the new index holds every store × SKU, and a price change shows up in search within 5 seconds.",Medium,growth,svc-search,week-33,sprint-17,build-step,,,,,,,
+SVC-search-T1-1,SVC-search-T1,Sub-task,Copy service-template; define the sku-v2 mapping with analyzers for Indian spellings and units.,Copy {{service-template}}; define the {{sku-v2}} mapping with analyzers for Indian spellings and units.,Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T1-2,SVC-search-T1,Sub-task,"Consumers for all the events above; a backfill job that reads catalog, pricing, and inventory APIs once.","Consumers for all the events above; a backfill job that reads catalog, pricing, and inventory APIs once.",Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T2,SVC-search,Story,search · Step 2 · Query understanding & ranking,"h3. Tasks
+* Synonyms table, unit parsing (""1kg"", ""1 kg"", ""ek kilo""), brand detection; click tracking.
+* Ranking: text score × (1 + popularity + rating) with sponsored slots labelled ""Ad"".
+
+h3. Definition of done
+an offline test set of 200 common queries scores at least as well as the MVP search on click position.",Medium,growth,svc-search,week-33,sprint-17,build-step,,,,,,,
+SVC-search-T2-1,SVC-search-T2,Sub-task,"Synonyms table, unit parsing (""1kg"", ""1 kg"", ""ek kilo""), brand detection; click tracking.","Synonyms table, unit parsing (""1kg"", ""1 kg"", ""ek kilo""), brand detection; click tracking.",Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T2-2,SVC-search-T2,Sub-task,"Ranking: text score × (1 + popularity + rating) with sponsored slots labelled ""Ad"".","Ranking: text score × (1 + popularity + rating) with sponsored slots labelled ""Ad"".",Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T3,SVC-search,Story,search · Step 3 · Switch traffic from catalog,"h3. Tasks
+* Gateway routes {{/search/**}} to search-service for 10% of users, compare zero-result rate and search-to-cart rate, then 100%.
+* Remove the search code from catalog after a week at 100%.
+
+h3. Definition of done
+100% of search traffic is on search-service with no rise in zero-result searches.",Medium,growth,svc-search,week-33,sprint-17,build-step,,,,,,,
+SVC-search-T3-1,SVC-search-T3,Sub-task,"Gateway routes /search/ to search-service for 10% of users, compare zero-result rate and search-to-cart rate, then 100%.","Gateway routes {{/search/**}} to search-service for 10% of users, compare zero-result rate and search-to-cart rate, then 100%.",Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T3-2,SVC-search-T3,Sub-task,Remove the search code from catalog after a week at 100%.,Remove the search code from catalog after a week at 100%.,Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T4,SVC-search,Story,search · Step 4 · Voice & barcode,"h3. Tasks
+* Voice: on-device speech-to-text in Flutter ({{speech_to_text}}), Hindi and English; the text goes through normal search.
+* Barcode: scanner in Flutter ({{mobile_scanner}}); exact lookup on the {{barcode}} field; ""Request this product"" if missing.
+
+h3. Definition of done
+scanning a sold pack opens its page, and saying ""do kilo atta"" finds 2 kg atta.
+
+h3. Features delivered
+* CUS-045
+* CUS-046",Medium,growth,svc-search,week-33,sprint-17,build-step,cus-045,cus-046,,,,,
+SVC-search-T4-1,SVC-search-T4,Sub-task,"Voice: on-device speech-to-text in Flutter (speech_to_text), Hindi and English; the text goes through normal search.","Voice: on-device speech-to-text in Flutter ({{speech_to_text}}), Hindi and English; the text goes through normal search.",Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T4-2,SVC-search-T4,Sub-task,"Barcode: scanner in Flutter (mobile_scanner); exact lookup on the barcode field; ""Request this product"" if missing.","Barcode: scanner in Flutter ({{mobile_scanner}}); exact lookup on the {{barcode}} field; ""Request this product"" if missing.",Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T5,SVC-search,Story,search · Step 5 · Image search & release,"h3. Tasks
+* Image embeddings for every product image (a hosted vision model or an open-source one); k-NN search on {{imageVector}}, filtered to in-stock at the store.
+* Release behind the {{image-search}} flag.
+
+h3. Definition of done
+a photo of 10 test packs returns the right product in the top 3 for at least 8 of them.
+
+h3. Features delivered
+* CUS-047",Medium,growth,svc-search,week-33,sprint-17,build-step,cus-047,,,,,,
+SVC-search-T5-1,SVC-search-T5,Sub-task,"Image embeddings for every product image (a hosted vision model or an open-source one); k-NN search on imageVector, filtered to in-stock at the store.","Image embeddings for every product image (a hosted vision model or an open-source one); k-NN search on {{imageVector}}, filtered to in-stock at the store.",Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-search-T5-2,SVC-search-T5,Sub-task,Release behind the image-search flag.,Release behind the {{image-search}} flag.,Medium,svc-search,week-33,sprint-17,,,,,,,,,
+SVC-subscription,,Epic,Week 34 · subscription-service,"*Milk at the door every morning without opening the app.* Customers subscribe to daily or weekly items,
+pay from a prepaid balance, and pause for holidays. Every night at 10 pm the service creates tomorrow's
+orders.
+
+*Type:* New domain service
+*Service:* subscription-service
+*Build:* Week 34
+*Owns:* subscriptions, schedules, skips and pauses, the nightly order run
+*Database:* PostgreSQL subscription
+*Depends on:* checkout (creates orders), wallet-ledger (prepaid balance), serviceability (morning slot), notification
+
+Guide: docs/services/subscription.md in the playbook repository (All 26 Services tab).",High,growth,svc-subscription,week-34,sprint-17,,,,,,,,
+SVC-subscription-CUS-140,SVC-subscription,Story,"CUS-140 · Daily subscriptions (milk, bread, eggs) with a morning slot","h3. Acceptance criteria
+Given a customer subscribes to 1 L milk daily for the 6–8 am slot, when the 10 pm run happens, then tomorrow's order is created with that slot, and they are notified
+
+Built in: Step 2 · Subscribe & the nightly run (SVC-subscription-T2).
+Feature CUS-140 from the functionality catalog.",Medium,growth,svc-subscription,week-34,sprint-17,feature,cus-140,,,,,,
+SVC-subscription-CUS-141,SVC-subscription,Story,CUS-141 · Vacation mode: pause or skip deliveries,"h3. Acceptance criteria
+Given a subscription, when the customer pauses from the 10th to the 15th or skips one date, then no orders are created for those dates, and changes made before 9 pm apply to tomorrow
+
+Built in: Step 3 · Pause, skip & calendar (SVC-subscription-T3).
+Feature CUS-141 from the functionality catalog.",Medium,growth,svc-subscription,week-34,sprint-17,feature,cus-141,,,,,,
+SVC-subscription-CUS-142,SVC-subscription,Story,CUS-142 · Prepaid subscription balance,"h3. Acceptance criteria
+Given a prepaid balance of ₹200 and a ₹54 daily order, when the run happens, then ₹54 is charged from the balance; when it can't cover tomorrow, the customer is reminded and the day is skipped if still short
+
+Built in: Step 4 · Prepaid balance (SVC-subscription-T4).
+Feature CUS-142 from the functionality catalog.",Medium,growth,svc-subscription,week-34,sprint-17,feature,cus-142,,,,,,
+SVC-subscription-T1,SVC-subscription,Story,subscription · Step 1 · Schema & schedule rules,"h3. Tasks
+* Migration above; {{isDue(subscription, date)}} for every frequency, honouring pauses.
+* Unit tests for month ends, leap years, and pauses that start tomorrow.
+
+h3. Definition of done
+schedule tests pass for every frequency across a full year.",Medium,growth,svc-subscription,week-34,sprint-17,build-step,,,,,,,
+SVC-subscription-T1-1,SVC-subscription-T1,Sub-task,"Migration above; isDue(subscription, date) for every frequency, honouring pauses.","Migration above; {{isDue(subscription, date)}} for every frequency, honouring pauses.",Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-subscription-T1-2,SVC-subscription-T1,Sub-task,"Unit tests for month ends, leap years, and pauses that start tomorrow.","Unit tests for month ends, leap years, and pauses that start tomorrow.",Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-subscription-T2,SVC-subscription,Story,subscription · Step 2 · Subscribe & the nightly run,"h3. Tasks
+* Subscribe with a morning slot; the 10 pm run creates orders through checkout's internal API with slot capacity reserved in advance.
+* The run is idempotent per (subscription, date), so a re-run never creates a second order.
+
+h3. Definition of done
+running the job twice for the same date creates each order once.
+
+h3. Features delivered
+* CUS-140",Medium,growth,svc-subscription,week-34,sprint-17,build-step,cus-140,,,,,,
+SVC-subscription-T2-1,SVC-subscription-T2,Sub-task,Subscribe with a morning slot; the 10 pm run creates orders through checkout's internal API with slot capacity reserved in advance.,Subscribe with a morning slot; the 10 pm run creates orders through checkout's internal API with slot capacity reserved in advance.,Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-subscription-T2-2,SVC-subscription-T2,Sub-task,"The run is idempotent per (subscription, date), so a re-run never creates a second order.","The run is idempotent per (subscription, date), so a re-run never creates a second order.",Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-subscription-T3,SVC-subscription,Story,"subscription · Step 3 · Pause, skip & calendar","h3. Tasks
+* Pauses and skips with a 9 pm cut-off for tomorrow; calendar API.
+
+h3. Definition of done
+a skip made at 8:59 pm applies to tomorrow, and one made at 9:01 pm applies from the day after.
+
+h3. Features delivered
+* CUS-141",Medium,growth,svc-subscription,week-34,sprint-17,build-step,cus-141,,,,,,
+SVC-subscription-T3-1,SVC-subscription-T3,Sub-task,Pauses and skips with a 9 pm cut-off for tomorrow; calendar API.,Pauses and skips with a 9 pm cut-off for tomorrow; calendar API.,Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-subscription-T4,SVC-subscription,Story,subscription · Step 4 · Prepaid balance,"h3. Tasks
+* A {{SUBSCRIPTION_BALANCE}} account per customer in the ledger; top up by UPI; the run charges it.
+* Low-balance reminder at 6 pm; skip with status SKIPPED_BALANCE if still short at 10 pm.
+
+h3. Definition of done
+a balance that can't cover tomorrow triggers a reminder and then a skip, and never goes negative.
+
+h3. Features delivered
+* CUS-142",Medium,growth,svc-subscription,week-34,sprint-17,build-step,cus-142,,,,,,
+SVC-subscription-T4-1,SVC-subscription-T4,Sub-task,A SUBSCRIPTION_BALANCE account per customer in the ledger; top up by UPI; the run charges it.,A {{SUBSCRIPTION_BALANCE}} account per customer in the ledger; top up by UPI; the run charges it.,Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-subscription-T4-2,SVC-subscription-T4,Sub-task,Low-balance reminder at 6 pm; skip with status SKIPPED_BALANCE if still short at 10 pm.,Low-balance reminder at 6 pm; skip with status SKIPPED_BALANCE if still short at 10 pm.,Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-subscription-T5,SVC-subscription,Story,subscription · Step 5 · Screens & release,"h3. Tasks
+* Flutter: subscribe button on eligible products, subscription list, calendar, pause sheet, balance top-up.
+* Pilot in one store for 2 weeks behind the {{subscriptions}} flag.
+
+h3. Definition of done
+pilot customers receive morning deliveries for 7 days with no missed or double orders.",Medium,growth,svc-subscription,week-34,sprint-17,build-step,,,,,,,
+SVC-subscription-T5-1,SVC-subscription-T5,Sub-task,"Flutter: subscribe button on eligible products, subscription list, calendar, pause sheet, balance top-up.","Flutter: subscribe button on eligible products, subscription list, calendar, pause sheet, balance top-up.",Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-subscription-T5-2,SVC-subscription-T5,Sub-task,Pilot in one store for 2 weeks behind the subscriptions flag.,Pilot in one store for 2 weeks behind the {{subscriptions}} flag.,Medium,svc-subscription,week-34,sprint-17,,,,,,,,,
+SVC-recommendation,,Epic,Week 35 · recommendation-service,"*Bigger baskets through better suggestions.* Personalised home rails, what's trending nearby, substitutes
+when something is out of stock, and ""frequently bought together"". Start with simple statistics; add
+machine learning only once those work.
+
+*Type:* New domain service
+*Service:* recommendation-service
+*Build:* Week 35
+*Owns:* co-purchase tables, trending scores, user affinity profiles, substitute mappings
+*Database:* PostgreSQL reco (+ pgvector later) + Redis (precomputed rails)
+*Depends on:* order and catalog events; inventory (filter out-of-stock); analytics (offline jobs)
+
+Guide: docs/services/recommendation.md in the playbook repository (All 26 Services tab).",High,growth,svc-recommendation,week-35,sprint-18,,,,,,,,
+SVC-recommendation-CUS-035,SVC-recommendation,Story,CUS-035 · Personalised recommendations on home,"h3. Acceptance criteria
+Given a customer with past orders, when they open home, then a ""Picked for you"" rail shows in-stock items from categories they buy, excluding items already in the cart
+
+Built in: Step 4 · Personalised home (SVC-recommendation-T4).
+Feature CUS-035 from the functionality catalog.",Medium,growth,svc-recommendation,week-35,sprint-18,feature,cus-035,,,,,,
+SVC-recommendation-CUS-036,SVC-recommendation,Story,CUS-036 · Trending / bestsellers near you,"h3. Acceptance criteria
+Given a store, when any customer opens home, then ""Trending near you"" shows the store's top sellers over the last 24 hours, refreshed every 15 minutes
+
+Built in: Step 2 · Trending near you (SVC-recommendation-T2).
+Feature CUS-036 from the functionality catalog.",Medium,growth,svc-recommendation,week-35,sprint-18,feature,cus-036,,,,,,
+SVC-recommendation-CUS-057,SVC-recommendation,Story,CUS-057 · Similar products / substitutes when out of stock,"h3. Acceptance criteria
+Given an out-of-stock product page, when the customer opens it, then up to 6 in-stock substitutes of the same category and similar size are shown
+
+Built in: Step 3 · Substitutes (SVC-recommendation-T3).
+Feature CUS-057 from the functionality catalog.",Medium,growth,svc-recommendation,week-35,sprint-18,feature,cus-057,,,,,,
+SVC-recommendation-CUS-058,SVC-recommendation,Story,CUS-058 · Frequently bought together,"h3. Acceptance criteria
+Given a product page or cart, when the customer views it, then items often bought with it in the last 90 days at that city are shown, with ""Add all""
+
+Built in: Step 1 · Schema & co-purchase job (SVC-recommendation-T1).
+Feature CUS-058 from the functionality catalog.",Medium,growth,svc-recommendation,week-35,sprint-18,feature,cus-058,,,,,,
+SVC-recommendation-T1,SVC-recommendation,Story,recommendation · Step 1 · Schema & co-purchase job,"h3. Tasks
+* Migration above; nightly job computes pairs bought together in the last 90 days per city, with lift.
+* Precompute the top 10 per SKU into Redis.
+
+h3. Definition of done
+""milk"" returns bread and eggs in its top 5 on seeded test data.
+
+h3. Features delivered
+* CUS-058",Medium,growth,svc-recommendation,week-35,sprint-18,build-step,cus-058,,,,,,
+SVC-recommendation-T1-1,SVC-recommendation-T1,Sub-task,"Migration above; nightly job computes pairs bought together in the last 90 days per city, with lift.","Migration above; nightly job computes pairs bought together in the last 90 days per city, with lift.",Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-recommendation-T1-2,SVC-recommendation-T1,Sub-task,Precompute the top 10 per SKU into Redis.,Precompute the top 10 per SKU into Redis.,Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-recommendation-T2,SVC-recommendation,Story,recommendation · Step 2 · Trending near you,"h3. Tasks
+* Every 15 minutes: score = recent sales with time decay per store; filter in stock.
+
+h3. Definition of done
+a burst of orders for one SKU moves it into the store's trending rail within 15 minutes.
+
+h3. Features delivered
+* CUS-036",Medium,growth,svc-recommendation,week-35,sprint-18,build-step,cus-036,,,,,,
+SVC-recommendation-T2-1,SVC-recommendation-T2,Sub-task,Every 15 minutes: score = recent sales with time decay per store; filter in stock.,Every 15 minutes: score = recent sales with time decay per store; filter in stock.,Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-recommendation-T3,SVC-recommendation,Story,recommendation · Step 3 · Substitutes,"h3. Tasks
+* Rule-based first: same leaf category, similar pack size (±25%), similar price, ranked by sales.
+* Used by product pages and by fulfillment's substitution flow.
+
+h3. Definition of done
+an out-of-stock 1 L toned milk shows other 1 L toned milks first.
+
+h3. Features delivered
+* CUS-057",Medium,growth,svc-recommendation,week-35,sprint-18,build-step,cus-057,,,,,,
+SVC-recommendation-T3-1,SVC-recommendation-T3,Sub-task,"Rule-based first: same leaf category, similar pack size (±25%), similar price, ranked by sales.","Rule-based first: same leaf category, similar pack size (±25%), similar price, ranked by sales.",Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-recommendation-T3-2,SVC-recommendation-T3,Sub-task,Used by product pages and by fulfillment's substitution flow.,Used by product pages and by fulfillment's substitution flow.,Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-recommendation-T4,SVC-recommendation,Story,recommendation · Step 4 · Personalised home,"h3. Tasks
+* User affinity per category from past orders (time-decayed); ""Picked for you"" = top in-stock items in their top categories, minus the cart.
+* A/B test against a non-personalised rail using the analytics experiment framework.
+
+h3. Definition of done
+the A/B test is running, and both arms log impressions and add-to-carts.
+
+h3. Features delivered
+* CUS-035",Medium,growth,svc-recommendation,week-35,sprint-18,build-step,cus-035,,,,,,
+SVC-recommendation-T4-1,SVC-recommendation-T4,Sub-task,"User affinity per category from past orders (time-decayed); ""Picked for you"" = top in-stock items in their top categories, minus the cart.","User affinity per category from past orders (time-decayed); ""Picked for you"" = top in-stock items in their top categories, minus the cart.",Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-recommendation-T4-2,SVC-recommendation-T4,Sub-task,A/B test against a non-personalised rail using the analytics experiment framework.,A/B test against a non-personalised rail using the analytics experiment framework.,Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-recommendation-T5,SVC-recommendation,Story,recommendation · Step 5 · Screens & release,"h3. Tasks
+* Flutter home rails, product-page FBT strip with ""Add all"", substitute strip on out-of-stock pages.
+* Release behind the {{reco}} flag; check rail click-through after a week.
+
+h3. Definition of done
+rails render in under 100 ms from Redis on staging, and every rail item is in stock.",Medium,growth,svc-recommendation,week-35,sprint-18,build-step,,,,,,,
+SVC-recommendation-T5-1,SVC-recommendation-T5,Sub-task,"Flutter home rails, product-page FBT strip with ""Add all"", substitute strip on out-of-stock pages.","Flutter home rails, product-page FBT strip with ""Add all"", substitute strip on out-of-stock pages.",Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-recommendation-T5-2,SVC-recommendation-T5,Sub-task,Release behind the reco flag; check rail click-through after a week.,Release behind the {{reco}} flag; check rail click-through after a week.,Medium,svc-recommendation,week-35,sprint-18,,,,,,,,,
+SVC-loyalty,,Epic,Week 36 · loyalty-service,"*Reasons to come back.* A paid membership with free delivery and extra discounts, points that customers
+earn and spend, tiers with badges, and scratch cards. Points are money-like, so they live in a second
+double-entry ledger.
+
+*Type:* New domain service
+*Service:* loyalty-service
+*Build:* Week 36
+*Owns:* membership plans and memberships, points accounts and postings, tiers, reward campaigns, scratch cards
+*Database:* PostgreSQL loyalty
+*Depends on:* order (earn on delivery), pricing and promotion (membership benefits), wallet-ledger (scratch-card cash), payment (membership fee)
+
+Guide: docs/services/loyalty.md in the playbook repository (All 26 Services tab).",High,growth,svc-loyalty,week-36,sprint-18,,,,,,,,
+SVC-loyalty-CUS-143,SVC-loyalty,Story,"CUS-143 · Membership plan (free delivery, extra discounts)","h3. Acceptance criteria
+Given a customer buys a 3-month membership, when they check out, then delivery is free on every order and member prices apply, until the end date
+
+Built in: Step 1 · Membership (SVC-loyalty-T1).
+Feature CUS-143 from the functionality catalog.",Medium,growth,svc-loyalty,week-36,sprint-18,feature,cus-143,,,,,,
+SVC-loyalty-CUS-144,SVC-loyalty,Story,CUS-144 · Loyalty points: earn and redeem,"h3. Acceptance criteria
+Given 1 point per ₹100 delivered, when a ₹451 order is delivered, then 4 points are earned; when the customer redeems 100 points, ₹10 comes off the next order
+
+Built in: Step 2 · Points ledger (SVC-loyalty-T2).
+Feature CUS-144 from the functionality catalog.",Medium,growth,svc-loyalty,week-36,sprint-18,feature,cus-144,,,,,,
+SVC-loyalty-CUS-145,SVC-loyalty,Story,CUS-145 · Tiers and badges,"h3. Acceptance criteria
+Given tier thresholds by spend in the last 6 months, when a customer crosses Silver, then their tier and badge update and Silver benefits apply from the next order
+
+Built in: Step 3 · Tiers & badges (SVC-loyalty-T3).
+Feature CUS-145 from the functionality catalog.",Medium,growth,svc-loyalty,week-36,sprint-18,feature,cus-145,,,,,,
+SVC-loyalty-CUS-146,SVC-loyalty,Story,CUS-146 · Scratch cards / gamified rewards,"h3. Acceptance criteria
+Given a campaign ""scratch card on orders ≥ ₹300"", when a qualifying order is delivered, then a card appears; scratching reveals a reward from the campaign's budgeted odds, credited once
+
+Built in: Step 4 · Scratch cards (SVC-loyalty-T4).
+Feature CUS-146 from the functionality catalog.",Medium,growth,svc-loyalty,week-36,sprint-18,feature,cus-146,,,,,,
+SVC-loyalty-T1,SVC-loyalty,Story,loyalty · Step 1 · Membership,"h3. Tasks
+* Plans and purchase through payment; benefits endpoint read by pricing during quotes.
+
+h3. Definition of done
+a member's quote shows free delivery and member prices, and a non-member's doesn't.
+
+h3. Features delivered
+* CUS-143",Medium,growth,svc-loyalty,week-36,sprint-18,build-step,cus-143,,,,,,
+SVC-loyalty-T1-1,SVC-loyalty-T1,Sub-task,Plans and purchase through payment; benefits endpoint read by pricing during quotes.,Plans and purchase through payment; benefits endpoint read by pricing during quotes.,Medium,svc-loyalty,week-36,sprint-18,,,,,,,,,
+SVC-loyalty-T2,SVC-loyalty,Story,loyalty · Step 2 · Points ledger,"h3. Tasks
+* Double-entry points postings (same rules as the money ledger); earn on delivery, reverse on return, expire after 12 months.
+* Redeem in checkout with reserve → commit → release.
+
+h3. Definition of done
+points issued − redeemed − expired = sum of user balances, checked nightly.
+
+h3. Features delivered
+* CUS-144",Medium,growth,svc-loyalty,week-36,sprint-18,build-step,cus-144,,,,,,
+SVC-loyalty-T2-1,SVC-loyalty-T2,Sub-task,"Double-entry points postings (same rules as the money ledger); earn on delivery, reverse on return, expire after 12 months.","Double-entry points postings (same rules as the money ledger); earn on delivery, reverse on return, expire after 12 months.",Medium,svc-loyalty,week-36,sprint-18,,,,,,,,,
+SVC-loyalty-T2-2,SVC-loyalty-T2,Sub-task,Redeem in checkout with reserve → commit → release.,Redeem in checkout with reserve → commit → release.,Medium,svc-loyalty,week-36,sprint-18,,,,,,,,,
+SVC-loyalty-T3,SVC-loyalty,Story,loyalty · Step 3 · Tiers & badges,"h3. Tasks
+* Nightly tier evaluation from 6-month delivered spend; benefits per tier; {{loyalty.tier.changed}}.
+
+h3. Definition of done
+a customer crossing the Silver threshold is upgraded by the next morning and notified once.
+
+h3. Features delivered
+* CUS-145",Medium,growth,svc-loyalty,week-36,sprint-18,build-step,cus-145,,,,,,
+SVC-loyalty-T3-1,SVC-loyalty-T3,Sub-task,Nightly tier evaluation from 6-month delivered spend; benefits per tier; loyalty.tier.changed.,Nightly tier evaluation from 6-month delivered spend; benefits per tier; {{loyalty.tier.changed}}.,Medium,svc-loyalty,week-36,sprint-18,,,,,,,,,
+SVC-loyalty-T4,SVC-loyalty,Story,loyalty · Step 4 · Scratch cards,"h3. Tasks
+* Campaigns with a budget and a reward table; the reward is decided when the card is issued (server-side), not when scratched.
+* Cash rewards post to the wallet ledger; coupon rewards create a single-use coupon in promotion.
+
+h3. Definition of done
+10,000 simulated cards never exceed the campaign budget.
+
+h3. Features delivered
+* CUS-146",Medium,growth,svc-loyalty,week-36,sprint-18,build-step,cus-146,,,,,,
+SVC-loyalty-T4-1,SVC-loyalty-T4,Sub-task,"Campaigns with a budget and a reward table; the reward is decided when the card is issued (server-side), not when scratched.","Campaigns with a budget and a reward table; the reward is decided when the card is issued (server-side), not when scratched.",Medium,svc-loyalty,week-36,sprint-18,,,,,,,,,
+SVC-loyalty-T4-2,SVC-loyalty-T4,Sub-task,Cash rewards post to the wallet ledger; coupon rewards create a single-use coupon in promotion.,Cash rewards post to the wallet ledger; coupon rewards create a single-use coupon in promotion.,Medium,svc-loyalty,week-36,sprint-18,,,,,,,,,
+SVC-loyalty-T5,SVC-loyalty,Story,loyalty · Step 5 · Screens & release,"h3. Tasks
+* Flutter: membership page, points and tier card, scratch-card animation; admin plan and campaign screens.
+* Release behind the {{loyalty}} flag.
+
+h3. Definition of done
+a staging customer buys membership, earns points, and scratches a card, end to end.",Medium,growth,svc-loyalty,week-36,sprint-18,build-step,,,,,,,
+SVC-loyalty-T5-1,SVC-loyalty-T5,Sub-task,"Flutter: membership page, points and tier card, scratch-card animation; admin plan and campaign screens.","Flutter: membership page, points and tier card, scratch-card animation; admin plan and campaign screens.",Medium,svc-loyalty,week-36,sprint-18,,,,,,,,,
+SVC-loyalty-T5-2,SVC-loyalty-T5,Sub-task,Release behind the loyalty flag.,Release behind the {{loyalty}} flag.,Medium,svc-loyalty,week-36,sprint-18,,,,,,,,,
+SVC-recipe,,Epic,Week 37 · recipe-service,"*From ""what's for dinner?"" to a full cart in one tap.* Recipes list their ingredients by **category and
+quantity**, not by SKU, so the cart always gets something that is actually in stock at the customer's store.
+
+*Type:* New domain service
+*Service:* recipe-service
+*Build:* Week 37
+*Owns:* recipes, steps, ingredients (category + quantity), collections
+*Database:* PostgreSQL recipe + S3 (images, videos)
+*Depends on:* search (resolve an ingredient to an in-stock SKU), cart (add all), catalog (categories)
+
+Guide: docs/services/recipe.md in the playbook repository (All 26 Services tab).",High,growth,svc-recipe,week-37,sprint-19,,,,,,,,
+SVC-recipe-CUS-037,SVC-recipe,Story,CUS-037 · Recipes and shoppable content,"h3. Acceptance criteria
+Given the paneer butter masala recipe for 4, when the customer taps ""Add all ingredients"", then each ingredient resolves to an in-stock SKU at their store in a suitable pack size, items they already have can be unticked, and everything else goes into the cart
+
+Built in: Step 3 · Add all to cart (SVC-recipe-T3).
+Feature CUS-037 from the functionality catalog.",Medium,growth,svc-recipe,week-37,sprint-19,feature,cus-037,,,,,,
+SVC-recipe-T1,SVC-recipe,Story,recipe · Step 1 · Schema & content console,"h3. Tasks
+* Migration above; Angular content screens to write recipes with steps, images, and ingredients picked from the category tree.
+
+h3. Definition of done
+an editor publishes a recipe with 10 ingredients mapped to categories.",Medium,growth,svc-recipe,week-37,sprint-19,build-step,,,,,,,
+SVC-recipe-T1-1,SVC-recipe-T1,Sub-task,"Migration above; Angular content screens to write recipes with steps, images, and ingredients picked from the category tree.","Migration above; Angular content screens to write recipes with steps, images, and ingredients picked from the category tree.",Medium,svc-recipe,week-37,sprint-19,,,,,,,,,
+SVC-recipe-T2,SVC-recipe,Story,recipe · Step 2 · Ingredient resolver,"h3. Tasks
+* For each ingredient: search in-stock SKUs in its category at the store, choose the smallest pack that covers the scaled quantity, prefer the customer's past brands.
+* Scale quantities by servings.
+
+h3. Definition of done
+""200 g paneer for 4"" resolves to a 200 g pack, and to a 500 g pack when cooking for 8 (if 400 g isn't sold).",Medium,growth,svc-recipe,week-37,sprint-19,build-step,,,,,,,
+SVC-recipe-T2-1,SVC-recipe-T2,Sub-task,"For each ingredient: search in-stock SKUs in its category at the store, choose the smallest pack that covers the scaled quantity, prefer the customer's past brands.","For each ingredient: search in-stock SKUs in its category at the store, choose the smallest pack that covers the scaled quantity, prefer the customer's past brands.",Medium,svc-recipe,week-37,sprint-19,,,,,,,,,
+SVC-recipe-T2-2,SVC-recipe-T2,Sub-task,Scale quantities by servings.,Scale quantities by servings.,Medium,svc-recipe,week-37,sprint-19,,,,,,,,,
+SVC-recipe-T3,SVC-recipe,Story,recipe · Step 3 · Add all to cart,"h3. Tasks
+* One call adds every selected SKU through cart's API, respecting cart limits; reports anything it couldn't add.
+
+h3. Definition of done
+""Add all"" adds every in-stock ingredient and lists the 1 out-of-stock one with a substitute suggestion.
+
+h3. Features delivered
+* CUS-037",Medium,growth,svc-recipe,week-37,sprint-19,build-step,cus-037,,,,,,
+SVC-recipe-T3-1,SVC-recipe-T3,Sub-task,"One call adds every selected SKU through cart's API, respecting cart limits; reports anything it couldn't add.","One call adds every selected SKU through cart's API, respecting cart limits; reports anything it couldn't add.",Medium,svc-recipe,week-37,sprint-19,,,,,,,,,
+SVC-recipe-T4,SVC-recipe,Story,recipe · Step 4 · Recipe search & home rail,"h3. Tasks
+* Publish {{recipe.recipe.published}}; search indexes recipes in a separate index; ""Cook tonight"" rail on home.
+
+h3. Definition of done
+searching ""paneer"" shows the recipe card above the product results.",Medium,growth,svc-recipe,week-37,sprint-19,build-step,,,,,,,
+SVC-recipe-T4-1,SVC-recipe-T4,Sub-task,"Publish recipe.recipe.published; search indexes recipes in a separate index; ""Cook tonight"" rail on home.","Publish {{recipe.recipe.published}}; search indexes recipes in a separate index; ""Cook tonight"" rail on home.",Medium,svc-recipe,week-37,sprint-19,,,,,,,,,
+SVC-recipe-T5,SVC-recipe,Story,recipe · Step 5 · Screens & release,"h3. Tasks
+* Flutter recipe page with servings stepper, ingredient checklist, and ""Add all""; release behind the {{recipes}} flag with 30 launch recipes.
+
+h3. Definition of done
+30 recipes resolve fully at the pilot store.",Medium,growth,svc-recipe,week-37,sprint-19,build-step,,,,,,,
+SVC-recipe-T5-1,SVC-recipe-T5,Sub-task,"Flutter recipe page with servings stepper, ingredient checklist, and ""Add all""; release behind the recipes flag with 30 launch recipes.","Flutter recipe page with servings stepper, ingredient checklist, and ""Add all""; release behind the {{recipes}} flag with 30 launch recipes.",Medium,svc-recipe,week-37,sprint-19,,,,,,,,,
+SVC-analytics,,Epic,Week 38 · analytics-service,"*Decide with data, without slowing down the services.* Every event streams into a separate analytics
+store. Dashboards for GMV, orders, cancellations, and store performance read from there, and an A/B
+testing framework lets the team prove a change works before rolling it out.
+
+*Type:* New domain service
+*Service:* analytics-service
+*Build:* Week 38
+*Owns:* the analytics store, metric definitions, dashboards, experiments and assignments
+*Database:* ClickHouse (or S3 + Athena) for events; PostgreSQL analytics for metric and experiment definitions
+*Depends on:* every service's Kafka events (read only)
+
+Guide: docs/services/analytics.md in the playbook repository (All 26 Services tab).",High,growth,svc-analytics,week-38,sprint-19,,,,,,,,
+SVC-analytics-ADM-018,SVC-analytics,Story,"ADM-018 · Reports: sales, GMV, orders, cancellations","h3. Acceptance criteria
+Given yesterday's events, when an admin opens reports, then GMV, orders, AOV, and cancellation rate by city, store, and category are shown, and they match the order service's totals within 0.1%
+
+Built in: Step 2 · Business reports (SVC-analytics-T2).
+Feature ADM-018 from the functionality catalog.",Medium,growth,svc-analytics,week-38,sprint-19,feature,adm-018,,,,,,
+SVC-analytics-OPS-016,SVC-analytics,Story,"OPS-016 · Store performance dashboard (pick time, fill rate, SLA)","h3. Acceptance criteria
+Given a store, when the manager opens the dashboard, then they see today's pick time, fill rate, on-time %, and orders per hour, refreshed every 5 minutes
+
+Built in: Step 3 · Store dashboard (SVC-analytics-T3).
+Feature OPS-016 from the functionality catalog.",Medium,growth,svc-analytics,week-38,sprint-19,feature,ops-016,,,,,,
+SVC-analytics-PLT-013,SVC-analytics,Story,PLT-013 · A/B testing,"h3. Acceptance criteria
+Given an experiment with 2 variants at 50/50, when users open the app, then each user always gets the same variant, exposures and conversions are logged, and the result page shows the difference with a confidence interval
+
+Built in: Step 4 · A/B testing (SVC-analytics-T4).
+Feature PLT-013 from the functionality catalog.",Medium,growth,svc-analytics,week-38,sprint-19,feature,plt-013,,,,,,
+SVC-analytics-T1,SVC-analytics,Story,analytics · Step 1 · Event pipeline,"h3. Tasks
+* ClickHouse (or S3 + Athena) with the events table; a consumer (or Kafka Connect sink) for every {{grocery.*}} topic.
+* Deduplicate by {{event_id}}; never query service databases for analytics.
+
+h3. Definition of done
+yesterday's order count in ClickHouse equals order-service's count exactly.",Medium,growth,svc-analytics,week-38,sprint-19,build-step,,,,,,,
+SVC-analytics-T1-1,SVC-analytics-T1,Sub-task,ClickHouse (or S3 + Athena) with the events table; a consumer (or Kafka Connect sink) for every grocery.* topic.,ClickHouse (or S3 + Athena) with the events table; a consumer (or Kafka Connect sink) for every {{grocery.*}} topic.,Medium,svc-analytics,week-38,sprint-19,,,,,,,,,
+SVC-analytics-T1-2,SVC-analytics-T1,Sub-task,Deduplicate by event_id; never query service databases for analytics.,Deduplicate by {{event_id}}; never query service databases for analytics.,Medium,svc-analytics,week-38,sprint-19,,,,,,,,,
+SVC-analytics-T2,SVC-analytics,Story,analytics · Step 2 · Business reports,"h3. Tasks
+* Metric definitions in one place (GMV = sum of item value of delivered orders, AOV, cancellation rate).
+* Report API and Angular admin reports with filters and CSV export.
+
+h3. Definition of done
+GMV for a test day matches a hand calculation from the orders table.
+
+h3. Features delivered
+* ADM-018",Medium,growth,svc-analytics,week-38,sprint-19,build-step,adm-018,,,,,,
+SVC-analytics-T2-1,SVC-analytics-T2,Sub-task,"Metric definitions in one place (GMV = sum of item value of delivered orders, AOV, cancellation rate).","Metric definitions in one place (GMV = sum of item value of delivered orders, AOV, cancellation rate).",Medium,svc-analytics,week-38,sprint-19,,,,,,,,,
+SVC-analytics-T2-2,SVC-analytics-T2,Sub-task,Report API and Angular admin reports with filters and CSV export.,Report API and Angular admin reports with filters and CSV export.,Medium,svc-analytics,week-38,sprint-19,,,,,,,,,
+SVC-analytics-T3,SVC-analytics,Story,analytics · Step 3 · Store dashboard,"h3. Tasks
+* Pick time (placed → packed), fill rate (lines delivered / lines ordered), on-time %, orders per hour, per store.
+
+h3. Definition of done
+the dashboard refreshes every 5 minutes and matches fulfillment's own numbers.
+
+h3. Features delivered
+* OPS-016",Medium,growth,svc-analytics,week-38,sprint-19,build-step,ops-016,,,,,,
+SVC-analytics-T3-1,SVC-analytics-T3,Sub-task,"Pick time (placed → packed), fill rate (lines delivered / lines ordered), on-time %, orders per hour, per store.","Pick time (placed → packed), fill rate (lines delivered / lines ordered), on-time %, orders per hour, per store.",Medium,svc-analytics,week-38,sprint-19,,,,,,,,,
+SVC-analytics-T4,SVC-analytics,Story,analytics · Step 4 · A/B testing,"h3. Tasks
+* Deterministic assignment: hash(user id + experiment key) → bucket 0–99 → variant by weight.
+* Exposure logging, and a result page: conversion per variant with a 95% confidence interval.
+
+h3. Definition of done
+a user gets the same variant on every device and session, and the result page shows the reco experiment from Week 35.
+
+h3. Features delivered
+* PLT-013",Medium,growth,svc-analytics,week-38,sprint-19,build-step,plt-013,,,,,,
+SVC-analytics-T4-1,SVC-analytics-T4,Sub-task,Deterministic assignment: hash(user id + experiment key) → bucket 0–99 → variant by weight.,Deterministic assignment: hash(user id + experiment key) → bucket 0–99 → variant by weight.,Medium,svc-analytics,week-38,sprint-19,,,,,,,,,
+SVC-analytics-T4-2,SVC-analytics-T4,Sub-task,"Exposure logging, and a result page: conversion per variant with a 95% confidence interval.","Exposure logging, and a result page: conversion per variant with a 95% confidence interval.",Medium,svc-analytics,week-38,sprint-19,,,,,,,,,
+SVC-analytics-T5,SVC-analytics,Story,analytics · Step 5 · Release,"h3. Tasks
+* Grafana or Angular dashboards for leadership; data retention and PII rules (no phone numbers in analytics).
+
+h3. Definition of done
+the weekly business review uses these dashboards instead of spreadsheets.",Medium,growth,svc-analytics,week-38,sprint-19,build-step,,,,,,,
+SVC-analytics-T5-1,SVC-analytics-T5,Sub-task,Grafana or Angular dashboards for leadership; data retention and PII rules (no phone numbers in analytics).,Grafana or Angular dashboards for leadership; data retention and PII rules (no phone numbers in analytics).,Medium,svc-analytics,week-38,sprint-19,,,,,,,,,
+SVC-assistant,,Epic,Weeks 39–40 · assistant-service,"*An AI shopping assistant.* ""Get me everything for paneer butter masala for 4"" or ""reorder my usual
+monthly ration"" becomes a cart. The assistant is a large language model with *tools*: it can search,
+read past orders, and add to the cart, but it can *only add SKUs that search returned*, and the customer
+always confirms.
+
+*Type:* New domain service
+*Service:* assistant-service
+*Build:* Weeks 39–40
+*Owns:* conversations, tool-call logs, safety settings, evaluation sets
+*Database:* PostgreSQL assistant
+*Depends on:* an LLM API with tool use (for example Claude through the Anthropic API), search, recipe, cart, order, support
+
+Guide: docs/services/assistant.md in the playbook repository (All 26 Services tab).",High,growth,svc-assistant,week-39,sprint-20,,,,,,,,
+SVC-assistant-NEW-AST-01,SVC-assistant,Story,NEW-AST-01 · Chat to build a cart,"h3. Acceptance criteria
+Given ""ingredients for paneer butter masala for 4"", when the customer sends it, then the assistant proposes in-stock items at their store with quantities and prices, and nothing is added until they tap ""Add to cart""
+
+Built in: Step 2 · Build a cart from a request (SVC-assistant-T2).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-assistant,week-39,sprint-20,feature,new-ast-01,,,,,,
+SVC-assistant-NEW-AST-02,SVC-assistant,Story,"NEW-AST-02 · Reorder ""my usual""","h3. Acceptance criteria
+Given a customer with past orders, when they ask for ""my usual monthly ration"", then the assistant proposes their most-repeated items in their usual quantities, marking anything out of stock
+
+Built in: Step 3 · ""My usual"" and order help (SVC-assistant-T3).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-assistant,week-39,sprint-20,feature,new-ast-02,,,,,,
+SVC-assistant-NEW-AST-03,SVC-assistant,Story,NEW-AST-03 · Order help,"h3. Acceptance criteria
+Given an order, when the customer asks ""where is my order?"" or ""the milk was spoilt"", then the assistant answers from the order's real status, or starts a claim through returns for the customer to confirm
+
+Built in: Step 3 · ""My usual"" and order help (SVC-assistant-T3).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-assistant,week-39,sprint-20,feature,new-ast-03,,,,,,
+SVC-assistant-NEW-AST-04,SVC-assistant,Story,NEW-AST-04 · Safe answers and hand-off,"h3. Acceptance criteria
+Given a question outside shopping, a medical or legal question, or an upset customer, when the assistant can't help safely, then it says so and offers a human agent through support
+
+Built in: Step 4 · Safety, hand-off & cost limits (SVC-assistant-T4).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-assistant,week-39,sprint-20,feature,new-ast-04,,,,,,
+SVC-assistant-T1,SVC-assistant,Story,"assistant · Step 1 · Service, model client & tool loop","h3. Tasks
+* Copy {{service-template}}; an LLM client behind an {{AssistantModel}} port; system prompt with the rules below.
+* Tool loop: send the conversation and tool definitions, run the tools the model asks for, return results, repeat until it answers.
+* Log every turn and tool call with tokens and latency.
+
+h3. Definition of done
+a scripted conversation calls {{search_products}} and returns an answer, with every call logged.",Medium,growth,svc-assistant,week-39,sprint-20,build-step,,,,,,,
+SVC-assistant-T1-1,SVC-assistant-T1,Sub-task,Copy service-template; an LLM client behind an AssistantModel port; system prompt with the rules below.,Copy {{service-template}}; an LLM client behind an {{AssistantModel}} port; system prompt with the rules below.,Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T1-2,SVC-assistant-T1,Sub-task,"Tool loop: send the conversation and tool definitions, run the tools the model asks for, return results, repeat until it answers.","Tool loop: send the conversation and tool definitions, run the tools the model asks for, return results, repeat until it answers.",Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T1-3,SVC-assistant-T1,Sub-task,Log every turn and tool call with tokens and latency.,Log every turn and tool call with tokens and latency.,Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T2,SVC-assistant,Story,assistant · Step 2 · Build a cart from a request,"h3. Tasks
+* Tools: {{search_products}}, {{get_recipe}}, {{propose_cart}}; the server rejects any proposed SKU not returned by search in this conversation.
+* Proposal card in the app; nothing reaches the cart until the customer taps ""Add to cart"".
+
+h3. Definition of done
+""paneer butter masala for 4"" produces an in-stock proposal, and a made-up SKU id in a proposal is rejected by the server.
+
+h3. Features delivered
+* NEW-AST-01",Medium,growth,svc-assistant,week-39,sprint-20,build-step,new-ast-01,,,,,,
+SVC-assistant-T2-1,SVC-assistant-T2,Sub-task,"Tools: search_products, get_recipe, propose_cart; the server rejects any proposed SKU not returned by search in this conversation.","Tools: {{search_products}}, {{get_recipe}}, {{propose_cart}}; the server rejects any proposed SKU not returned by search in this conversation.",Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T2-2,SVC-assistant-T2,Sub-task,"Proposal card in the app; nothing reaches the cart until the customer taps ""Add to cart"".","Proposal card in the app; nothing reaches the cart until the customer taps ""Add to cart"".",Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T3,SVC-assistant,Story,"assistant · Step 3 · ""My usual"" and order help","h3. Tasks
+* {{get_past_orders}} and {{get_order_status}}, scoped to the signed-in user by the server (never by the model).
+* {{start_claim}} creates a draft claim the customer confirms.
+
+h3. Definition of done
+asking about another user's order id returns ""not found"", and a spoilt-milk complaint creates a draft claim.
+
+h3. Features delivered
+* NEW-AST-02
+* NEW-AST-03",Medium,growth,svc-assistant,week-39,sprint-20,build-step,new-ast-02,new-ast-03,,,,,
+SVC-assistant-T3-1,SVC-assistant-T3,Sub-task,"get_past_orders and get_order_status, scoped to the signed-in user by the server (never by the model).","{{get_past_orders}} and {{get_order_status}}, scoped to the signed-in user by the server (never by the model).",Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T3-2,SVC-assistant-T3,Sub-task,start_claim creates a draft claim the customer confirms.,{{start_claim}} creates a draft claim the customer confirms.,Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T4,SVC-assistant,Story,"assistant · Step 4 · Safety, hand-off & cost limits","h3. Tasks
+* Refuse out-of-scope and unsafe requests politely; {{handoff_to_human}} to support with a summary.
+* Limits: messages per user per day, max tool calls per turn, max tokens per conversation.
+
+h3. Definition of done
+a medical question gets a safe refusal with a hand-off offer, and a user over the daily limit is told so.
+
+h3. Features delivered
+* NEW-AST-04",Medium,growth,svc-assistant,week-39,sprint-20,build-step,new-ast-04,,,,,,
+SVC-assistant-T4-1,SVC-assistant-T4,Sub-task,Refuse out-of-scope and unsafe requests politely; handoff_to_human to support with a summary.,Refuse out-of-scope and unsafe requests politely; {{handoff_to_human}} to support with a summary.,Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T4-2,SVC-assistant-T4,Sub-task,"Limits: messages per user per day, max tool calls per turn, max tokens per conversation.","Limits: messages per user per day, max tool calls per turn, max tokens per conversation.",Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T5,SVC-assistant,Story,assistant · Step 5 · Evaluation set,"h3. Tasks
+* 100 real-style requests with expected outcomes (right items, no invented SKUs, correct refusals); run on every prompt or model change.
+* Track cost per conversation and cart conversion.
+
+h3. Definition of done
+the evaluation set passes at the agreed threshold and runs in CI.",Medium,growth,svc-assistant,week-39,sprint-20,build-step,,,,,,,
+SVC-assistant-T5-1,SVC-assistant-T5,Sub-task,"100 real-style requests with expected outcomes (right items, no invented SKUs, correct refusals); run on every prompt or model change.","100 real-style requests with expected outcomes (right items, no invented SKUs, correct refusals); run on every prompt or model change.",Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T5-2,SVC-assistant-T5,Sub-task,Track cost per conversation and cart conversion.,Track cost per conversation and cart conversion.,Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-assistant-T6,SVC-assistant,Story,assistant · Step 6 · Screens & release,"h3. Tasks
+* Flutter chat screen with streaming replies and proposal cards; release to 5% behind the {{assistant}} flag.
+
+h3. Definition of done
+the 5% cohort uses it for a week with no invented products and cost per conversation within budget.",Medium,growth,svc-assistant,week-39,sprint-20,build-step,,,,,,,
+SVC-assistant-T6-1,SVC-assistant-T6,Sub-task,Flutter chat screen with streaming replies and proposal cards; release to 5% behind the assistant flag.,Flutter chat screen with streaming replies and proposal cards; release to 5% behind the {{assistant}} flag.,Medium,svc-assistant,week-39,sprint-20,,,,,,,,,
+SVC-bff,,Epic,"Week 41 · BFFs: bff-web, bff-mobile, bff-admin","*One API per kind of app.* A backend-for-frontend combines several service calls into one response shaped
+for one screen. The mobile home screen goes from 8 calls to 1, which matters on a slow 4G connection.
+BFFs own *no data*: they only call services and combine the answers.
+
+*Type:* Edge (3 services)
+*Service:* bff-web, bff-mobile, bff-admin
+*Build:* Week 41
+*Owns:* nothing (no database); screen-shaped endpoints and short-lived caches
+*Database:* none (Redis cache only)
+*Depends on:* the services each screen needs; the gateway routes app traffic to its BFF
+
+Guide: docs/services/bff.md in the playbook repository (All 26 Services tab).",High,growth,svc-bff,week-41,sprint-21,,,,,,,,
+SVC-bff-NEW-BFF-01,SVC-bff,Story,"NEW-BFF-01 · Mobile screen APIs (home, product page, cart)","h3. Acceptance criteria
+Given the Flutter app, when it opens home, then one call returns banners, rails, deals, and the cart badge, in under 300 ms at p95
+
+Built in: Step 2 · bff-mobile (SVC-bff-T2).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-bff,week-41,sprint-21,feature,new-bff-01,,,,,,
+SVC-bff-NEW-BFF-02,SVC-bff,Story,NEW-BFF-02 · Web screen APIs with server-side rendering support,"h3. Acceptance criteria
+Given the Angular site, when a product page is rendered on the server, then one call returns everything the page needs, including SEO fields
+
+Built in: Step 3 · bff-web (SVC-bff-T3).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-bff,week-41,sprint-21,feature,new-bff-02,,,,,,
+SVC-bff-NEW-BFF-03,SVC-bff,Story,NEW-BFF-03 · Admin aggregation,"h3. Acceptance criteria
+Given the admin console order screen, when it opens an order, then one call returns the order, payment, delivery, fulfillment, and support tickets together
+
+Built in: Step 4 · bff-admin (SVC-bff-T4).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-bff,week-41,sprint-21,feature,new-bff-03,,,,,,
+SVC-bff-NEW-BFF-04,SVC-bff,Story,NEW-BFF-04 · Partial failure,"h3. Acceptance criteria
+Given one downstream service is slow or down, when a screen is requested, then the BFF returns the rest of the screen with that section marked unavailable, instead of an error
+
+Built in: Step 1 · BFF template (SVC-bff-T1).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-bff,week-41,sprint-21,feature,new-bff-04,,,,,,
+SVC-bff-T1,SVC-bff,Story,bff · Step 1 · BFF template,"h3. Tasks
+* A {{bff-template}} from {{service-template}} without a database: virtual-thread HTTP clients, timeouts, circuit breakers, JWT pass-through.
+* Structured concurrency to call services in parallel.
+
+h3. Definition of done
+with one downstream service stopped, the template's demo endpoint returns 200 with that section marked unavailable.
+
+h3. Features delivered
+* NEW-BFF-04",Medium,growth,svc-bff,week-41,sprint-21,build-step,new-bff-04,,,,,,
+SVC-bff-T1-1,SVC-bff-T1,Sub-task,"A bff-template from service-template without a database: virtual-thread HTTP clients, timeouts, circuit breakers, JWT pass-through.","A {{bff-template}} from {{service-template}} without a database: virtual-thread HTTP clients, timeouts, circuit breakers, JWT pass-through.",Medium,svc-bff,week-41,sprint-21,,,,,,,,,
+SVC-bff-T1-2,SVC-bff-T1,Sub-task,Structured concurrency to call services in parallel.,Structured concurrency to call services in parallel.,Medium,svc-bff,week-41,sprint-21,,,,,,,,,
+SVC-bff-T2,SVC-bff,Story,bff · Step 2 · bff-mobile,"h3. Tasks
+* Home, product page, cart, and order screens; response shapes agreed with the Flutter team; ETag caching.
+
+h3. Definition of done
+the home screen makes 1 call instead of 8, and p95 latency is under 300 ms on staging.
+
+h3. Features delivered
+* NEW-BFF-01",Medium,growth,svc-bff,week-41,sprint-21,build-step,new-bff-01,,,,,,
+SVC-bff-T2-1,SVC-bff-T2,Sub-task,"Home, product page, cart, and order screens; response shapes agreed with the Flutter team; ETag caching.","Home, product page, cart, and order screens; response shapes agreed with the Flutter team; ETag caching.",Medium,svc-bff,week-41,sprint-21,,,,,,,,,
+SVC-bff-T3,SVC-bff,Story,bff · Step 3 · bff-web,"h3. Tasks
+* Home, category, and product endpoints with SEO fields for Angular server-side rendering.
+
+h3. Definition of done
+a server-rendered product page needs exactly one backend call.
+
+h3. Features delivered
+* NEW-BFF-02",Medium,growth,svc-bff,week-41,sprint-21,build-step,new-bff-02,,,,,,
+SVC-bff-T3-1,SVC-bff-T3,Sub-task,"Home, category, and product endpoints with SEO fields for Angular server-side rendering.","Home, category, and product endpoints with SEO fields for Angular server-side rendering.",Medium,svc-bff,week-41,sprint-21,,,,,,,,,
+SVC-bff-T4,SVC-bff,Story,bff · Step 4 · bff-admin,"h3. Tasks
+* Order 360 view and live store view for the console; role checks stay in the services.
+
+h3. Definition of done
+the order screen in the console loads in one call and shows tickets and refunds next to the order.
+
+h3. Features delivered
+* NEW-BFF-03",Medium,growth,svc-bff,week-41,sprint-21,build-step,new-bff-03,,,,,,
+SVC-bff-T4-1,SVC-bff-T4,Sub-task,Order 360 view and live store view for the console; role checks stay in the services.,Order 360 view and live store view for the console; role checks stay in the services.,Medium,svc-bff,week-41,sprint-21,,,,,,,,,
+SVC-bff-T5,SVC-bff,Story,bff · Step 5 · Switch the apps,"h3. Tasks
+* Gateway routes {{/mobile/*}}, {{/web/*}}, {{/admin/**}} to the BFFs; apps move screen by screen behind flags; old direct calls stay working until every app version in use has moved.
+
+h3. Definition of done
+the newest app versions use only BFF endpoints for the migrated screens, and older versions still work.",Medium,growth,svc-bff,week-41,sprint-21,build-step,,,,,,,
+SVC-bff-T5-1,SVC-bff-T5,Sub-task,"Gateway routes /mobile/, /web/, /admin/ to the BFFs; apps move screen by screen behind flags; old direct calls stay working until every app version in use has moved.","Gateway routes {{/mobile/*}}, {{/web/*}}, {{/admin/**}} to the BFFs; apps move screen by screen behind flags; old direct calls stay working until every app version in use has moved.",Medium,svc-bff,week-41,sprint-21,,,,,,,,,
+TH-b2b-ads,,Epic,Week 42 · B2B & ads,"*Two new ways to earn.* Businesses (offices, cafés, small restaurants) buy in bulk with GST invoices and
+credit terms. Sellers and brands pay for sponsored placements in search and on product pages.
+
+*Type:* Growth theme (extends MVP and new services)
+*Service:* identity-service, pricing-service, payment-service, promotion-service, search-service
+*Build:* Week 42
+*Owns:* nothing new; adds business accounts, quantity pricing, credit terms, and ads
+*Database:* the owning services' databases (new migrations only)
+*Depends on:* settlement (business invoices), wallet-ledger (credit balances), analytics (ad reporting)
+
+Guide: docs/services/theme-b2b-ads.md in the playbook repository (All 26 Services tab).",High,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,
+TH-b2b-ads-CUS-160,TH-b2b-ads,Story,"CUS-160 · Business account with a GSTIN, and GST input-credit invoices","h3. Acceptance criteria
+Given a customer adds a verified GSTIN, when they order as the business, then the invoice carries the business name and GSTIN so they can claim input tax credit
+
+Built in: Step 1 · Business accounts (TH-b2b-ads-T1).
+Feature CUS-160 from the functionality catalog.",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,feature,cus-160,,,
+TH-b2b-ads-CUS-161,TH-b2b-ads,Story,CUS-161 · Bulk orders with quantity pricing,"h3. Acceptance criteria
+Given quantity slabs for a SKU (1–9, 10–49, 50+), when a business orders 60, then the 50+ price applies and the per-SKU limit for consumers doesn't
+
+Built in: Step 2 · Quantity pricing (TH-b2b-ads-T2).
+Feature CUS-161 from the functionality catalog.",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,feature,cus-161,,,
+TH-b2b-ads-CUS-162,TH-b2b-ads,Story,CUS-162 · Credit terms / pay by invoice,"h3. Acceptance criteria
+Given an approved business with a ₹50,000 limit and 15-day terms, when they choose ""pay by invoice"", then the order is placed without upfront payment, the limit is reduced, and reminders go out before the due date
+
+Built in: Step 3 · Credit terms (TH-b2b-ads-T3).
+Feature CUS-162 from the functionality catalog.",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,feature,cus-162,,,
+TH-b2b-ads-SEL-015,TH-b2b-ads,Story,SEL-015 · Sponsored products / ads,"h3. Acceptance criteria
+Given a seller's campaign with a daily budget and a bid, when a matching search runs, then the product can appear in a labelled ""Ad"" slot, ranked by relevance × bid, and clicks are charged against the budget
+
+Built in: Step 4 · Sponsored products (TH-b2b-ads-T4).
+Feature SEL-015 from the functionality catalog.",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,feature,sel-015,,,
+TH-b2b-ads-T1,TH-b2b-ads,Story,b2b-ads · Step 1 · Business accounts,"h3. Tasks
+* identity: {{business_profile}} (legal name, GSTIN verified by API, billing address); a user can switch between personal and business.
+* Invoices use the business GSTIN (settlement's invoice generator reads it).
+
+h3. Definition of done
+a business order's invoice shows the business name and GSTIN.
+
+h3. Features delivered
+* CUS-160",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,build-step,cus-160,,,
+TH-b2b-ads-T1-1,TH-b2b-ads-T1,Sub-task,"identity: business_profile (legal name, GSTIN verified by API, billing address); a user can switch between personal and business.","identity: {{business_profile}} (legal name, GSTIN verified by API, billing address); a user can switch between personal and business.",Medium,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,,
+TH-b2b-ads-T1-2,TH-b2b-ads-T1,Sub-task,Invoices use the business GSTIN (settlement's invoice generator reads it).,Invoices use the business GSTIN (settlement's invoice generator reads it).,Medium,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,,
+TH-b2b-ads-T2,TH-b2b-ads,Story,b2b-ads · Step 2 · Quantity pricing,"h3. Tasks
+* pricing: {{quantity_slab}} per SKU and channel (B2B); quote picks the slab; B2B carts get higher per-SKU limits.
+
+h3. Definition of done
+60 units price at the 50+ slab in the quote, and a consumer account still can't buy 60.
+
+h3. Features delivered
+* CUS-161",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,build-step,cus-161,,,
+TH-b2b-ads-T2-1,TH-b2b-ads-T2,Sub-task,pricing: quantity_slab per SKU and channel (B2B); quote picks the slab; B2B carts get higher per-SKU limits.,pricing: {{quantity_slab}} per SKU and channel (B2B); quote picks the slab; B2B carts get higher per-SKU limits.,Medium,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,,
+TH-b2b-ads-T3,TH-b2b-ads,Story,b2b-ads · Step 3 · Credit terms,"h3. Tasks
+* payment: a {{PAY_BY_INVOICE}} method for approved businesses; credit limit and due dates in the ledger; reminders; block new orders when overdue.
+
+h3. Definition of done
+an order on credit reduces the available limit, and an overdue account can't place another credit order.
+
+h3. Features delivered
+* CUS-162",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,build-step,cus-162,,,
+TH-b2b-ads-T3-1,TH-b2b-ads-T3,Sub-task,payment: a PAY_BY_INVOICE method for approved businesses; credit limit and due dates in the ledger; reminders; block new orders when overdue.,payment: a {{PAY_BY_INVOICE}} method for approved businesses; credit limit and due dates in the ledger; reminders; block new orders when overdue.,Medium,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,,
+TH-b2b-ads-T4,TH-b2b-ads,Story,b2b-ads · Step 4 · Sponsored products,"h3. Tasks
+* promotion: ad campaigns (budget, bid, keywords or categories); search adds labelled ad slots ranked by relevance × bid.
+* Charge per click from the seller's ledger account; stop when the daily budget runs out.
+
+h3. Definition of done
+an ad stops showing once its daily budget is spent, and every ad slot is labelled ""Ad"".
+
+h3. Features delivered
+* SEL-015",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,build-step,sel-015,,,
+TH-b2b-ads-T4-1,TH-b2b-ads-T4,Sub-task,"promotion: ad campaigns (budget, bid, keywords or categories); search adds labelled ad slots ranked by relevance × bid.","promotion: ad campaigns (budget, bid, keywords or categories); search adds labelled ad slots ranked by relevance × bid.",Medium,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,,
+TH-b2b-ads-T4-2,TH-b2b-ads-T4,Sub-task,Charge per click from the seller's ledger account; stop when the daily budget runs out.,Charge per click from the seller's ledger account; stop when the daily budget runs out.,Medium,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,,
+TH-b2b-ads-T5,TH-b2b-ads,Story,b2b-ads · Step 5 · Screens & release,"h3. Tasks
+* Business account switch and credit statement in web and app; seller-portal ad campaign screens with reports.
+* Pilot with 10 businesses and 5 advertisers behind flags.
+
+h3. Definition of done
+pilot businesses order on credit and pilot advertisers see clicks and spend that match their ledger.",Medium,growth,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,build-step,,,,
+TH-b2b-ads-T5-1,TH-b2b-ads-T5,Sub-task,Business account switch and credit statement in web and app; seller-portal ad campaign screens with reports.,Business account switch and credit statement in web and app; seller-portal ad campaign screens with reports.,Medium,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,,
+TH-b2b-ads-T5-2,TH-b2b-ads-T5,Sub-task,Pilot with 10 businesses and 5 advertisers behind flags.,Pilot with 10 businesses and 5 advertisers behind flags.,Medium,svc-identity,svc-pricing,svc-payment,svc-promotion,week-42,sprint-21,,,,,,
+TH-localisation-fraud,,Epic,Week 43 · Localisation & fraud,"*Reach more people, and protect the business from abuse.* The apps and web learn Hindi and regional
+languages, an accessibility audit fixes what blocks people from using them, and fraud rules stop coupon
+abuse, COD refusals, and fake accounts.
+
+*Type:* Growth theme (extends MVP and new services)
+*Service:* all apps, identity-service, promotion-service
+*Build:* Week 43
+*Owns:* nothing new; adds translations, accessibility fixes, and risk rules
+*Database:* identity and promotion databases (new migrations only)
+*Depends on:* analytics (risk signals), payment (COD controls)
+
+Guide: docs/services/theme-localisation-fraud.md in the playbook repository (All 26 Services tab).",High,growth,svc-identity,svc-promotion,week-43,sprint-22,,,,,,,
+TH-localisation-fraud-PLT-012,TH-localisation-fraud,Story,PLT-012 · Localisation infrastructure (i18n),"h3. Acceptance criteria
+Given the apps, when a string is added, then it goes into a translation file (ARB for Flutter, {{$localize}} for Angular), and CI fails if any language is missing a key
+
+Built in: Step 1 · i18n infrastructure (TH-localisation-fraud-T1).
+Feature PLT-012 from the functionality catalog.",Medium,growth,svc-identity,svc-promotion,week-43,sprint-22,feature,plt-012,,,,,
+TH-localisation-fraud-CUS-012,TH-localisation-fraud,Story,"CUS-012 · Choose language (English, Hindi, regional)","h3. Acceptance criteria
+Given a customer picks Hindi, when they use the app, then all screens, notifications, and product names (where translated) appear in Hindi, falling back to English
+
+Built in: Step 2 · Languages (TH-localisation-fraud-T2).
+Feature CUS-012 from the functionality catalog.",Medium,growth,svc-identity,svc-promotion,week-43,sprint-22,feature,cus-012,,,,,
+TH-localisation-fraud-ADM-023,TH-localisation-fraud,Story,"ADM-023 · Fraud and risk rules (COD abuse, coupon abuse, fake accounts)","h3. Acceptance criteria
+Given rules (COD refusal rate, coupons per device, accounts per device, order velocity), when an action breaks a rule, then it is blocked or flagged, and ops can review and override
+
+Built in: Step 4 · Fraud & risk rules (TH-localisation-fraud-T4).
+Feature ADM-023 from the functionality catalog.",Medium,growth,svc-identity,svc-promotion,week-43,sprint-22,feature,adm-023,,,,,
+TH-localisation-fraud-T1,TH-localisation-fraud,Story,localisation-fraud · Step 1 · i18n infrastructure,"h3. Tasks
+* Flutter {{intl}} + ARB files; Angular {{$localize}}; backend message templates per locale; CI check for missing keys.
+
+h3. Definition of done
+CI fails a PR that adds an English string without the Hindi key.
+
+h3. Features delivered
+* PLT-012",Medium,growth,svc-identity,svc-promotion,week-43,sprint-22,build-step,plt-012,,,,,
+TH-localisation-fraud-T1-1,TH-localisation-fraud-T1,Sub-task,Flutter intl + ARB files; Angular $localize; backend message templates per locale; CI check for missing keys.,Flutter {{intl}} + ARB files; Angular {{$localize}}; backend message templates per locale; CI check for missing keys.,Medium,svc-identity,svc-promotion,week-43,sprint-22,,,,,,,,
+TH-localisation-fraud-T2,TH-localisation-fraud,Story,localisation-fraud · Step 2 · Languages,"h3. Tasks
+* Hindi first, then one regional language per launch city; product name translations in catalog (optional per SKU).
+* Language picker; notifications use the user's language.
+
+h3. Definition of done
+a Hindi user sees Hindi screens and receives Hindi notifications.
+
+h3. Features delivered
+* CUS-012",Medium,growth,svc-identity,svc-promotion,week-43,sprint-22,build-step,cus-012,,,,,
+TH-localisation-fraud-T2-1,TH-localisation-fraud-T2,Sub-task,"Hindi first, then one regional language per launch city; product name translations in catalog (optional per SKU).","Hindi first, then one regional language per launch city; product name translations in catalog (optional per SKU).",Medium,svc-identity,svc-promotion,week-43,sprint-22,,,,,,,,
+TH-localisation-fraud-T2-2,TH-localisation-fraud-T2,Sub-task,Language picker; notifications use the user's language.,Language picker; notifications use the user's language.,Medium,svc-identity,svc-promotion,week-43,sprint-22,,,,,,,,
+TH-localisation-fraud-T3,TH-localisation-fraud,Story,localisation-fraud · Step 3 · Accessibility audit,"h3. Tasks
+* Screen readers (TalkBack, VoiceOver), contrast, tap target sizes, text scaling to 200%; fix every blocker.
+
+h3. Definition of done
+a TalkBack user can search, add to cart, and check out without help.",Medium,growth,svc-identity,svc-promotion,week-43,sprint-22,build-step,,,,,,
+TH-localisation-fraud-T3-1,TH-localisation-fraud-T3,Sub-task,"Screen readers (TalkBack, VoiceOver), contrast, tap target sizes, text scaling to 200%; fix every blocker.","Screen readers (TalkBack, VoiceOver), contrast, tap target sizes, text scaling to 200%; fix every blocker.",Medium,svc-identity,svc-promotion,week-43,sprint-22,,,,,,,,
+TH-localisation-fraud-T4,TH-localisation-fraud,Story,localisation-fraud · Step 4 · Fraud & risk rules,"h3. Tasks
+* Device fingerprint on login and checkout; rules engine with block / flag / step-up actions; ops review queue.
+* Rules: COD off after 2 refusals, one new-user coupon per device, max accounts per device, order velocity.
+
+h3. Definition of done
+a second new account on the same device can't use the new-user coupon, and the attempt appears in the review queue.
+
+h3. Features delivered
+* ADM-023",Medium,growth,svc-identity,svc-promotion,week-43,sprint-22,build-step,adm-023,,,,,
+TH-localisation-fraud-T4-1,TH-localisation-fraud-T4,Sub-task,Device fingerprint on login and checkout; rules engine with block / flag / step-up actions; ops review queue.,Device fingerprint on login and checkout; rules engine with block / flag / step-up actions; ops review queue.,Medium,svc-identity,svc-promotion,week-43,sprint-22,,,,,,,,
+TH-localisation-fraud-T4-2,TH-localisation-fraud-T4,Sub-task,"Rules: COD off after 2 refusals, one new-user coupon per device, max accounts per device, order velocity.","Rules: COD off after 2 refusals, one new-user coupon per device, max accounts per device, order velocity.",Medium,svc-identity,svc-promotion,week-43,sprint-22,,,,,,,,
+TH-localisation-fraud-T5,TH-localisation-fraud,Story,localisation-fraud · Step 5 · Release,"h3. Tasks
+* Release languages per city behind flags; tune fraud rules on a week of shadow mode (flag only) before blocking.
+
+h3. Definition of done
+shadow-mode results are reviewed and the false-positive rate is acceptable before blocking is turned on.",Medium,growth,svc-identity,svc-promotion,week-43,sprint-22,build-step,,,,,,
+TH-localisation-fraud-T5-1,TH-localisation-fraud-T5,Sub-task,Release languages per city behind flags; tune fraud rules on a week of shadow mode (flag only) before blocking.,Release languages per city behind flags; tune fraud rules on a week of shadow mode (flag only) before blocking.,Medium,svc-identity,svc-promotion,week-43,sprint-22,,,,,,,,
+TH-multi-city,,Epic,Week 44 · Multi-city scale-out,"*From one city to many.* Opening new cities and many more stores means partitioning data by city or
+store, read replicas for browsing, per-city configuration, and proving you can survive losing a whole
+region.
+
+*Type:* Growth theme (all services)
+*Service:* all services, infrastructure
+*Build:* Week 44
+*Owns:* nothing new; changes how data and traffic are spread
+*Database:* all (partitioning, replicas)
+*Depends on:* analytics (capacity planning), infrastructure as code (Terraform, Helm)
+
+Guide: docs/services/theme-multi-city.md in the playbook repository (All 26 Services tab).",High,growth,svc-platform,week-44,sprint-22,,,,,,,,
+TH-multi-city-NEW-MC-01,TH-multi-city,Story,NEW-MC-01 · Launch a new city from configuration,"h3. Acceptance criteria
+Given a new city's stores, zones, prices, and catalog range, when ops runs the city launch checklist, then the city goes live with no code change
+
+Built in: Step 1 · City as configuration (TH-multi-city-T1).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-platform,week-44,sprint-22,feature,new-mc-01,,,,,,
+TH-multi-city-NEW-MC-02,TH-multi-city,Story,NEW-MC-02 · Data partitioning and read replicas,"h3. Acceptance criteria
+Given 10× the current orders, when load-tested, then browse traffic is served from read replicas and the largest tables are partitioned by city or month, with p95 latency within targets
+
+Built in: Step 2 · Partitioning & replicas (TH-multi-city-T2).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-platform,week-44,sprint-22,feature,new-mc-02,,,,,,
+TH-multi-city-NEW-MC-03,TH-multi-city,Story,NEW-MC-03 · Disaster recovery,"h3. Acceptance criteria
+Given the primary region is lost, when the DR runbook is followed, then the platform is serving orders from the second region within the agreed recovery time, with data loss within the agreed recovery point
+
+Built in: Step 4 · Disaster recovery drill (TH-multi-city-T4).
+Proposed feature: add it to the functionality catalog if you adopt it.",Medium,growth,svc-platform,week-44,sprint-22,feature,new-mc-03,,,,,,
+TH-multi-city-T1,TH-multi-city,Story,multi-city · Step 1 · City as configuration,"h3. Tasks
+* City entity in serviceability (timezone, tax state, launch status); per-city settings for fees, slots, and payment methods.
+* A city launch checklist in the console.
+
+h3. Definition of done
+a test city is launched on staging from the console alone.
+
+h3. Features delivered
+* NEW-MC-01",Medium,growth,svc-platform,week-44,sprint-22,build-step,new-mc-01,,,,,,
+TH-multi-city-T1-1,TH-multi-city-T1,Sub-task,"City entity in serviceability (timezone, tax state, launch status); per-city settings for fees, slots, and payment methods.","City entity in serviceability (timezone, tax state, launch status); per-city settings for fees, slots, and payment methods.",Medium,svc-platform,week-44,sprint-22,,,,,,,,,
+TH-multi-city-T1-2,TH-multi-city-T1,Sub-task,A city launch checklist in the console.,A city launch checklist in the console.,Medium,svc-platform,week-44,sprint-22,,,,,,,,,
+TH-multi-city-T2,TH-multi-city,Story,multi-city · Step 2 · Partitioning & replicas,"h3. Tasks
+* Partition the biggest tables (orders, order lines, stock movements, ledger postings) by month with PostgreSQL declarative partitioning; Kafka keys by store id.
+* Read replicas for catalog, pricing, and search-heavy reads; route read-only transactions to replicas.
+
+h3. Definition of done
+a k6 test at 10× current load meets p95 targets with browse reads on replicas.
+
+h3. Features delivered
+* NEW-MC-02",Medium,growth,svc-platform,week-44,sprint-22,build-step,new-mc-02,,,,,,
+TH-multi-city-T2-1,TH-multi-city-T2,Sub-task,"Partition the biggest tables (orders, order lines, stock movements, ledger postings) by month with PostgreSQL declarative partitioning; Kafka keys by store id.","Partition the biggest tables (orders, order lines, stock movements, ledger postings) by month with PostgreSQL declarative partitioning; Kafka keys by store id.",Medium,svc-platform,week-44,sprint-22,,,,,,,,,
+TH-multi-city-T2-2,TH-multi-city-T2,Sub-task,"Read replicas for catalog, pricing, and search-heavy reads; route read-only transactions to replicas.","Read replicas for catalog, pricing, and search-heavy reads; route read-only transactions to replicas.",Medium,svc-platform,week-44,sprint-22,,,,,,,,,
+TH-multi-city-T3,TH-multi-city,Story,multi-city · Step 3 · Capacity & cost,"h3. Tasks
+* Per-service capacity model from analytics (requests per order × orders); autoscaling limits per city peak; cost dashboard per city.
+
+h3. Definition of done
+every service has documented min/max replicas and a cost per 1,000 orders.",Medium,growth,svc-platform,week-44,sprint-22,build-step,,,,,,,
+TH-multi-city-T3-1,TH-multi-city-T3,Sub-task,Per-service capacity model from analytics (requests per order × orders); autoscaling limits per city peak; cost dashboard per city.,Per-service capacity model from analytics (requests per order × orders); autoscaling limits per city peak; cost dashboard per city.,Medium,svc-platform,week-44,sprint-22,,,,,,,,,
+TH-multi-city-T4,TH-multi-city,Story,multi-city · Step 4 · Disaster recovery drill,"h3. Tasks
+* Cross-region database replicas and backups, infrastructure as code for the second region, DNS failover; written runbook.
+* Run a full drill on staging, then a timed game day.
+
+h3. Definition of done
+the drill restores service in the second region within the target recovery time.
+
+h3. Features delivered
+* NEW-MC-03",Medium,growth,svc-platform,week-44,sprint-22,build-step,new-mc-03,,,,,,
+TH-multi-city-T4-1,TH-multi-city-T4,Sub-task,"Cross-region database replicas and backups, infrastructure as code for the second region, DNS failover; written runbook.","Cross-region database replicas and backups, infrastructure as code for the second region, DNS failover; written runbook.",Medium,svc-platform,week-44,sprint-22,,,,,,,,,
+TH-multi-city-T4-2,TH-multi-city-T4,Sub-task,"Run a full drill on staging, then a timed game day.","Run a full drill on staging, then a timed game day.",Medium,svc-platform,week-44,sprint-22,,,,,,,,,
+TH-multi-city-T5,TH-multi-city,Story,multi-city · Step 5 · Review & next year,"h3. Tasks
+* Review the year: metrics, incidents, costs, ADRs. Update the functionality catalog and plan the next 6 months.
+
+h3. Definition of done
+the next half-year plan is in Jira with epics and the ADRs are up to date.",Medium,growth,svc-platform,week-44,sprint-22,build-step,,,,,,,
+TH-multi-city-T5-1,TH-multi-city-T5,Sub-task,"Review the year: metrics, incidents, costs, ADRs. Update the functionality catalog and plan the next 6 months.","Review the year: metrics, incidents, costs, ADRs. Update the functionality catalog and plan the next 6 months.",Medium,svc-platform,week-44,sprint-22,,,,,,,,,

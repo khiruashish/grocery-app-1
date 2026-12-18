@@ -101,6 +101,15 @@ the day is finished.
 
     [:octicons-arrow-right-24: Solution](solution/index.md)
 
+-   :material-hexagon-multiple-outline:{ .lg .middle } __All 26 Services__
+
+    ---
+
+    After launch: the 15 new services, 3 BFFs, and 7 growth themes, each with features and acceptance
+    criteria, data model, API, events, step-by-step build, and its own Jira epic (482 issues).
+
+    [:octicons-arrow-right-24: All services](services/index.md)
+
 -   :material-jira:{ .lg .middle } __Jira from Day 1__
 
     ---
