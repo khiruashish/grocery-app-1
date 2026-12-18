@@ -49,7 +49,7 @@ Rider       ConfirmDelivery      OrderDelivered           delivery
 - **Owns:** stock per store × SKU, reservations, stock movements
 - **APIs:** GET /availability · POST /reservations · POST /reservations/{id}/confirm|release
 - **Publishes:** inventory.availability.changed
-- **Consumes:** order.placed, order.cancelled
+- **Consumes:** order.cancelled (stock is confirmed by checkout's synchronous call, not by `order.placed`)
 - **Never:** knows prices, product names, or customers
 - **DB:** PostgreSQL `inventory` · **Style:** Spring MVC + virtual threads
 ```

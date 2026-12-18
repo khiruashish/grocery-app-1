@@ -305,7 +305,7 @@ void onPaid(String v) {
 COD skips `AwaitPayment`: the `CreatePayment` step returns `Next` immediately.
 
 !!! success "Verify"
-    Pay in the sandbox → `GET /checkouts/{id}` shows `COMPLETED` with an `orderId`, and the order is `CONFIRMED`.
+    Pay in the sandbox → the order is created as `PLACED`; once the `Confirm` step runs, `GET /checkouts/{id}` shows `COMPLETED` with an `orderId`, and the order is `CONFIRMED`.
 
 ## Day 58 · Compensations
 

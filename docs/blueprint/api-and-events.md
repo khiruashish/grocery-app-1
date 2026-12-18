@@ -51,13 +51,22 @@ Spring Boot supports this out of the box with `ProblemDetail`.
 
 ## Event naming
 
-`grocery.<context>.<aggregate>.<event>.v1`, for example `grocery.order.order.placed.v1`.
+One name, three places:
+
+| Where | Format | Example |
+|---|---|---|
+| `eventType` field / `outbox_event.event_type` | `<context>.<aggregate>.<event>` | `order.order.placed` |
+| Kafka topic | `grocery.` + eventType + `.v<version>` | `grocery.order.order.placed.v1` |
+| Prose in this playbook | `<aggregate>.<event>` when the context is obvious | `order.placed` |
+
+The outbox relay builds the topic from `event_type`, so code always uses the full eventType, never the
+short prose form.
 
 Every event has the same envelope:
 
 ```json
 {
-  "eventId": "uuid", "eventType": "order.placed", "version": 1,
+  "eventId": "uuid", "eventType": "order.order.placed", "version": 1,
   "occurredAt": "2026-11-05T10:15:00Z", "aggregateId": "order-uuid",
   "correlationId": "checkout-uuid",
   "payload": { "...": "..." }
@@ -72,7 +81,7 @@ Every event has the same envelope:
 | `catalog.product.published` / `updated` | catalog | search, pricing |
 | `inventory.availability.changed` | inventory | search, catalog |
 | `payment.payment.succeeded` / `failed` | payment | checkout-orchestrator |
-| `order.order.placed` | order | delivery, notification, inventory |
+| `order.order.placed` | order | delivery, notification |
 | `order.order.cancelled` | order | inventory, payment (refund), notification |
 | `delivery.task.assigned` / `picked-up` / `delivered` | delivery | order, notification |
 

@@ -210,7 +210,7 @@ orders = toSignal(timer(0, 5000).pipe(switchMap(() => this.api.queue(this.storeI
 - Role-based menu: `@if (auth.hasRole('ADMIN')) { … }`. The backend enforces it too.
 
 !!! success "Verify"
-    A store worker moves an order PLACED → READY_FOR_PICKUP using only the console.
+    A store worker moves an order CONFIRMED → PACKING → READY_FOR_PICKUP using only the console.
 
 ## Day 80 · E2E tests, performance & deploy
 

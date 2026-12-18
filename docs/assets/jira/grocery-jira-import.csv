@@ -554,16 +554,16 @@ D-039-1,D-039,Sub-task,"stock_item (store × SKU), reservation, reservation_line
 D-039-2,D-039,Sub-task,Admin: receive stock and adjust stock.,Admin: receive stock and adjust stock.,Medium,day-039,sprint-04,,,,,,,,,,
 D-040,EP-05,Story,Day 40 · Reserve / confirm / release,"h3. Tasks
 * {{POST /reservations}} locks rows ({{SELECT … FOR UPDATE}}, ordered by sku_id to avoid deadlocks) and increments {{reserved}}.
-* Confirm (on order placed) and release (on cancel or failure).
+* Confirm (called by checkout's CONFIRM step: {{reserved}} and {{on_hand}} both drop, and a SALE movement is written) and release (on checkout failure or timeout).
 
 h3. Definition of done
 a reservation holds stock and releasing it restores availability.
 
 How-to: Solution tab → Day 40.",High,mvp,phase-05,sprint-04,day-040,,,,,,,,
 D-040-1,D-040,Sub-task,"POST /reservations locks rows (SELECT … FOR UPDATE, ordered by sku_id to avoid deadlocks) and increments reserved.","{{POST /reservations}} locks rows ({{SELECT … FOR UPDATE}}, ordered by sku_id to avoid deadlocks) and increments {{reserved}}.",Medium,day-040,sprint-04,,,,,,,,,,
-D-040-2,D-040,Sub-task,Confirm (on order placed) and release (on cancel or failure).,Confirm (on order placed) and release (on cancel or failure).,Medium,day-040,sprint-04,,,,,,,,,,
+D-040-2,D-040,Sub-task,"Confirm (called by checkout's CONFIRM step: reserved and on_hand both drop, and a SALE movement is written) and release (on checkout failure or timeout).","Confirm (called by checkout's CONFIRM step: {{reserved}} and {{on_hand}} both drop, and a SALE movement is written) and release (on checkout failure or timeout).",Medium,day-040,sprint-04,,,,,,,,,,
 D-041,EP-05,Story,Day 41 · Concurrency & expiry,"h3. Tasks
-* A scheduled sweeper releases expired reservations (10-minute TTL).
+* A scheduled sweeper releases expired reservations (15-minute TTL). It is a backstop: checkout times out after 10 minutes and releases stock itself (BR-06).
 * {{GET /availability?storeId=&skuIds=}} for the product pages.
 
 h3. Definition of done
@@ -573,18 +573,18 @@ h3. Features delivered
 * CUS-055 — Stock status and max quantity per order (inventory)
 
 How-to: Solution tab → Day 41.",High,mvp,phase-05,sprint-05,day-041,cus-055,,,,,,,
-D-041-1,D-041,Sub-task,A scheduled sweeper releases expired reservations (10-minute TTL).,A scheduled sweeper releases expired reservations (10-minute TTL).,Medium,day-041,sprint-05,,,,,,,,,,
+D-041-1,D-041,Sub-task,A scheduled sweeper releases expired reservations (15-minute TTL). It is a backstop: checkout times out after 10 minutes and releases stock itself (BR-06).,A scheduled sweeper releases expired reservations (15-minute TTL). It is a backstop: checkout times out after 10 minutes and releases stock itself (BR-06).,Medium,day-041,sprint-05,,,,,,,,,,
 D-041-2,D-041,Sub-task,GET /availability?storeId=&skuIds= for the product pages.,{{GET /availability?storeId=&skuIds=}} for the product pages.,Medium,day-041,sprint-05,,,,,,,,,,
 D-042,EP-05,Story,Day 42 · Inventory events & tests,"h3. Tasks
 * Publish {{inventory.availability.changed}} (in-stock ↔ out-of-stock transitions only).
-* Consume {{order.placed}} and {{order.cancelled}} idempotently.
+* Consume {{order.cancelled}} idempotently and put the stock back (a RETURN movement). Inventory does not consume {{order.placed}}: checkout already confirmed the stock.
 
 h3. Definition of done
 consuming {{order.cancelled}} returns stock exactly once.
 
 How-to: Solution tab → Day 42.",High,mvp,phase-05,sprint-05,day-042,,,,,,,,
 D-042-1,D-042,Sub-task,Publish inventory.availability.changed (in-stock ↔ out-of-stock transitions only).,Publish {{inventory.availability.changed}} (in-stock ↔ out-of-stock transitions only).,Medium,day-042,sprint-05,,,,,,,,,,
-D-042-2,D-042,Sub-task,Consume order.placed and order.cancelled idempotently.,Consume {{order.placed}} and {{order.cancelled}} idempotently.,Medium,day-042,sprint-05,,,,,,,,,,
+D-042-2,D-042,Sub-task,Consume order.cancelled idempotently and put the stock back (a RETURN movement). Inventory does not consume order.placed: checkout already confirmed the stock.,Consume {{order.cancelled}} idempotently and put the stock back (a RETURN movement). Inventory does not consume {{order.placed}}: checkout already confirmed the stock.,Medium,day-042,sprint-05,,,,,,,,,,
 D-043,EP-05,Story,Day 43 · Cart model in Redis,"h3. Tasks
 * Store the cart as a Redis hash {{cart:{userId}}} with a 30-day TTL, plus {{saved_item}} in PostgreSQL.
 * Rules: max quantity per SKU, max lines per cart.
@@ -776,17 +776,17 @@ How-to: Solution tab → Day 56.",High,mvp,phase-06,sprint-06,day-056,cus-085,,,
 D-056-1,D-056,Sub-task,Finalize the price; reject if it differs from what the user saw (stale cart → ask them to confirm again).,Finalize the price; reject if it differs from what the user saw (stale cart → ask them to confirm again).,Medium,day-056,sprint-06,,,,,,,,,,
 D-056-2,D-056,Sub-task,Create the payment intent.,Create the payment intent.,Medium,day-056,sprint-06,,,,,,,,,,
 D-057,EP-06,Story,Day 57 · Steps 6–7: await payment & create order,"h3. Tasks
-* Consume {{payment.succeeded}}, create the order, and confirm the reservations.
+* Consume {{payment.payment.succeeded}}, create the order (PLACED), then confirm the reservation and the order (CONFIRMED).
 * COD path: skip the payment step.
 
 h3. Definition of done
-a sandbox payment produces a PLACED order.
+a sandbox payment produces a PLACED order, and the CONFIRM step moves it to CONFIRMED.
 
 h3. Features delivered
 * CUS-110 — Order confirmation screen + push/SMS (order, notification)
 
 How-to: Solution tab → Day 57.",High,mvp,phase-06,sprint-06,day-057,cus-110,,,,,,,
-D-057-1,D-057,Sub-task,"Consume payment.succeeded, create the order, and confirm the reservations.","Consume {{payment.succeeded}}, create the order, and confirm the reservations.",Medium,day-057,sprint-06,,,,,,,,,,
+D-057-1,D-057,Sub-task,"Consume payment.payment.succeeded, create the order (PLACED), then confirm the reservation and the order (CONFIRMED).","Consume {{payment.payment.succeeded}}, create the order (PLACED), then confirm the reservation and the order (CONFIRMED).",Medium,day-057,sprint-06,,,,,,,,,,
 D-057-2,D-057,Sub-task,COD path: skip the payment step.,COD path: skip the payment step.,Medium,day-057,sprint-06,,,,,,,,,,
 D-058,EP-06,Story,Day 58 · Compensations,"h3. Tasks
 * Payment failed or timed out → release stock and slot, mark the checkout FAILED.
@@ -802,14 +802,14 @@ How-to: Solution tab → Day 58.",High,mvp,phase-06,sprint-06,day-058,cus-100,,,
 D-058-1,D-058,Sub-task,"Payment failed or timed out → release stock and slot, mark the checkout FAILED.","Payment failed or timed out → release stock and slot, mark the checkout FAILED.",Medium,day-058,sprint-06,,,,,,,,,,
 D-058-2,D-058,Sub-task,"Order creation failed after payment → refund automatically, then release.","Order creation failed after payment → refund automatically, then release.",Medium,day-058,sprint-06,,,,,,,,,,
 D-059,EP-06,Story,"Day 59 · Timeouts, retries & chaos tests","h3. Tasks
-* A scheduler times out checkouts with no payment after 15 minutes.
+* A scheduler times out checkouts with no payment after 10 minutes (BR-06). This is shorter than inventory's 15-minute reservation TTL, so checkout always releases stock itself; the TTL only catches holds a crashed checkout left behind.
 * Kill a service mid-saga in a test (Testcontainers) and check the saga resumes from {{saga_step}}.
 
 h3. Definition of done
 the saga resumes correctly after the service is killed mid-checkout.
 
 How-to: Solution tab → Day 59.",High,mvp,phase-06,sprint-06,day-059,,,,,,,,
-D-059-1,D-059,Sub-task,A scheduler times out checkouts with no payment after 15 minutes.,A scheduler times out checkouts with no payment after 15 minutes.,Medium,day-059,sprint-06,,,,,,,,,,
+D-059-1,D-059,Sub-task,"A scheduler times out checkouts with no payment after 10 minutes (BR-06). This is shorter than inventory's 15-minute reservation TTL, so checkout always releases stock itself; the TTL only catches holds a crashed checkout left behind.","A scheduler times out checkouts with no payment after 10 minutes (BR-06). This is shorter than inventory's 15-minute reservation TTL, so checkout always releases stock itself; the TTL only catches holds a crashed checkout left behind.",Medium,day-059,sprint-06,,,,,,,,,,
 D-059-2,D-059,Sub-task,Kill a service mid-saga in a test (Testcontainers) and check the saga resumes from saga_step.,Kill a service mid-saga in a test (Testcontainers) and check the saga resumes from {{saga_step}}.,Medium,day-059,sprint-06,,,,,,,,,,
 D-060,EP-06,Story,Day 60 · End-to-end: first paid order 💳,"h3. Tasks
 * A full E2E test through the gateway; check the traces in Tempo.
@@ -1064,7 +1064,7 @@ How-to: Solution tab → Day 78.",High,mvp,phase-08,sprint-08,day-078,adm-004,,,
 D-078-1,D-078,Sub-task,"Product/SKU forms with image upload, CSV bulk upload, and stock receiving per store.","Product/SKU forms with image upload, CSV bulk upload, and stock receiving per store.",Medium,day-078,sprint-08,,,,,,,,,,
 D-078-2,D-078,Sub-task,Price editor; zone editor (draw a polygon on a map).,Price editor; zone editor (draw a polygon on a map).,Medium,day-078,sprint-08,,,,,,,,,,
 D-079,EP-08,Story,Day 79 · Admin console: orders & ops,"h3. Tasks
-* Live order queue per store (PLACED → PACKING → READY), and pick lists.
+* Live order queue per store (CONFIRMED → PACKING → READY), and pick lists.
 * Order lookup, cancel, and refund; role-based menus (OPS vs ADMIN).
 * Partial fulfilment: an item short at picking is removed and *partially refunded* automatically; customer lookup and block.
 
@@ -1080,7 +1080,7 @@ h3. Features delivered
 * ADM-011 — Customer lookup and block (identity)
 
 How-to: Solution tab → Day 79.",High,mvp,phase-08,sprint-08,day-079,cus-121,ops-007,ops-008,ops-009,adm-010,adm-011,,
-D-079-1,D-079,Sub-task,"Live order queue per store (PLACED → PACKING → READY), and pick lists.","Live order queue per store (PLACED → PACKING → READY), and pick lists.",Medium,day-079,sprint-08,,,,,,,,,,
+D-079-1,D-079,Sub-task,"Live order queue per store (CONFIRMED → PACKING → READY), and pick lists.","Live order queue per store (CONFIRMED → PACKING → READY), and pick lists.",Medium,day-079,sprint-08,,,,,,,,,,
 D-079-2,D-079,Sub-task,"Order lookup, cancel, and refund; role-based menus (OPS vs ADMIN).","Order lookup, cancel, and refund; role-based menus (OPS vs ADMIN).",Medium,day-079,sprint-08,,,,,,,,,,
 D-079-3,D-079,Sub-task,Partial fulfilment: an item short at picking is removed and partially refunded automatically; customer lookup and block.,Partial fulfilment: an item short at picking is removed and *partially refunded* automatically; customer lookup and block.,Medium,day-079,sprint-08,,,,,,,,,,
 D-080,EP-08,Story,"Day 80 · E2E tests, performance & deploy 🌐","h3. Tasks

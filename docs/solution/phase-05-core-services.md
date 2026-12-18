@@ -380,7 +380,7 @@ public Reservation reserve(UUID checkoutId, UUID storeId, List<Line> lines) {
     }
     if (!shortages.isEmpty()) throw new OutOfStockException(shortages);       // → 409 listing every short item
     stock.saveAll(items.values());
-    return reservations.save(Reservation.held(checkoutId, storeId, sorted, clock.instant().plus(Duration.ofMinutes(10))));
+    return reservations.save(Reservation.held(checkoutId, storeId, sorted, clock.instant().plus(Duration.ofMinutes(15))));  // backstop: checkout times out at 10 min
 }
 ```
 
@@ -422,7 +422,7 @@ void releaseExpired() { reservations.findExpired(clock.instant(), 200).forEach(r
 public void onCancelled(ConsumerRecord<String, String> rec) {
     var evt = json.readValue(rec.value(), OrderCancelled.class);
     if (!processed.markIfNew(evt.eventId())) return;     // INSERT ... ON CONFLICT DO NOTHING → false if seen
-    release.release(evt.checkoutId(), "ORDER_CANCELLED");
+    restock.restock(evt.checkoutId(), "ORDER_CANCELLED");  // stock was already confirmed (sold): on_hand += qty, RETURN movement
 }
 ```
 
