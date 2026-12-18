@@ -143,4 +143,13 @@ She applies a ₹50 coupon and pays **₹451** by UPI. Eleven minutes later, a r
 
     [:octicons-arrow-right-24: Read](scale-and-sale-days.md)
 
+-   :material-book-alphabet:{ .lg .middle } __Glossary__
+
+    ---
+
+    Every term in this tab (SKU, GRN, FEFO, MRP, TCS, buy box…) in plain words, with links to where
+    it's explained.
+
+    [:octicons-arrow-right-24: Open](glossary.md)
+
 </div>
