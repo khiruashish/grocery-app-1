@@ -58,6 +58,15 @@ the day is finished.
 
 <div class="grid cards" markdown>
 
+-   :material-lightbulb-on-outline:{ .lg .middle } __How It Works__
+
+    ---
+
+    New to e-commerce? How BigBasket, Flipkart, and Amazon work from the ground up: business models,
+    the life of an order, inventory, pricing and GST, payments, delivery, sellers, and sale days.
+
+    [:octicons-arrow-right-24: Learn the basics](how-it-works/index.md)
+
 -   :material-compass-outline:{ .lg .middle } __Start Here__
 
     ---

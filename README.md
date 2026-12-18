@@ -12,6 +12,7 @@ Built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and a
 
 | Section | Content |
 |---|---|
+| **How It Works** | How grocery and e-commerce platforms (BigBasket, Flipkart, Amazon) work, from the fundamentals, following one example order |
 | **Start Here** | What to do first (features → design → database → code), how many microservices (12 for the MVP, ~26 at full scale), tech stack |
 | **Blueprint** | Functionality catalog (225 features), system design diagrams, database design, API & event design |
 | **Day-by-Day Plan** | 100 working days in 10 phases, with a "done when" check for each day, plus a growth roadmap |
